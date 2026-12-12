@@ -1784,7 +1784,7 @@ window.UMP_DEMO_PROFILES = [
       tabRecord: "Hồ sơ & Quét OCR",
       tabGuide: "Sổ tay Miễn dịch (2025)",
       tabSchedule: "Lịch tiêm & XN (.ics)",
-      tabDashOver: "Giám sát & N=160",
+      tabDashOver: "Giám sát Toàn khóa",
       tabDashQueue: "Hàng đợi Duyệt",
       tabDashFilter: "Lọc Can thiệp & CSV",
       pdplShortTitle: "An toàn PDPL (NĐ 13/2023)",
@@ -1814,10 +1814,10 @@ window.UMP_DEMO_PROFILES = [
       schedTitle: "Lịch Tiêm bù & Xét nghiệm Kiểm chứng Tự động",
       schedSub: "Khắc phục tỷ lệ bỏ dở phác đồ tiêm đuổi (88,2% thất bại ở nhóm người lớn trong dữ liệu UMP N=160). Tuân thủ nguyên tắc CDC ACIP: không tiêm lại từ đầu nếu trễ lịch.",
       btnDownloadICS: "Tải lịch nhắc (.ics)",
-      dashBaseTitle: "Đối chuẩn Dịch tễ UMP-HCMC (Baseline N = 160)",
-      dashBaseSub: "Phân bố nồng độ Anti-HBs và tỷ lệ chưa đạt bảo vệ (<10 mIU/mL) theo phân nhóm — chỉ dùng thống kê tổng hợp ẩn danh.",
-      dashGapTitle: "Khoảng trống Hồ sơ & Bao phủ Vắc-xin Thiết yếu",
-      dashGapSub: "Nhóm KTX thiếu sổ/số mũi cao nhất (41,2%–58,8%) và theo dõi 4 vắc-xin thiết yếu còn lại (Sổ tay UMP 2025).",
+      dashBaseTitle: "Phân bố Miễn dịch HBV Toàn khóa (Dữ liệu Hồ sơ Thực tế)",
+      dashBaseSub: "Tự động tổng hợp trực tiếp từ danh sách hồ sơ sinh viên đã khai báo trên hệ thống.",
+      dashGapTitle: "Phân bố Theo Nơi ở & Bao phủ Vắc-xin Thiết yếu",
+      dashGapSub: "Tỷ lệ chưa đạt bảo vệ theo nơi ở và độ bao phủ 4 vắc-xin thiết yếu tính trực tiếp từ hồ sơ hiện tại.",
       queueTitle: "Hàng đợi Duyệt Minh chứng (Trạm Y tế / P. Công tác SV)",
       queueSub: "Cán bộ kiểm tra ảnh sổ tiêm / phiếu xét nghiệm trước khi cấp trạng thái \"Đã xác minh đi lâm sàng\".",
       filterTitle: "Danh sách Cần Can thiệp & Xuất Báo cáo",
@@ -1834,7 +1834,7 @@ window.UMP_DEMO_PROFILES = [
       thRec: "Khuyến cáo CDC 2023",
       modalTitle: "Kiểm tra Minh chứng Sinh viên",
       btnApprove: "Duyệt đạt",
-      btnReject: "Yêu cầu bổ sung",
+      btnReject: "Từ chối",
       btnViewEvidence: "Xem ảnh",
       statusVerified: "Đã xác minh — Đủ điều kiện",
       statusPending: "Chờ Trạm Y tế xác minh",
@@ -1860,7 +1860,7 @@ window.UMP_DEMO_PROFILES = [
       tabRecord: "Record & OCR Scan",
       tabGuide: "Immunity Guide (2025)",
       tabSchedule: "Schedule & .ics",
-      tabDashOver: "Surveillance & N=160",
+      tabDashOver: "Cohort Surveillance",
       tabDashQueue: "Verification Queue",
       tabDashFilter: "Action List & CSV",
       pdplShortTitle: "PDPL-Safe (Decree 13/2023)",
@@ -1910,7 +1910,7 @@ window.UMP_DEMO_PROFILES = [
       thRec: "CDC 2023 Recommendation",
       modalTitle: "Student Evidence Review",
       btnApprove: "Approve",
-      btnReject: "Request Revision",
+      btnReject: "Reject",
       btnViewEvidence: "Inspect",
       statusVerified: "Verified — Cleared",
       statusPending: "Pending Verification",
@@ -2690,56 +2690,79 @@ window.UMP_DEMO_PROFILES = [
     }
   }
 
-  function renderBaselineDonut(base, vi) {
+  function renderLiveDonut(stats, total, vi) {
     const r = 46;
     const c = 2 * Math.PI * r;
-    const p1 = base.tiers.lt10.pct;
-    const p2 = base.tiers.w10_99.pct;
-    const p3 = base.tiers.ge100.pct;
-    const s1 = (p1 / 100) * c;
-    const s2 = (p2 / 100) * c;
-    const s3 = (p3 / 100) * c;
+    const pct = n => total ? Number(((n / total) * 100).toFixed(1)) : 0;
+    const pLt10 = pct(stats.lt10);
+    const pWeak = pct(stats.weak);
+    const pAdeq = pct(stats.adeq);
+    const pUntested = pct(stats.untested);
+
+    const s1 = (pLt10 / 100) * c;
+    const s2 = (pWeak / 100) * c;
+    const s3 = (pAdeq / 100) * c;
+    const s4 = (pUntested / 100) * c;
+
+    const notProtectedPct = total ? (((stats.lt10 + stats.untested) / total) * 100).toFixed(1) : "0.0";
+
     return `
       <div class="donut-layout">
-        <svg width="124" height="124" viewBox="0 0 124 124" aria-label="N=160 Anti-HBs distribution">
-          <circle cx="62" cy="62" r="${r}" fill="none" stroke="#e9eef5" stroke-width="15"/>
-          <circle cx="62" cy="62" r="${r}" fill="none" stroke="var(--oi-vermilion)" stroke-width="15" stroke-dasharray="${s1} ${c}" stroke-dashoffset="0" transform="rotate(-90 62 62)"/>
-          <circle cx="62" cy="62" r="${r}" fill="none" stroke="var(--oi-orange)" stroke-width="15" stroke-dasharray="${s2} ${c}" stroke-dashoffset="${-s1}" transform="rotate(-90 62 62)"/>
-          <circle cx="62" cy="62" r="${r}" fill="none" stroke="var(--oi-green)" stroke-width="15" stroke-dasharray="${s3} ${c}" stroke-dashoffset="${-(s1 + s2)}" transform="rotate(-90 62 62)"/>
-          <text x="62" y="59" text-anchor="middle" font-size="16" font-weight="800" fill="#182433">${p1}%</text>
-          <text x="62" y="74" text-anchor="middle" font-size="10" font-weight="600" fill="#667382">&lt;10 mIU/mL</text>
+        <svg width="128" height="128" viewBox="0 0 128 128" aria-label="Live Anti-HBs distribution">
+          <circle cx="64" cy="64" r="${r}" fill="none" stroke="#e9eef5" stroke-width="15"/>
+          <circle cx="64" cy="64" r="${r}" fill="none" stroke="var(--oi-vermilion)" stroke-width="15" stroke-dasharray="${s1} ${c}" stroke-dashoffset="0" transform="rotate(-90 64 64)"/>
+          <circle cx="64" cy="64" r="${r}" fill="none" stroke="var(--oi-orange)" stroke-width="15" stroke-dasharray="${s2} ${c}" stroke-dashoffset="${-s1}" transform="rotate(-90 64 64)"/>
+          <circle cx="64" cy="64" r="${r}" fill="none" stroke="var(--oi-green)" stroke-width="15" stroke-dasharray="${s3} ${c}" stroke-dashoffset="${-(s1 + s2)}" transform="rotate(-90 64 64)"/>
+          <circle cx="64" cy="64" r="${r}" fill="none" stroke="#94a3b8" stroke-width="15" stroke-dasharray="${s4} ${c}" stroke-dashoffset="${-(s1 + s2 + s3)}" transform="rotate(-90 64 64)"/>
+          <text x="64" y="61" text-anchor="middle" font-size="16" font-weight="800" fill="#182433">${notProtectedPct}%</text>
+          <text x="64" y="76" text-anchor="middle" font-size="9.5" font-weight="600" fill="#667382">${vi ? "Chưa đạt bảo vệ" : "Unprotected"}</text>
         </svg>
         <div class="donut-legend">
           <div class="legend-row">
             <span class="legend-left"><span class="legend-swatch" style="background:var(--oi-vermilion)"></span>${vi ? "Chưa bảo vệ (<10 mIU/mL)" : "Non-protective (<10 mIU/mL)"}</span>
-            <strong class="tabular">${base.tiers.lt10.n}/160 (${p1}%)</strong>
+            <strong class="tabular">${stats.lt10}/${total} (${pLt10}%)</strong>
           </div>
           <div class="legend-row">
             <span class="legend-left"><span class="legend-swatch" style="background:var(--oi-orange)"></span>${vi ? "Bảo vệ yếu (10–99 mIU/mL)" : "Weakly protective (10–99)"}</span>
-            <strong class="tabular">${base.tiers.w10_99.n}/160 (${p2}%)</strong>
+            <strong class="tabular">${stats.weak}/${total} (${pWeak}%)</strong>
           </div>
           <div class="legend-row">
             <span class="legend-left"><span class="legend-swatch" style="background:var(--oi-green)"></span>${vi ? "Bảo vệ đầy đủ (≥100 mIU/mL)" : "Adequately protected (≥100)"}</span>
-            <strong class="tabular">${base.tiers.ge100.n}/160 (${p3}%)</strong>
+            <strong class="tabular">${stats.adeq}/${total} (${pAdeq}%)</strong>
           </div>
-          <div class="hint" style="margin-top:2px;">${vi ? "Trung vị Anti-HBs: 4,00 mIU/mL (IQR 2,00–60,98) • 55,0% cụm sàn/trần máy đo." : "Median Anti-HBs: 4.00 mIU/mL (IQR 2.00–60.98) • 55.0% censored floor/ceiling."}</div>
+          <div class="legend-row">
+            <span class="legend-left"><span class="legend-swatch" style="background:#94a3b8"></span>${vi ? "Chưa có XN Anti-HBs" : "Untested Anti-HBs"}</span>
+            <strong class="tabular">${stats.untested}/${total} (${pUntested}%)</strong>
+          </div>
         </div>
       </div>
     `;
   }
 
+  function classifyTiter(r) {
+    const p = parseTiterValue(r.antihbs_raw);
+    const val = p ? p.num : r.antihbs_val;
+    if (val === null || val === undefined || isNaN(val)) return "untested";
+    const isLt10 = p ? p.isLt10 : val < 10;
+    if (isLt10) return "lt10";
+    if (val < 100) return "weak";
+    return "adeq";
+  }
+
   function renderSchoolDashboard() {
-    const base = global.UMP_BASELINE_N160;
     const vi = STATE.lang === "vi";
     const recs = STATE.records;
     const total = recs.length;
     const verified = recs.filter(r => r.verification_status === "verified").length;
     const pending = recs.filter(r => r.verification_status === "pending").length;
-    const lt10Count = recs.filter(r => {
-      const p = parseTiterValue(r.antihbs_raw);
-      return p ? p.isLt10 : (r.antihbs_val !== null && r.antihbs_val < 10);
-    }).length;
+    const rejected = recs.filter(r => r.verification_status === "needs_action").length;
+
+    const stats = { lt10: 0, weak: 0, adeq: 0, untested: 0 };
+    recs.forEach(r => { stats[classifyTiter(r)]++; });
+
     const missingHbsAg = recs.filter(r => r.hbsag === "not_tested").length;
+    const inc3Count = recs.filter(r => (Number(r.hbv_doses) || 0) < 3).length;
+    const pctStr = cnt => total ? ((cnt / total) * 100).toFixed(1) : "0.0";
 
     const pill = document.getElementById("sidebar-pending-pill");
     if (pill) {
@@ -2751,67 +2774,89 @@ window.UMP_DEMO_PROFILES = [
     if (kpiEl) {
       kpiEl.innerHTML = `
         <div class="kpi-card">
-          <div class="kpi-top"><span class="kpi-label">${vi ? "Hồ sơ Đang Quản lý" : "Active Cohort"}</span></div>
+          <div class="kpi-top"><span class="kpi-label">${vi ? "Hồ sơ Đã khai báo" : "Total Submitted Records"}</span></div>
           <div class="kpi-value val-blue">${total}</div>
-          <div class="kpi-sub">${verified} ${vi ? "đã xác minh" : "verified"} &bull; ${pending} ${vi ? "chờ duyệt" : "pending"}</div>
+          <div class="kpi-sub">${verified} ${vi ? "đạt" : "verified"} &bull; ${pending} ${vi ? "chờ duyệt" : "pending"} &bull; ${rejected} ${vi ? "từ chối/cần bổ sung" : "rejected/action"}</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-top"><span class="kpi-label">${vi ? "Anti-HBs <10 (Demo)" : "Anti-HBs <10 (Demo)"}</span></div>
-          <div class="kpi-value val-red">${lt10Count} / ${total}</div>
-          <div class="kpi-sub">${vi ? "Mốc nền UMP N=160:" : "UMP N=160 Baseline:"} <strong>${base.tiers.lt10.pct}%</strong></div>
+          <div class="kpi-top"><span class="kpi-label">${vi ? "Chưa đạt bảo vệ (<10 / chưa XN)" : "Unprotected (<10 / Untested)"}</span></div>
+          <div class="kpi-value val-red">${stats.lt10 + stats.untested} / ${total}</div>
+          <div class="kpi-sub">${pctStr(stats.lt10 + stats.untested)}% (${stats.lt10} &lt;10 mIU/mL &bull; ${stats.untested} ${vi ? "chưa XN" : "untested"})</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-top"><span class="kpi-label">${vi ? "Thiếu Sàng lọc HBsAg" : "Missing HBsAg Screen"}</span></div>
-          <div class="kpi-value val-amber">${missingHbsAg}</div>
-          <div class="kpi-sub">${vi ? "Cần nhắc bộ 3 CDC 2023" : "Flagged per CDC 2023 Triple Panel"}</div>
+          <div class="kpi-value val-amber">${missingHbsAg} / ${total}</div>
+          <div class="kpi-sub">${pctStr(missingHbsAg)}% ${vi ? "cần bổ sung bộ 3 CDC 2023" : "flagged per CDC 2023 Triple Panel"}</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-top"><span class="kpi-label">${vi ? "Thất bại Tiêm đuổi (N=160)" : "Adult Catch-Up Failure"}</span></div>
-          <div class="kpi-value val-red">${base.subgroups.adult_catchup.pct_lt10}%</div>
-          <div class="kpi-sub">${base.subgroups.adult_catchup.lt10}/${base.subgroups.adult_catchup.n} ${vi ? "người lớn <10 do thiếu 3 mũi" : "adults <10 due to <3 doses"}</div>
+          <div class="kpi-top"><span class="kpi-label">${vi ? "Tiêm chưa đủ 3 mũi HBV" : "Incomplete (<3 HBV Doses)"}</span></div>
+          <div class="kpi-value val-red">${inc3Count} / ${total}</div>
+          <div class="kpi-sub">${pctStr(inc3Count)}% ${vi ? "cần hoàn tất phác đồ 0–1–6" : "need to complete 3-dose series"}</div>
         </div>
       `;
     }
 
     const donutEl = document.getElementById("baseline-donut");
-    if (donutEl && base) donutEl.innerHTML = renderBaselineDonut(base, vi);
+    if (donutEl) donutEl.innerHTML = renderLiveDonut(stats, total, vi);
 
+    // Live Vaccination History Breakdown computed strictly from STATE.records
     const baseEl = document.getElementById("baseline-bars");
-    if (baseEl && base) {
-      const items = [
-        { label: vi ? `Chưa tiêm VGB (n=${base.vaccination_strata.unvaccinated.n})` : `Unvaccinated (n=${base.vaccination_strata.unvaccinated.n})`, pct: base.vaccination_strata.unvaccinated.pct_lt10, color: "var(--oi-vermilion)" },
-        { label: vi ? `Tiêm đuổi tuổi người lớn (n=${base.subgroups.adult_catchup.n})` : `Adult catch-up initiation (n=${base.subgroups.adult_catchup.n})`, pct: base.subgroups.adult_catchup.pct_lt10, color: "var(--oi-vermilion)" },
-        { label: vi ? `Tiêm chưa đủ <3 mũi (n=${base.subgroups.incomplete_3dose.n})` : `Incomplete <3 doses (n=${base.subgroups.incomplete_3dose.n})`, pct: base.subgroups.incomplete_3dose.pct_lt10, color: "var(--oi-orange)" },
-        { label: vi ? `Không nhớ — Cha mẹ nói có (n=${base.vaccination_strata.parent_reported.n})` : `Parent-reported recall (n=${base.vaccination_strata.parent_reported.n})`, pct: base.vaccination_strata.parent_reported.pct_lt10, color: "var(--oi-orange)" },
-        { label: vi ? `Tự khai đã tiêm (n=${base.vaccination_strata.vaccinated.n})` : `Self-reported vaccinated (n=${base.vaccination_strata.vaccinated.n})`, pct: base.vaccination_strata.vaccinated.pct_lt10, color: "var(--oi-blue)" },
-        { label: vi ? `Tiêm đủ ≥3 mũi (n=${base.subgroups.complete_3dose.n})` : `Complete ≥3 doses (n=${base.subgroups.complete_3dose.n})`, pct: base.subgroups.complete_3dose.pct_lt10, color: "var(--oi-green)" },
+    if (baseEl) {
+      const groups = [
+        { label: vi ? "Chưa tiêm VGB" : "Unvaccinated", filter: r => r.hbv_history === "unvaccinated", color: "var(--oi-vermilion)" },
+        { label: vi ? "Tiêm chưa đủ (<3 mũi)" : "Incomplete (<3 doses)", filter: r => r.hbv_history === "vaccinated_incomplete", color: "var(--oi-orange)" },
+        { label: vi ? "Cha mẹ nói có / Không rõ" : "Parent-reported / Unknown", filter: r => r.hbv_history === "parent_reported" || r.hbv_history === "unknown", color: "var(--oi-blue)" },
+        { label: vi ? "Đã tiêm đủ (≥3 mũi / Heplisav-B)" : "Completed (≥3 doses)", filter: r => r.hbv_history === "vaccinated_complete", color: "var(--oi-green)" },
       ];
-      baseEl.innerHTML = items.map(it => `
-        <div class="bar-item">
-          <div class="bar-meta"><span>${it.label}</span><strong class="tabular">${it.pct}% &lt;10</strong></div>
-          <div class="bar-track"><div class="bar-fill" style="width:${it.pct}%;background:${it.color};"></div></div>
-        </div>
-      `).join("");
+      baseEl.innerHTML = groups.map(g => {
+        const sub = recs.filter(g.filter);
+        const n = sub.length;
+        const unprot = sub.filter(r => { const c = classifyTiter(r); return c === "lt10" || c === "untested"; }).length;
+        const p = n ? ((unprot / n) * 100).toFixed(1) : "0.0";
+        return `
+          <div class="bar-item">
+            <div class="bar-meta"><span>${g.label} (n=${n})</span><strong class="tabular">${unprot}/${n} (${p}%) ${vi ? "chưa đạt" : "unprotected"}</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${g.color};"></div></div>
+          </div>
+        `;
+      }).join("");
     }
 
+    // Live Housing Breakdown + 4 Essential Vaccines computed strictly from STATE.records
     const gapEl = document.getElementById("housing-and-vax-bars");
-    if (gapEl && base) {
-      const pctOf = cnt => total ? ((cnt / total) * 100).toFixed(1) : "0.0";
+    if (gapEl) {
+      const houses = [
+        { key: "dormitory", label: vi ? "Ký túc xá" : "Dormitory", color: "var(--oi-vermilion)" },
+        { key: "family", label: vi ? "Gia đình" : "Family Home", color: "var(--oi-orange)" },
+        { key: "rental", label: vi ? "Nhà trọ / Chung cư" : "Rental / Apartment", color: "var(--oi-sky)" },
+      ];
+      const houseHTML = houses.map(h => {
+        const sub = recs.filter(r => r.housing === h.key);
+        const n = sub.length;
+        const unprot = sub.filter(r => { const c = classifyTiter(r); return c === "lt10" || c === "untested"; }).length;
+        const p = n ? ((unprot / n) * 100).toFixed(1) : "0.0";
+        return `
+          <div class="bar-item">
+            <div class="bar-meta"><span>${h.label} (n=${n}) — ${vi ? "Chưa đạt bảo vệ" : "Unprotected"}</span><strong class="tabular">${unprot}/${n} (${p}%)</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${h.color};"></div></div>
+          </div>
+        `;
+      }).join("");
+
       const fluC = recs.filter(r => r.other_vaccines && r.other_vaccines.flu).length;
       const mmrC = recs.filter(r => r.other_vaccines && r.other_vaccines.mmr).length;
       const varC = recs.filter(r => r.other_vaccines && r.other_vaccines.varicella).length;
       const tdapC = recs.filter(r => r.other_vaccines && r.other_vaccines.tdap).length;
-      gapEl.innerHTML = `
-        <div style="font-size:11.5px;font-weight:700;color:var(--tblr-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">${vi ? "Khoảng trống trí nhớ theo Nơi ở (Baseline N=160)" : "Recall Gap by Housing (Baseline N=160)"}</div>
-        <div class="bar-item"><div class="bar-meta"><span>${vi ? "Ký túc xá (n=17) — Thiếu sổ / số mũi" : "Dormitory (n=17) — Missing record/doses"}</span><strong class="tabular">${base.housing_recall_gap.dormitory.recall_gap_pct}% / ${base.housing_recall_gap.dormitory.any_missing_pct}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${base.housing_recall_gap.dormitory.any_missing_pct}%;background:var(--oi-vermilion);"></div></div></div>
-        <div class="bar-item"><div class="bar-meta"><span>${vi ? "Gia đình (n=77)" : "Family Home (n=77)"}</span><strong class="tabular">${base.housing_recall_gap.family.recall_gap_pct}% / ${base.housing_recall_gap.family.any_missing_pct}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${base.housing_recall_gap.family.any_missing_pct}%;background:var(--oi-orange);"></div></div></div>
-        <div class="bar-item"><div class="bar-meta"><span>${vi ? "Nhà trọ / Chung cư (n=66)" : "Rental / Apartment (n=66)"}</span><strong class="tabular">${base.housing_recall_gap.rental.recall_gap_pct}% / ${base.housing_recall_gap.rental.any_missing_pct}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${base.housing_recall_gap.rental.any_missing_pct}%;background:var(--oi-sky);"></div></div></div>
 
-        <div style="font-size:11.5px;font-weight:700;color:var(--tblr-muted);margin:20px 0 10px;text-transform:uppercase;letter-spacing:0.05em;">${vi ? "Bao phủ 4 Vắc-xin Thiết yếu Mở rộng (Khóa Demo)" : "Essential Non-HBV Vaccine Coverage (Demo Cohort)"}</div>
-        <div class="bar-item"><div class="bar-meta"><span>${vi ? "Cúm mùa (Influenza)" : "Influenza"}</span><strong class="tabular">${fluC}/${total} (${pctOf(fluC)}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctOf(fluC)}%;background:var(--nhs-blue);"></div></div></div>
-        <div class="bar-item"><div class="bar-meta"><span>MMR</span><strong class="tabular">${mmrC}/${total} (${pctOf(mmrC)}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctOf(mmrC)}%;background:var(--nhs-blue);"></div></div></div>
-        <div class="bar-item"><div class="bar-meta"><span>${vi ? "Thủy đậu (Varicella)" : "Varicella"}</span><strong class="tabular">${varC}/${total} (${pctOf(varC)}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctOf(varC)}%;background:var(--nhs-blue);"></div></div></div>
-        <div class="bar-item"><div class="bar-meta"><span>Td / Tdap</span><strong class="tabular">${tdapC}/${total} (${pctOf(tdapC)}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctOf(tdapC)}%;background:var(--nhs-blue);"></div></div></div>
+      gapEl.innerHTML = `
+        <div style="font-size:11.5px;font-weight:700;color:var(--tblr-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">${vi ? "Phân bố Chưa đạt Bảo vệ Theo Nơi ở (Thực tế)" : "Unprotected Rate by Housing (Live Cohort)"}</div>
+        ${houseHTML}
+
+        <div style="font-size:11.5px;font-weight:700;color:var(--tblr-muted);margin:20px 0 10px;text-transform:uppercase;letter-spacing:0.05em;">${vi ? "Bao phủ 4 Vắc-xin Thiết yếu Mở rộng (Thực tế)" : "Essential Non-HBV Vaccine Coverage (Live Cohort)"}</div>
+        <div class="bar-item"><div class="bar-meta"><span>${vi ? "Cúm mùa (Influenza)" : "Influenza"}</span><strong class="tabular">${fluC}/${total} (${pctStr(fluC)}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctStr(fluC)}%;background:var(--nhs-blue);"></div></div></div>
+        <div class="bar-item"><div class="bar-meta"><span>MMR</span><strong class="tabular">${mmrC}/${total} (${pctStr(mmrC)}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctStr(mmrC)}%;background:var(--nhs-blue);"></div></div></div>
+        <div class="bar-item"><div class="bar-meta"><span>${vi ? "Thủy đậu (Varicella)" : "Varicella"}</span><strong class="tabular">${varC}/${total} (${pctStr(varC)}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctStr(varC)}%;background:var(--nhs-blue);"></div></div></div>
+        <div class="bar-item"><div class="bar-meta"><span>Td / Tdap</span><strong class="tabular">${tdapC}/${total} (${pctStr(tdapC)}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctStr(tdapC)}%;background:var(--nhs-blue);"></div></div></div>
       `;
     }
 
@@ -2830,6 +2875,7 @@ window.UMP_DEMO_PROFILES = [
             <div class="btn-row">
               <button class="btn btn-secondary btn-sm" onclick="UMPApp.openModal('${escapeHTML(r.id)}')">${t("btnViewEvidence")}</button>
               <button class="btn btn-green btn-sm" onclick="UMPApp.setVerification('${escapeHTML(r.id)}','verified')">${t("btnApprove")}</button>
+              <button class="btn btn-red btn-sm" onclick="UMPApp.setVerification('${escapeHTML(r.id)}','needs_action')">${t("btnReject")}</button>
             </div>
           </td>
         </tr>
