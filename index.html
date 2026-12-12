@@ -873,6 +873,157 @@ footer.app-footer {
   .page-body { padding: 14px 16px 28px; }
   .form-grid, .grid-4, .vax-check-grid, .vax-check-grid.cols-3 { grid-template-columns: 1fr; }
 }
+
+/* ---- Visual Clinical Flowchart (Tab 2: Sổ tay Miễn dịch 2025) ---- */
+.flow-stage {
+  background: var(--tblr-surface);
+  border: 1px solid var(--tblr-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.flow-stage-head {
+  padding: 12px 16px;
+  background: var(--tblr-surface-2);
+  border-bottom: 1px solid var(--tblr-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.flow-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--nhs-blue);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+.flow-stage-body { padding: 16px; }
+.flow-connector {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 24px;
+  margin: -6px 0 8px;
+  color: #94a3b8;
+  font-size: 18px;
+  font-weight: 800;
+}
+.flow-root-node {
+  max-width: 560px;
+  margin: 0 auto 12px;
+  padding: 11px 16px;
+  border-radius: 8px;
+  background: var(--nhs-blue-soft);
+  border: 1.5px solid var(--nhs-blue);
+  text-align: center;
+  font-weight: 700;
+  color: var(--nhs-blue-dark);
+  font-size: 13.5px;
+}
+.flow-branches-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.flow-node {
+  border: 1.5px solid var(--tblr-border);
+  border-radius: 8px;
+  padding: 12px 13px;
+  background: #fff;
+  transition: all 0.15s;
+  position: relative;
+}
+.flow-node-title {
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.flow-node-desc { font-size: 12px; color: var(--tblr-muted); line-height: 1.45; }
+.flow-node.active-urgent { border-color: var(--nhs-red); background: var(--nhs-red-soft); box-shadow: 0 0 0 3px rgba(213,40,27,0.12); }
+.flow-node.active-warning { border-color: #d97706; background: var(--nhs-amber-soft); box-shadow: 0 0 0 3px rgba(217,119,6,0.12); }
+.flow-node.active-cleared { border-color: var(--nhs-green); background: var(--nhs-green-soft); box-shadow: 0 0 0 3px rgba(0,127,59,0.12); }
+.flow-sub-list { margin: 8px 0 0; padding-left: 16px; font-size: 12px; color: var(--tblr-text); }
+.flow-sub-list li { margin-bottom: 4px; }
+.flow-sub-list li.hit { font-weight: 700; color: var(--nhs-blue-dark); }
+
+.flow-vax-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.flow-vax-card {
+  border: 1.5px solid var(--tblr-border);
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+.flow-vax-card.done { border-color: #86efac; background: #f0fdf4; }
+.flow-vax-card.todo { border-color: #fde68a; background: #fffbeb; }
+.flow-vax-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #334155;
+  margin-top: 4px;
+}
+
+.flow-gate-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.flow-gate-box {
+  border: 1.5px dashed var(--nhs-blue);
+  background: var(--nhs-blue-soft);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 12.5px;
+  color: var(--nhs-blue-dark);
+}
+.flow-occ-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.flow-occ-card {
+  border: 1px solid var(--tblr-border);
+  border-radius: 7px;
+  padding: 10px 11px;
+  background: var(--tblr-surface-2);
+  font-size: 12px;
+}
+.flow-occ-card.done { border-color: #86efac; background: #f0fdf4; }
+
+@media (max-width: 1024px) {
+  .flow-branches-3, .flow-vax-grid, .flow-occ-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .flow-gate-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .flow-branches-3, .flow-vax-grid, .flow-occ-grid { grid-template-columns: 1fr; }
+}
+
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 </head>
@@ -2547,7 +2698,43 @@ window.UMP_DEMO_PROFILES = [
 
     const guideEl = document.getElementById("cdc-guide-output");
     if (guideEl) {
+      const code = evalRes.code;
+      const isBranchA = code === "HBSAG_POS";
+      const isBranchB = code === "NATURAL_IMMUNITY" || code === "ISOLATED_ANTIHBC" || code === "ANTIHBC_POS_NO_HBSAG" || code === "ANTIHBC_POS_NO_ANTIHBS";
+      const isBranchC = !isBranchA && !isBranchB;
+      const activeCls = evalRes.severity === "cleared" ? "active-cleared" : evalRes.severity === "warning" ? "active-warning" : "active-urgent";
+      const youBadge = `<span class="badge badge-blue">${vi ? "Hồ sơ của bạn" : "Your Profile"}</span>`;
+
+      const essential4 = [
+        {
+          ok: !!ov.flu,
+          name: vi ? "Cúm mùa (Influenza)" : "Seasonal Influenza",
+          sched: vi ? "1 liều / năm" : "1 dose / year",
+          note: vi ? "Tiêm trước mùa cúm; ưu tiên khoa ICU, Sản, Nhi." : "Annual before flu season; key for ICU, OB, Peds."
+        },
+        {
+          ok: !!ov.mmr,
+          name: vi ? "Sởi–Quai bị–Rubella (MMR)" : "MMR",
+          sched: vi ? "2 liều cách ≥ 4 tuần" : "2 doses ≥4 wks apart",
+          note: vi ? "Bắt buộc có chứng nhận miễn dịch/tiêm trước thực tập." : "Proof of immunity/2 doses required pre-clinical."
+        },
+        {
+          ok: !!ov.varicella,
+          name: vi ? "Thủy đậu (Varicella)" : "Varicella",
+          sched: vi ? "2 liều cách ≥ 4 tuần" : "2 doses ≥4 wks apart",
+          note: vi ? "Quan trọng tại Nhi, Sản, HSTC; bảo vệ BN suy giảm miễn dịch." : "Key for Peds, OB, ICU; protects immunocompromised."
+        },
+        {
+          ok: !!ov.tdap,
+          name: vi ? "Uốn ván–Bạch hầu–Ho gà (Tdap)" : "Td / Tdap",
+          sched: vi ? "1 liều Tdap → nhắc mỗi 10 năm" : "1 adult Tdap → q10 yrs",
+          note: vi ? "Phòng ho gà, uốn ván trong môi trường bệnh viện." : "Prevents nosocomial pertussis & tetanus."
+        }
+      ];
+      const ess4Done = essential4.filter(x => x.ok).length;
+
       guideEl.innerHTML = `
+        <!-- Personalized NHS Clinical Care Card -->
         <div class="nhs-care-card ${evalRes.severity}">
           <div class="nhs-care-card-head">
             <span>${escapeHTML(evalRes.title)}</span>
@@ -2558,101 +2745,166 @@ window.UMP_DEMO_PROFILES = [
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">${vi ? "Mục 4.1 — 5 Vắc-xin Thiết yếu (Ưu tiên hàng đầu cho SV Y khoa)" : "Section 4.1 — 5 Essential Pre-Clinical Vaccines (Priority)"}</h3>
-              <p class="card-subtitle">${vi ? "Theo Sổ tay Hướng dẫn Thực hành Lâm sàng SV Y đa khoa — Trường Y, ĐH Y Dược TP.HCM (2025), tr. 12–13 (ThS. BS. Hồ Ngọc Lợi)." : "Per UMP-HCMC School of Medicine Clinical Practice Handbook (2025), Section 4, pp. 12–13."}</p>
+        <!-- BƯỚC 1: Lưu đồ Quyết định Viêm gan B (CDC 2023) -->
+        <div class="flow-stage">
+          <div class="flow-stage-head">
+            <div style="display:flex;align-items:center;">
+              <span class="flow-step-num">1</span>
+              <div>
+                <strong style="font-size:14px;">${vi ? "Lưu đồ Quyết định Viêm gan B (Bắt buộc — CDC 2023 & Sổ tay UMP 2025)" : "Step 1: Hepatitis B Clinical Decision Flowchart (Mandatory — CDC 2023)"}</strong>
+                <div class="hint">${vi ? "Phác đồ chuẩn: 3 liều (0–1–6 tháng) hoặc 2 liều Heplisav-B → XN Anti-HBs sau 1–2 tháng. Nhánh đang tô sáng tương ứng với hồ sơ hiện tại." : "Standard series: 3 doses (0–1–6 mo) or 2-dose Heplisav-B → PVST 1–2 mo later. Highlighted branch matches the active profile."}</div>
+              </div>
             </div>
-            <span class="badge badge-blue">UMP Handbook 2025</span>
+            ${hbvOk ? `<span class="badge badge-verified">${vi ? "HBV: Đạt chuẩn" : "HBV: Protected"}</span>` : `<span class="badge badge-action">${vi ? "HBV: Cần hành động" : "HBV: Action Needed"}</span>`}
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>${vi ? "Vắc-xin" : "Vaccine"}</th>
-                  <th>${vi ? "Số liều / Lịch tiêm" : "Doses / Schedule"}</th>
-                  <th>${vi ? "Tần suất / Nhắc lại" : "Booster / Retest"}</th>
-                  <th>${vi ? "Ghi chú lâm sàng (UMP 2025)" : "Clinical Note (UMP 2025)"}</th>
-                  <th>${vi ? "Trạng thái" : "Status"}</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>${vi ? "1. Viêm gan B (HBV)" : "1. Hepatitis B (HBV)"}</strong><br/><span class="badge badge-verified" style="margin-top:4px;">${vi ? "Cốt lõi N=160" : "Core N=160"}</span></td>
-                  <td>${vi ? "3 liều (0–1–6 tháng) hoặc 2 liều Heplisav-B" : "3 doses (0–1–6 mo) or 2-dose Heplisav-B"}</td>
-                  <td>${vi ? "XN Anti-HBs sau 1–2 tháng; nếu <10 mIU/mL → tiêm lại/challenge" : "Test Anti-HBs 1–2 mo post-series; if <10 → challenge/revaccinate"}</td>
-                  <td>${vi ? "Bắt buộc trước thực tập lâm sàng; phòng lây qua máu/dịch cơ thể" : "Mandatory pre-clinical; protects against blood/body-fluid exposure"}</td>
-                  <td>${hbvOk ? `<span class="badge badge-verified">${vi ? "Đạt ≥10" : "≥10 mIU/mL"}</span>` : `<span class="badge badge-action">${vi ? "Cần bổ sung" : "Action Needed"}</span>`}</td>
-                </tr>
-                <tr>
-                  <td><strong>${vi ? "2. Cúm mùa (Influenza)" : "2. Seasonal Influenza"}</strong></td>
-                  <td>${vi ? "1 liều mỗi năm" : "1 dose annually"}</td>
-                  <td>${vi ? "Tiêm định kỳ hằng năm (trước mùa cúm)" : "Annual before flu season"}</td>
-                  <td>${vi ? "Giảm lây lan trong BV; khuyến cáo mạnh ở ICU, Sản, Nhi" : "Reduces nosocomial transmission; strongly recommended in ICU, OB, Peds"}</td>
-                  <td>${ov.flu ? `<span class="badge badge-verified">${vi ? "Đã ghi nhận" : "Recorded"}</span>` : `<span class="badge badge-pending">${vi ? "Chưa ghi nhận" : "Pending"}</span>`}</td>
-                </tr>
-                <tr>
-                  <td><strong>${vi ? "3. Sởi–Quai bị–Rubella (MMR)" : "3. MMR"}</strong></td>
-                  <td>${vi ? "2 liều cách ≥ 4 tuần (sau 12 tháng tuổi)" : "2 doses ≥4 weeks apart"}</td>
-                  <td>${vi ? "Không cần nhắc sau đủ 2 liều (dịch quai bị → liều 3)" : "No routine booster (3rd dose in mumps outbreak)"}</td>
-                  <td>${vi ? "Bắt buộc có chứng nhận miễn dịch/tiêm trước thực tập" : "Proof of immunity/vaccination required prior to clinical work"}</td>
-                  <td>${ov.mmr ? `<span class="badge badge-verified">${vi ? "Đã ghi nhận" : "Recorded"}</span>` : `<span class="badge badge-pending">${vi ? "Chưa ghi nhận" : "Pending"}</span>`}</td>
-                </tr>
-                <tr>
-                  <td><strong>${vi ? "4. Thủy đậu (Varicella)" : "4. Varicella"}</strong></td>
-                  <td>${vi ? "2 liều cách ≥ 4 tuần" : "2 doses ≥4 weeks apart"}</td>
-                  <td>${vi ? "Không cần nhắc lại" : "No booster required"}</td>
-                  <td>${vi ? "Quan trọng tại khoa Nhi, Sản, HSTC; phòng lây BN suy giảm miễn dịch" : "Key for Peds, OB, ICU; protects immunocompromised patients"}</td>
-                  <td>${ov.varicella ? `<span class="badge badge-verified">${vi ? "Đã ghi nhận" : "Recorded"}</span>` : `<span class="badge badge-pending">${vi ? "Chưa ghi nhận" : "Pending"}</span>`}</td>
-                </tr>
-                <tr>
-                  <td><strong>${vi ? "5. Td / Tdap" : "5. Td / Tdap"}</strong></td>
-                  <td>${vi ? "1 liều Tdap nếu chưa từng tiêm" : "1 adult Tdap dose if never received"}</td>
-                  <td>${vi ? "Nhắc Td/Tdap mỗi 10 năm (mang thai: mỗi thai kỳ)" : "Booster q10 years (each pregnancy)"}</td>
-                  <td>${vi ? "Phòng ho gà, uốn ván, bạch hầu trong môi trường bệnh viện" : "Protects against pertussis, tetanus, diphtheria in hospital"}</td>
-                  <td>${ov.tdap ? `<span class="badge badge-verified">${vi ? "Đã ghi nhận" : "Recorded"}</span>` : `<span class="badge badge-pending">${vi ? "Chưa ghi nhận" : "Pending"}</span>`}</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="flow-stage-body">
+            <div class="flow-root-node">
+              ${vi ? "Bắt đầu: Bộ 3 Xét nghiệm Sàng lọc CDC 2023 (HBsAg • Anti-HBc Total • Anti-HBs định lượng)" : "Start: CDC 2023 Universal Triple Panel (HBsAg • Total Anti-HBc • Quantitative Anti-HBs)"}
+            </div>
+            <div class="flow-connector">↓</div>
+            <div class="flow-branches-3">
+              <!-- Branch A -->
+              <div class="flow-node ${isBranchA ? activeCls : ""}">
+                <div class="flow-node-title">
+                  <span>A. HBsAg (+)</span>
+                  ${isBranchA ? youBadge : ""}
+                </div>
+                <div class="flow-node-desc">${vi ? "Nghi nhiễm HBV cấp/mạn" : "Active / Chronic HBV"}</div>
+                <ul class="flow-sub-list">
+                  <li class="${isBranchA ? "hit" : ""}">${vi ? "Khám chuyên khoa Gan mật (HBV DNA, IgM anti-HBc, ALT)." : "Hepatology referral (HBV DNA, IgM anti-HBc, ALT)."}</li>
+                  <li>${vi ? "Không tiêm vắc-xin HBV." : "Do NOT vaccinate."}</li>
+                  <li>${vi ? "Tham vấn Kiểm soát Nhiễm khuẩn." : "Consult Infection Control."}</li>
+                </ul>
+              </div>
+
+              <!-- Branch B -->
+              <div class="flow-node ${isBranchB ? activeCls : ""}">
+                <div class="flow-node-title">
+                  <span>B. HBsAg (-), Anti-HBc (+)</span>
+                  ${isBranchB ? youBadge : ""}
+                </div>
+                <div class="flow-node-desc">${vi ? "Có tiền sử tiếp xúc virus tự nhiên" : "Prior natural HBV exposure"}</div>
+                <ul class="flow-sub-list">
+                  <li class="${code === "NATURAL_IMMUNITY" ? "hit" : ""}">${vi ? "Anti-HBs ≥10 → Miễn dịch tự nhiên (Không cần tiêm)." : "Anti-HBs ≥10 → Natural immunity (No vaccine)."}</li>
+                  <li class="${code === "ISOLATED_ANTIHBC" ? "hit" : ""}">${vi ? "Anti-HBs <10 → Anti-HBc đơn độc (HBV DNA hoặc 1 mũi Challenge)." : "Anti-HBs <10 → Isolated Anti-HBc (HBV DNA or 1 Challenge)."}</li>
+                  <li class="${(code === "ANTIHBC_POS_NO_HBSAG" || code === "ANTIHBC_POS_NO_ANTIHBS") ? "hit" : ""}">${vi ? "Thiếu HBsAg / Anti-HBs → Bổ sung XN trước khi kết luận." : "Missing HBsAg/Anti-HBs → Complete testing first."}</li>
+                </ul>
+              </div>
+
+              <!-- Branch C -->
+              <div class="flow-node ${isBranchC ? activeCls : ""}">
+                <div class="flow-node-title">
+                  <span>C. HBsAg (- / chưa XN), Anti-HBc (-)</span>
+                  ${isBranchC ? youBadge : ""}
+                </div>
+                <div class="flow-node-desc">${vi ? "Phân tầng theo định lượng Anti-HBs" : "Stratify by Quantitative Anti-HBs"}</div>
+                <ul class="flow-sub-list">
+                  <li class="${(code === "NO_SEROLOGY" || code === "LT10_SERIES") ? "hit" : ""}">${vi ? "Chưa XN / <10 (chưa đủ 3 mũi) → Hoàn tất 3 mũi + XN sau 1–2 tháng." : "Untested / <10 (<3 doses) → Complete 3 doses + PVST."}</li>
+                  <li class="${code === "LT10_CHALLENGE" ? "hit" : ""}">${vi ? "<10 (đã đủ ≥3 mũi) → 1 mũi Challenge + XN lại sau 1–2 tháng." : "<10 (≥3 doses) → 1 Challenge dose + 1–2 mo PVST."}</li>
+                  <li class="${code === "LT10_NONRESPONDER" ? "hit" : ""}">${vi ? "<10 (đã ≥6 mũi) → Non-responder (tư vấn HBIG PEP)." : "<10 (≥6 doses) → Non-responder (HBIG PEP)."}</li>
+                  <li class="${(code === "WEAK_10_99" || code === "ADEQUATE_GE100" || code === "ADEQUATE_MISSING_HBSAG") ? "hit" : ""}">${vi ? "≥10 mIU/mL & HBsAg(-) → Đạt bảo vệ (10–99: cân nhắc booster tùy chọn)." : "≥10 mIU/mL & HBsAg(-) → Protected (10–99: optional booster)."}</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">${vi ? "Mục 4.2 — 6 Vắc-xin Theo Nguy cơ Nghề nghiệp / Vùng dịch" : "Section 4.2 — 6 Occupational &amp; Endemic-Risk Vaccines"}</h3>
-              <p class="card-subtitle">${vi ? "Chỉ áp dụng cho sinh viên/NVYT đi khoa nguy cơ cao, phòng xét nghiệm vi sinh hoặc công tác vùng dịch (Sổ tay UMP 2025, tr. 13)." : "Indicated only for high-risk rotations, microbiology labs, or endemic/outbreak deployment (UMP 2025 Handbook, p. 13)."}</p>
+        <div class="flow-connector">↓</div>
+
+        <!-- BƯỚC 2: 4 Vắc-xin Thiết yếu Bắt buộc (Mục 4.1 UMP 2025) -->
+        <div class="flow-stage">
+          <div class="flow-stage-head">
+            <div style="display:flex;align-items:center;">
+              <span class="flow-step-num">2</span>
+              <div>
+                <strong style="font-size:14px;">${vi ? "Hoàn tất 4 Vắc-xin Thiết yếu Tiền lâm sàng (Mục 4.1 — Sổ tay UMP 2025)" : "Step 2: Complete 4 Essential Pre-Clinical Vaccines (UMP 2025 Section 4.1)"}</strong>
+                <div class="hint">${vi ? "Kiểm tra nhanh 4 thẻ bên dưới; tick cập nhật tại tab 'Hồ sơ & Quét OCR' sau khi tiêm." : "Quickly review the 4 essential cards below; check off in 'Record & OCR Scan' once documented."}</div>
+              </div>
+            </div>
+            <span class="badge ${ess4Done === 4 ? "badge-verified" : "badge-pending"}">${ess4Done} / 4 ${vi ? "đã ghi nhận" : "recorded"}</span>
+          </div>
+          <div class="flow-stage-body">
+            <div class="flow-vax-grid">
+              ${essential4.map(v => `
+                <div class="flow-vax-card ${v.ok ? "done" : "todo"}">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
+                      <strong style="font-size:13px;">${escapeHTML(v.name)}</strong>
+                      <span class="badge ${v.ok ? "badge-verified" : "badge-pending"}">${v.ok ? (vi ? "Đã có" : "Done") : (vi ? "Cần bổ sung" : "Pending")}</span>
+                    </div>
+                    <span class="flow-vax-pill">${escapeHTML(v.sched)}</span>
+                  </div>
+                  <div class="flow-node-desc">${escapeHTML(v.note)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-connector">↓</div>
+
+        <!-- BƯỚC 3: Nhánh rẽ 6 Vắc-xin Theo Nguy cơ Nghề nghiệp (Mục 4.2 UMP 2025) -->
+        <div class="flow-stage">
+          <div class="flow-stage-head">
+            <div style="display:flex;align-items:center;">
+              <span class="flow-step-num">3</span>
+              <div>
+                <strong style="font-size:14px;">${vi ? "Nhánh rẽ Nguy cơ Nghề nghiệp / Vùng dịch (Mục 4.2 — 6 Vắc-xin Tùy chọn)" : "Step 3: Occupational / Endemic-Risk Branch (UMP 2025 Section 4.2)"}</strong>
+                <div class="hint">${vi ? "Không bắt buộc thường quy cho mọi sinh viên — chỉ tiêm khi đi khoa/phòng xét nghiệm hoặc vùng dịch tương ứng." : "Not routine for all students — indicated only for specific high-risk labs, wards, or endemic deployments."}</div>
+              </div>
             </div>
             <span class="badge badge-neutral">${occCount} / 6 ${vi ? "đã ghi nhận" : "recorded"}</span>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>${vi ? "Vắc-xin" : "Vaccine"}</th>
-                  <th>${vi ? "Số liều / Lịch tiêm" : "Schedule"}</th>
-                  <th>${vi ? "Đối tượng khuyến cáo" : "Indicated Group"}</th>
-                  <th>${vi ? "Nhắc lại" : "Booster"}</th>
-                  <th>${vi ? "Trạng thái" : "Status"}</th>
-                </tr>
-              </thead>
-              <tbody>
+          <div class="flow-stage-body">
+            <div class="flow-gate-row">
+              <div class="flow-gate-box">
+                <strong>${vi ? "Cổng sàng lọc nguy cơ:" : "Risk Screening Gate:"}</strong>
+                <div style="margin-top:6px;">${vi ? "• <strong>KHÔNG</strong> đi phòng XN vi sinh, ICU/Truyền nhiễm đặc thù hay vùng dịch → <strong>Chuyển thẳng Trạm Y tế xác minh.</strong>" : "• <strong>NO</strong> special lab, outbreak, or endemic rotation → <strong>Proceed directly to Student Health clearance.</strong>"}</div>
+                <div style="margin-top:6px;">${vi ? "• <strong>CÓ</strong> yếu tố nguy cơ → Đối chiếu 6 nhánh bên phải →" : "• <strong>YES</strong> → Check matching branches on the right →"}</div>
+              </div>
+              <div class="flow-occ-grid">
                 ${OCCUPATIONAL_VACCINES.map((v, i) => {
                   const info = vi ? v.vi : v.en;
                   const done = !!occ[v.key];
                   return `
-                    <tr>
-                      <td><strong>${i + 6}. ${escapeHTML(info.name)}</strong></td>
-                      <td>${escapeHTML(info.schedule)}</td>
-                      <td>${escapeHTML(info.target)}</td>
-                      <td>${escapeHTML(info.booster)}</td>
-                      <td>${done ? `<span class="badge badge-verified">${vi ? "Đã ghi nhận" : "Recorded"}</span>` : `<span class="badge badge-neutral">${vi ? "Theo chỉ định" : "Risk-based"}</span>`}</td>
-                    </tr>
+                    <div class="flow-occ-card ${done ? "done" : ""}">
+                      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:4px;margin-bottom:4px;">
+                        <strong>${escapeHTML(info.name)}</strong>
+                        ${done ? `<span class="badge badge-verified">${vi ? "Đã có" : "Done"}</span>` : ""}
+                      </div>
+                      <div style="color:var(--nhs-blue-dark);font-weight:600;margin-bottom:3px;">${escapeHTML(info.schedule)}</div>
+                      <div class="hint">${escapeHTML(info.target)}</div>
+                    </div>
                   `;
                 }).join("")}
-              </tbody>
-            </table>
+              </div>
+            </div>
+
+            <details class="occ-accordion" style="margin-top:14px;">
+              <summary>
+                <span>${vi ? "Xem bảng tra cứu nguyên văn (Sổ tay Thực hành Lâm sàng Trường Y UMP 2025, tr. 13)" : "View Full Reference Table (UMP-HCMC Clinical Practice Handbook 2025, p. 13)"}</span>
+                <span class="badge badge-neutral">11 ${vi ? "vắc-xin" : "vaccines"}</span>
+              </summary>
+              <div class="occ-body" style="padding:0;">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>${vi ? "Vắc-xin" : "Vaccine"}</th>
+                        <th>${vi ? "Số liều / Lịch tiêm" : "Schedule"}</th>
+                        <th>${vi ? "Đối tượng / Tần suất nhắc" : "Target & Booster"}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${OCCUPATIONAL_VACCINES.map((v, i) => {
+                        const info = vi ? v.vi : v.en;
+                        return `<tr><td><strong>${i + 6}. ${escapeHTML(info.name)}</strong></td><td>${escapeHTML(info.schedule)}</td><td>${escapeHTML(info.target)} &bull; <em>${escapeHTML(info.booster)}</em></td></tr>`;
+                      }).join("")}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
       `;
