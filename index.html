@@ -639,6 +639,8 @@ body {
 }
 
 .field input, .field select {
+  width: 100%;
+  min-width: 0;
   padding: 8px 10px;
   border: 1px solid var(--tblr-border-strong);
   border-radius: var(--radius-sm);
@@ -1148,6 +1150,7 @@ footer.app-footer {
 .vax-acc-grid.cols-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.field.span-2 { grid-column: span 2; }
 .vax-toggle-row {
   display: flex;
   align-items: center;
@@ -1216,6 +1219,7 @@ footer.app-footer {
 }
 @media (max-width: 720px) {
   .form-grid-4, .vax-acc-grid, .vax-acc-grid.cols-2 { grid-template-columns: 1fr; }
+  .field.span-2 { grid-column: span 1; }
   .vax-acc summary { flex-direction: column; align-items: flex-start; }
   .vax-acc-right { width: 100%; justify-content: space-between; }
   .vax-progress-bar { width: 100px; }
@@ -1407,7 +1411,7 @@ footer.app-footer {
                         <input type="text" id="f-antihbs" placeholder="VD: <2.0, 42.5, >1000" />
                       </div>
                       <div class="field"><label data-i18n="lblEvSource">Nguồn minh chứng</label><input type="text" id="f-ev-source" placeholder="VNVC / Long Châu / Phiếu XN..." /></div>
-                      <div class="field" style="grid-column:span 2;"><label data-i18n="lblEvNote">Ghi chú</label><input type="text" id="f-ev-note" /></div>
+                      <div class="field span-2"><label data-i18n="lblEvNote">Ghi chú</label><input type="text" id="f-ev-note" /></div>
                     </div>
                     <div class="vax-upload-box">
                       <div class="vax-upload-head">
