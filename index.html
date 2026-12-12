@@ -1,0 +1,3196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UMP-ImmunoTrack — Pre-Clinical Immunization &amp; Surveillance Platform</title>
+  <style>
+/* ==========================================================================
+   UMP-ImmunoTrack v2.0 — Tabler UI (tabler/tabler) + NHS UK Clinical Care Cards
+   - Clean Academic / Clinical Design System (Zero AI slop, 100% Offline-Safe)
+   - Palette: Tabler Neutral Slate (#182433 / #f6f8fb) + NHS Blue (#005eb8) + Okabe-Ito
+   ========================================================================== */
+:root {
+  --tblr-bg: #f6f8fb;
+  --tblr-surface: #ffffff;
+  --tblr-surface-2: #f8fafc;
+  --tblr-sidebar: #182433;
+  --tblr-sidebar-hover: rgba(255, 255, 255, 0.08);
+  --tblr-sidebar-active: rgba(0, 94, 184, 0.28);
+  --tblr-border: #e6e7e9;
+  --tblr-border-strong: #cbd5e1;
+  --tblr-text: #182433;
+  --tblr-muted: #667382;
+
+  --nhs-blue: #005eb8;
+  --nhs-blue-dark: #003087;
+  --nhs-blue-soft: #e8f1fa;
+  --nhs-green: #007f3b;
+  --nhs-green-soft: #ecfdf5;
+  --nhs-amber: #b45309;
+  --nhs-amber-soft: #fffbeb;
+  --nhs-red: #d5281b;
+  --nhs-red-soft: #fef2f2;
+
+  /* Okabe-Ito colorblind-safe chart palette */
+  --oi-blue: #0072b2;
+  --oi-sky: #56b4e9;
+  --oi-green: #009e73;
+  --oi-orange: #e69f00;
+  --oi-vermilion: #d55e00;
+  --oi-purple: #cc79a7;
+
+  --radius: 8px;
+  --radius-sm: 6px;
+  --shadow-card: 0 1px 2px rgba(24, 36, 51, 0.04), 0 1px 3px rgba(24, 36, 51, 0.03);
+  --shadow-modal: 0 20px 50px rgba(24, 36, 51, 0.28);
+  --sidebar-w: 256px;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tblr-text);
+  background: var(--tblr-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ---- App Shell (Tabler Vertical Sidebar + Page Wrapper) ---- */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--tblr-sidebar);
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--nhs-blue);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+}
+
+.brand-meta h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.brand-meta span {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.sidebar-role-box {
+  padding: 12px 12px 8px;
+}
+
+.role-segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 4px;
+  border-radius: 7px;
+}
+
+.role-seg-btn {
+  border: 0;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.role-seg-btn:hover { color: #fff; background: rgba(255,255,255,0.06); }
+.role-seg-btn.active {
+  background: var(--nhs-blue);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 8px 10px;
+  overflow-y: auto;
+}
+
+.nav-section-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #64748b;
+  padding: 10px 10px 6px;
+}
+
+.nav-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  margin-bottom: 3px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.nav-link:hover {
+  background: var(--tblr-sidebar-hover);
+  color: #ffffff;
+}
+
+.nav-link.active {
+  background: var(--tblr-sidebar-active);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #38bdf8;
+}
+
+.nav-link.active svg { opacity: 1; color: #38bdf8; }
+
+.nav-pill {
+  margin-left: auto;
+  background: var(--nhs-red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sidebar-footer {
+  padding: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.14);
+}
+
+.pdpl-chip {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  padding: 8px 9px;
+  margin-bottom: 10px;
+}
+
+.pdpl-chip strong { color: #e2e8f0; display: block; margin-bottom: 2px; }
+
+.sidebar-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.side-btn {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.side-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+/* ---- Main Page Wrapper ---- */
+.page-wrapper {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.page-header {
+  background: var(--tblr-surface);
+  border-bottom: 1px solid var(--tblr-border);
+  padding: 14px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  border: 1px solid var(--tblr-border-strong);
+  background: #fff;
+  border-radius: 6px;
+  padding: 6px 8px;
+  cursor: pointer;
+  color: var(--tblr-text);
+}
+
+.page-pretitle {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tblr-muted);
+}
+
+.page-title {
+  margin: 1px 0 0;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--tblr-text);
+  letter-spacing: -0.015em;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.profile-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--tblr-surface-2);
+  border: 1px solid var(--tblr-border);
+  border-radius: 7px;
+  padding: 4px 10px;
+}
+
+.profile-picker label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tblr-muted);
+  white-space: nowrap;
+}
+
+.profile-picker select {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tblr-text);
+  outline: none;
+  cursor: pointer;
+  max-width: 240px;
+}
+
+.page-body {
+  padding: 20px 24px 36px;
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ---- Tabler Cards & Grids ---- */
+.view-section { display: none; }
+.view-section.active { display: block; }
+.subtab-panel { display: none; }
+.subtab-panel.active { display: block; }
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.card {
+  background: var(--tblr-surface);
+  border: 1px solid var(--tblr-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--tblr-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: #fff;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--tblr-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-subtitle {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  color: var(--tblr-muted);
+}
+
+.card-body { padding: 18px; }
+
+/* ---- KPI Metric Cards (Tabler Style) ---- */
+.kpi-card {
+  background: var(--tblr-surface);
+  border: 1px solid var(--tblr-border);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpi-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tblr-muted);
+}
+
+.kpi-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: var(--nhs-blue-soft);
+  color: var(--nhs-blue);
+  flex-shrink: 0;
+}
+
+.kpi-value {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 8px 0 4px;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--tblr-muted);
+}
+
+.val-blue { color: var(--nhs-blue); }
+.val-green { color: var(--nhs-green); }
+.val-amber { color: var(--nhs-amber); }
+.val-red { color: var(--nhs-red); }
+
+/* ---- NHS UK Clinical Care Cards ---- */
+.nhs-care-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--tblr-border);
+  overflow: hidden;
+  margin-bottom: 18px;
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+.nhs-care-card-head {
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.nhs-care-card.urgent { border-left: 5px solid var(--nhs-red); }
+.nhs-care-card.urgent .nhs-care-card-head { background: var(--nhs-red); color: #ffffff; }
+
+.nhs-care-card.warning { border-left: 5px solid #d97706; }
+.nhs-care-card.warning .nhs-care-card-head { background: #fef3c7; color: #78350f; border-bottom: 1px solid #fde68a; }
+
+.nhs-care-card.cleared { border-left: 5px solid var(--nhs-green); }
+.nhs-care-card.cleared .nhs-care-card-head { background: var(--nhs-green); color: #ffffff; }
+
+.nhs-care-card-body {
+  padding: 16px 18px;
+  background: #ffffff;
+}
+
+.nhs-care-card-body ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.nhs-care-card-body li {
+  margin-bottom: 7px;
+  font-size: 13.5px;
+  color: var(--tblr-text);
+}
+
+.nhs-care-card-body li:last-child { margin-bottom: 0; }
+
+/* ---- Badges & Status Dots ---- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge-verified { background: var(--nhs-green-soft); color: var(--nhs-green); border: 1px solid #a7f3d0; }
+.badge-pending { background: var(--nhs-amber-soft); color: var(--nhs-amber); border: 1px solid #fde68a; }
+.badge-action { background: var(--nhs-red-soft); color: var(--nhs-red); border: 1px solid #fecaca; }
+.badge-neutral { background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; }
+.badge-neutral::before { display: none; }
+.badge-blue { background: var(--nhs-blue-soft); color: var(--nhs-blue-dark); border: 1px solid #bfdbfe; }
+.badge-blue::before { display: none; }
+
+/* ---- Buttons ---- */
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--nhs-blue);
+  color: #ffffff;
+}
+
+.btn:hover { background: var(--nhs-blue-dark); }
+.btn-secondary { background: #ffffff; color: var(--tblr-text); border-color: var(--tblr-border-strong); }
+.btn-secondary:hover { background: #f1f5f9; }
+.btn-green { background: var(--nhs-green); color: #ffffff; }
+.btn-green:hover { background: #00662f; }
+.btn-red { background: var(--nhs-red); color: #ffffff; }
+.btn-red:hover { background: #b01e13; }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+
+/* ---- OCR Dropzone & Forms ---- */
+.ocr-dropzone {
+  border: 1.5px dashed #94a3b8;
+  border-radius: var(--radius);
+  background: var(--tblr-surface-2);
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.ocr-dropzone-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ocr-status {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--nhs-blue-soft);
+  border: 1px solid #bfdbfe;
+  color: var(--nhs-blue-dark);
+  font-size: 12.5px;
+}
+
+.ocr-preview-wrap {
+  margin-top: 12px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.ocr-thumb {
+  max-height: 150px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--tblr-border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--tblr-text);
+}
+
+.field input, .field select {
+  padding: 8px 10px;
+  border: 1px solid var(--tblr-border-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--tblr-text);
+  background: #ffffff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field input:focus, .field select:focus {
+  outline: none;
+  border-color: var(--nhs-blue);
+  box-shadow: 0 0 0 3px rgba(0, 94, 184, 0.14);
+}
+
+.hint { font-size: 11.5px; color: var(--tblr-muted); }
+
+/* ---- Vaccine Checkboxes Grid ---- */
+.vax-check-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.vax-check-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.vax-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid var(--tblr-border);
+  border-radius: var(--radius-sm);
+  background: var(--tblr-surface-2);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.vax-check-item:hover { border-color: var(--nhs-blue); background: var(--nhs-blue-soft); }
+.vax-check-item input[type="checkbox"] {
+  margin-top: 2px;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--nhs-blue);
+  flex-shrink: 0;
+}
+
+details.occ-accordion {
+  margin-top: 12px;
+  border: 1px solid var(--tblr-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+}
+
+details.occ-accordion summary {
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--nhs-blue-dark);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--tblr-surface-2);
+}
+
+details.occ-accordion[open] summary { border-bottom: 1px solid var(--tblr-border); }
+details.occ-accordion .occ-body { padding: 12px 14px; }
+
+/* ---- Tables (Tabler Style) ---- */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--tblr-muted);
+  background: var(--tblr-surface-2);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--tblr-border);
+  white-space: nowrap;
+}
+
+tbody td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--tblr-border);
+  vertical-align: middle;
+}
+
+tbody tr:hover { background: #f8fafc; }
+tbody tr:last-child td { border-bottom: 0; }
+
+/* ---- Charts (SVG Donut + Tabler Bars) ---- */
+.donut-layout {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--tblr-border);
+}
+
+.donut-legend { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 8px; }
+.legend-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+.legend-left { display: flex; align-items: center; gap: 8px; }
+.legend-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+.bar-item { margin-bottom: 11px; }
+.bar-item:last-child { margin-bottom: 0; }
+.bar-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  margin-bottom: 5px;
+}
+.bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e9eef5;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* ---- Modal ---- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 36, 51, 0.56);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1500;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal-dialog {
+  background: #ffffff;
+  border-radius: 10px;
+  max-width: 640px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-modal);
+  border: 1px solid var(--tblr-border);
+}
+
+.modal-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--tblr-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-content { padding: 18px; }
+
+.modal-foot {
+  padding: 12px 18px;
+  border-top: 1px solid var(--tblr-border);
+  background: var(--tblr-surface-2);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.notice-strip {
+  font-size: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--nhs-blue-soft);
+  border: 1px solid #bfdbfe;
+  color: var(--nhs-blue-dark);
+}
+
+footer.app-footer {
+  margin-top: auto;
+  padding: 14px 24px;
+  border-top: 1px solid var(--tblr-border);
+  background: #fff;
+  color: var(--tblr-muted);
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---- Responsive ---- */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 36, 51, 0.45);
+  z-index: 950;
+}
+
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2 { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vax-check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vax-check-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 820px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.open { display: block; }
+  .page-wrapper { margin-left: 0; }
+  .mobile-menu-btn { display: inline-flex; }
+  .page-header { padding: 12px 16px; }
+  .page-body { padding: 14px 16px 28px; }
+  .form-grid, .grid-4, .vax-check-grid, .vax-check-grid.cols-3 { grid-template-columns: 1fr; }
+}
+  </style>
+  <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+  <div id="sidebar-overlay" class="sidebar-overlay" onclick="UMPApp.toggleSidebar(false)"></div>
+
+  <div class="app-shell">
+    <!-- ================= TABLER VERTICAL SIDEBAR ================= -->
+    <aside id="app-sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-badge">UMP</div>
+        <div class="brand-meta">
+          <h1>UMP-ImmunoTrack</h1>
+          <span data-i18n="brandSub">Trường Y • ĐH Y Dược TP.HCM</span>
+        </div>
+      </div>
+
+      <div class="sidebar-role-box">
+        <div class="role-segmented" role="tablist">
+          <button id="btn-role-student" class="role-seg-btn active" onclick="UMPApp.switchRole('student')" data-i18n="roleStudent">Sinh viên</button>
+          <button id="btn-role-school" class="role-seg-btn" onclick="UMPApp.switchRole('school')" data-i18n="roleSchool">Nhà trường</button>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- Student Navigation -->
+        <div id="subnav-student">
+          <div class="nav-section-label" data-i18n="navStudentSec">Cổng Sinh viên</div>
+          <button class="nav-link active" data-tab="portal-record" onclick="UMPApp.switchSubTab('student','portal-record',this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7v-1a2 2 0 0 1 2 -2h2"/><path d="M4 17v1a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v1"/><path d="M16 20h2a2 2 0 0 0 2 -2v-1"/><path d="M5 12l14 0"/></svg>
+            <span data-i18n="tabRecord">Hồ sơ &amp; Quét OCR</span>
+          </button>
+          <button class="nav-link" data-tab="portal-guide" onclick="UMPApp.switchSubTab('student','portal-guide',this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><path d="M12 9v6"/><path d="M9 12h6"/></svg>
+            <span data-i18n="tabGuide">Sổ tay Miễn dịch (2025)</span>
+          </button>
+          <button class="nav-link" data-tab="portal-schedule" onclick="UMPApp.switchSubTab('student','portal-schedule',this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M4 11h16"/><path d="M11 15h1"/><path d="M12 15v3"/></svg>
+            <span data-i18n="tabSchedule">Lịch tiêm &amp; XN (.ics)</span>
+          </button>
+        </div>
+
+        <!-- School Navigation -->
+        <div id="subnav-school" style="display:none;">
+          <div class="nav-section-label" data-i18n="navSchoolSec">Dashboard Nhà trường</div>
+          <button class="nav-link active" data-tab="dash-overview" onclick="UMPApp.switchSubTab('school','dash-overview',this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"/><path d="M12 3v9h9"/></svg>
+            <span data-i18n="tabDashOver">Giám sát &amp; N=160</span>
+          </button>
+          <button class="nav-link" data-tab="dash-queue" onclick="UMPApp.switchSubTab('school','dash-queue',this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h-2a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-12a2 2 0 0 0 -2 -2h-2"/><path d="M9 3m0 2a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v0a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2z"/><path d="M9 14l2 2l4 -4"/></svg>
+            <span data-i18n="tabDashQueue">Hàng đợi Duyệt</span>
+            <span id="sidebar-pending-pill" class="nav-pill" style="display:none;">0</span>
+          </button>
+          <button class="nav-link" data-tab="dash-filter" onclick="UMPApp.switchSubTab('school','dash-filter',this)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z"/></svg>
+            <span data-i18n="tabDashFilter">Lọc Can thiệp &amp; CSV</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="pdpl-chip">
+          <strong data-i18n="pdplShortTitle">An toàn PDPL (NĐ 13/2023)</strong>
+          <span data-i18n="pdplShortDesc">0% dữ liệu cá thể N=160 • OCR chạy cục bộ trên trình duyệt.</span>
+        </div>
+        <div class="sidebar-actions">
+          <button id="btn-reset-demo" class="side-btn" onclick="UMPApp.resetDemoData()" title="Reset demo records">↺ Demo</button>
+          <button id="btn-lang" class="side-btn" onclick="UMPApp.toggleLang()">EN</button>
+        </div>
+        <button id="btn-clear-local" class="side-btn" style="width:100%;margin-top:6px;border-color:rgba(248,113,113,0.4);color:#fca5a5;" onclick="UMPApp.clearLocalData()" data-i18n="btnClearLocal">Xóa dữ liệu máy này</button>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN PAGE WRAPPER ================= -->
+    <div class="page-wrapper">
+      <header class="page-header">
+        <div class="header-left">
+          <button class="mobile-menu-btn" onclick="UMPApp.toggleSidebar(true)" aria-label="Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <div class="page-pretitle" id="header-pretitle">UMP-HCMC &bull; CDC 2023 &amp; SỔ TAY THLS 2025</div>
+            <h2 class="page-title" id="header-title" data-i18n="hdrStudentTitle">Cổng Hồ sơ Miễn dịch Sinh viên</h2>
+          </div>
+        </div>
+        <div class="header-right">
+          <div id="student-picker-wrap" class="profile-picker">
+            <label for="active-student-select" data-i18n="activeProfileLbl">Hồ sơ:</label>
+            <select id="active-student-select" onchange="UMPApp.selectStudent(this.value)"></select>
+          </div>
+          <button id="header-csv-btn" class="btn btn-secondary btn-sm" style="display:none;" onclick="UMPApp.exportSchoolCSV()" data-i18n="btnExportCSV">Xuất CSV</button>
+        </div>
+      </header>
+
+      <main class="page-body">
+        <!-- ================= STUDENT PORTAL ================= -->
+        <section id="view-student" class="view-section active">
+          <div id="student-status-banner"></div>
+
+          <!-- Student Tab 1: Record & OCR -->
+          <div id="portal-record" class="subtab-panel active">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title" data-i18n="ocrCardTitle">Quét OCR Minh chứng (VNVC / Long Châu / Sổ tiêm / Phiếu XN)</h3>
+                  <p class="card-subtitle" data-i18n="ocrHint">Tải ảnh chụp sổ tiêm, màn hình VNVC/Long Châu hoặc phiếu xét nghiệm (xử lý cục bộ trên trình duyệt — không gửi lên máy chủ).</p>
+                </div>
+                <span class="badge badge-blue" data-i18n="ocrBadge">Client-Side Browser OCR (Offline Demo Fallback)</span>
+              </div>
+              <div class="card-body">
+                <div class="ocr-dropzone">
+                  <div class="ocr-dropzone-top">
+                    <input type="file" id="ocr-file-input" accept="image/*" onchange="UMPApp.handleFileUpload(this.files[0])" />
+                    <div class="btn-row">
+                      <button type="button" class="btn btn-secondary btn-sm" onclick="UMPApp.runSampleOCR('vnvc')" data-i18n="btnSampleVNVC">Mẫu: App VNVC</button>
+                      <button type="button" class="btn btn-secondary btn-sm" onclick="UMPApp.runSampleOCR('longchau')" data-i18n="btnSampleLC">Mẫu: Long Châu</button>
+                      <button type="button" class="btn btn-secondary btn-sm" onclick="UMPApp.runSampleOCR('lab')" data-i18n="btnSampleLab">Mẫu: Phiếu XN BV ĐH Y Dược</button>
+                    </div>
+                  </div>
+                  <div id="ocr-status-box" class="ocr-status"></div>
+                  <div id="ocr-preview-area" class="ocr-preview-wrap"></div>
+                </div>
+
+                <h4 style="margin:0 0 12px;font-size:14px;font-weight:700;" data-i18n="hitlTitle">Xác nhận Thông tin Cá nhân &amp; Bộ 3 Huyết thanh HBV (Human-in-the-loop)</h4>
+                <div class="form-grid">
+                  <div class="field"><label data-i18n="lblId">MSSV / Student ID</label><input type="text" id="f-id" /></div>
+                  <div class="field"><label data-i18n="lblName">Họ và tên / Full Name</label><input type="text" id="f-name" /></div>
+                  <div class="field"><label data-i18n="lblClass">Lớp / Class</label><input type="text" id="f-class" /></div>
+                  <div class="field">
+                    <label data-i18n="lblHousing">Nơi ở hiện tại / Housing</label>
+                    <select id="f-housing">
+                      <option value="dormitory" data-i18n="optDorm">Ký túc xá</option>
+                      <option value="family" data-i18n="optFamily">Gia đình</option>
+                      <option value="rental" data-i18n="optRental">Nhà trọ / Chung cư</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="lblHbvHist">Tiền sử tiêm Viêm gan B / HBV History</label>
+                    <select id="f-hbv-hist">
+                      <option value="unvaccinated" data-i18n="optUnvax">Chưa tiêm</option>
+                      <option value="vaccinated_incomplete" data-i18n="optInc">Đã tiêm chưa đủ (&lt;3 mũi)</option>
+                      <option value="vaccinated_complete" data-i18n="optComp">Đã tiêm đủ (&ge;3 mũi / 2 liều Heplisav-B)</option>
+                      <option value="parent_reported" data-i18n="optParent">Không nhớ — Cha mẹ nói có</option>
+                      <option value="unknown" data-i18n="optUnknown">Hoàn toàn không rõ</option>
+                    </select>
+                  </div>
+                  <div class="field"><label data-i18n="lblDoses">Số mũi HBV đã tiêm / HBV Doses</label><input type="number" id="f-hbv-doses" min="0" max="6" /></div>
+                  <div class="field"><label data-i18n="lblLastDate">Ngày tiêm mũi gần nhất / Last Dose Date</label><input type="date" id="f-last-date" /></div>
+                  <div class="field">
+                    <label>HBsAg (CDC 2023)</label>
+                    <select id="f-hbsag">
+                      <option value="not_tested" data-i18n="optNotTested">Chưa xét nghiệm</option>
+                      <option value="negative" data-i18n="optNeg">Âm tính</option>
+                      <option value="positive" data-i18n="optPos">Dương tính</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>Anti-HBc Total (CDC 2023)</label>
+                    <select id="f-antihbc">
+                      <option value="not_tested" data-i18n="optNotTested">Chưa xét nghiệm</option>
+                      <option value="negative" data-i18n="optNeg">Âm tính</option>
+                      <option value="positive" data-i18n="optPos">Dương tính</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label data-i18n="lblAntiHbs">Anti-HBs định lượng (mIU/mL)</label>
+                    <input type="text" id="f-antihbs" placeholder="VD: <2.0, <3.1, 42.5, >1000" />
+                    <span class="hint" data-i18n="titerHint">Hỗ trợ ngưỡng sàn/trần (&lt;2.0, &lt;3.1, &lt;5.0, &gt;1000)</span>
+                  </div>
+                  <div class="field"><label data-i18n="lblEvSource">Nguồn minh chứng / Evidence Source</label><input type="text" id="f-ev-source" placeholder="VNVC / Long Châu / Phiếu XN..." /></div>
+                  <div class="field"><label data-i18n="lblEvNote">Ghi chú trích xuất / Notes</label><input type="text" id="f-ev-note" /></div>
+                </div>
+
+                <h4 style="margin:20px 0 8px;font-size:14px;font-weight:700;" data-i18n="essentialTitle">Mục 4.1 — Vắc-xin Thiết yếu Tiền lâm sàng (Sổ tay UMP 2025, tr. 12–13)</h4>
+                <div class="vax-check-grid">
+                  <label class="vax-check-item"><input type="checkbox" id="chk-flu" /><div><strong>Cúm mùa (Influenza)</strong><div class="hint">1 liều hằng năm (ICU, Sản, Nhi)</div></div></label>
+                  <label class="vax-check-item"><input type="checkbox" id="chk-mmr" /><div><strong>Sởi–Quai bị–Rubella (MMR)</strong><div class="hint">2 liều cách &ge;4 tuần</div></div></label>
+                  <label class="vax-check-item"><input type="checkbox" id="chk-varicella" /><div><strong>Thủy đậu (Varicella)</strong><div class="hint">2 liều cách &ge;4 tuần</div></div></label>
+                  <label class="vax-check-item"><input type="checkbox" id="chk-tdap" /><div><strong>Td / Tdap</strong><div class="hint">1 liều Tdap &rarr; nhắc mỗi 10 năm</div></div></label>
+                </div>
+
+                <details class="occ-accordion">
+                  <summary>
+                    <span data-i18n="occAccordionTitle">Mục 4.2 — 6 Vắc-xin Theo Nguy cơ Nghề nghiệp / Vùng dịch (Tùy chọn, Sổ tay UMP 2025 tr. 13)</span>
+                    <span class="badge badge-neutral" id="occ-count-badge">0 / 6</span>
+                  </summary>
+                  <div class="occ-body">
+                    <div class="vax-check-grid cols-3">
+                      <label class="vax-check-item"><input type="checkbox" id="chk-meningo" /><div><strong>Não mô cầu (MenACWY + MenB)</strong><div class="hint">XN, Hồi sức, Truyền nhiễm</div></div></label>
+                      <label class="vax-check-item"><input type="checkbox" id="chk-rabies" /><div><strong>Dại — PrEP (Rabies)</strong><div class="hint">3 liều (0–7–21/28 ngày)</div></div></label>
+                      <label class="vax-check-item"><input type="checkbox" id="chk-hepa" /><div><strong>Viêm gan A (Hepatitis A)</strong><div class="hint">2 liều (0–6 tháng)</div></div></label>
+                      <label class="vax-check-item"><input type="checkbox" id="chk-typhoid" /><div><strong>Thương hàn (Typhoid)</strong><div class="hint">1 liều, nhắc mỗi 3 năm</div></div></label>
+                      <label class="vax-check-item"><input type="checkbox" id="chk-je" /><div><strong>Viêm não Nhật Bản (JE)</strong><div class="hint">2 liều cách 1–4 tuần</div></div></label>
+                      <label class="vax-check-item"><input type="checkbox" id="chk-yf" /><div><strong>Sốt vàng (Yellow Fever)</strong><div class="hint">1 liều duy nhất (IHR)</div></div></label>
+                    </div>
+                  </div>
+                </details>
+
+                <div class="notice-strip" style="margin-top:16px;">
+                  <div style="margin-bottom:6px;font-weight:700;" data-i18n="protoDisclaimer">Chế độ Nguyên mẫu / Thí điểm cục bộ — Không thay thế cổng SSO chính thức của UMP-HCMC.</div>
+                  <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:12.5px;">
+                    <input type="checkbox" id="chk-pdpl-consent" style="margin-top:2px;accent-color:var(--nhs-blue);" />
+                    <span data-i18n="pdplConsentText">Tôi đồng ý lưu thông tin &amp; ảnh minh chứng thử nghiệm cục bộ trên trình duyệt này để đánh giá khả dụng (Điều 11 NĐ 13/2023/NĐ-CP) và hiểu có thể xóa bất cứ lúc nào.</span>
+                  </label>
+                </div>
+                <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+                  <button type="button" class="btn" onclick="UMPApp.saveCurrentStudentForm()" data-i18n="btnSaveProfile">Lưu Hồ sơ &amp; Gửi Duyệt Minh chứng</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Student Tab 2: CDC 2023 & UMP 2025 Handbook Guide -->
+          <div id="portal-guide" class="subtab-panel">
+            <div id="cdc-guide-output"></div>
+          </div>
+
+          <!-- Student Tab 3: Schedule & .ics -->
+          <div id="portal-schedule" class="subtab-panel">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title" data-i18n="schedTitle">Lịch Tiêm bù &amp; Xét nghiệm Kiểm chứng Tự động</h3>
+                  <p class="card-subtitle" data-i18n="schedSub">Khắc phục tỷ lệ bỏ dở phác đồ tiêm đuổi (88,2% thất bại ở nhóm người lớn trong dữ liệu UMP N=160). Tuân thủ nguyên tắc CDC ACIP: không tiêm lại từ đầu nếu trễ lịch.</p>
+                </div>
+                <button type="button" class="btn btn-green" onclick="UMPApp.downloadICS()" data-i18n="btnDownloadICS">Tải lịch nhắc (.ics)</button>
+              </div>
+              <div class="card-body">
+                <div id="schedule-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SCHOOL DASHBOARD ================= -->
+        <section id="view-school" class="view-section">
+          <div id="school-kpis" class="grid-4"></div>
+
+          <!-- School Tab 1: Overview & N=160 Baseline -->
+          <div id="dash-overview" class="subtab-panel active">
+            <div class="grid-2">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" data-i18n="dashBaseTitle">Đối chuẩn Dịch tễ UMP-HCMC (Baseline N = 160)</h3>
+                    <p class="card-subtitle" data-i18n="dashBaseSub">Phân bố nồng độ Anti-HBs và tỷ lệ chưa đạt bảo vệ (&lt;10 mIU/mL) theo phân nhóm — chỉ sử dụng thống kê tổng hợp ẩn danh.</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div id="baseline-donut"></div>
+                  <div id="baseline-bars"></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" data-i18n="dashGapTitle">Khoảng trống Hồ sơ &amp; Bao phủ Vắc-xin Thiết yếu</h3>
+                    <p class="card-subtitle" data-i18n="dashGapSub">Nhóm KTX thiếu sổ/số mũi cao nhất (41,2%–58,8%) và theo dõi 4 vắc-xin thiết yếu còn lại (Sổ tay UMP 2025).</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div id="housing-and-vax-bars"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- School Tab 2: Verification Queue -->
+          <div id="dash-queue" class="subtab-panel">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title" data-i18n="queueTitle">Hàng đợi Duyệt Minh chứng (Trạm Y tế / P. Công tác SV)</h3>
+                  <p class="card-subtitle" data-i18n="queueSub">Cán bộ kiểm tra ảnh sổ tiêm / phiếu xét nghiệm trước khi cấp trạng thái "Đã xác minh đi lâm sàng".</p>
+                </div>
+                <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;">
+                  <input type="checkbox" id="chk-queue-pending-only" onchange="UMPApp.renderSchoolDashboard()" style="accent-color:var(--nhs-blue);" />
+                  <span data-i18n="queuePendingOnly">Chỉ hiện Chờ duyệt</span>
+                </label>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="thId">MSSV</th>
+                      <th data-i18n="thStudent">Sinh viên</th>
+                      <th data-i18n="thSerology">Huyết thanh HBV</th>
+                      <th data-i18n="thSource">Nguồn minh chứng</th>
+                      <th data-i18n="thStatus">Trạng thái</th>
+                      <th data-i18n="thAction">Thao tác duyệt</th>
+                    </tr>
+                  </thead>
+                  <tbody id="queue-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- School Tab 3: Action Filter & CSV Export -->
+          <div id="dash-filter" class="subtab-panel">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title" data-i18n="filterTitle">Danh sách Cần Can thiệp &amp; Xuất Báo cáo</h3>
+                  <p class="card-subtitle" data-i18n="filterSub">Lọc nhanh sinh viên cần nhắc tiêm hoặc bổ sung xét nghiệm bộ 3 trước khi phân khoa lâm sàng.</p>
+                </div>
+                <div class="btn-row">
+                  <select id="dash-filter-select" onchange="UMPApp.renderFilterTable()" style="padding:7px 10px;border:1px solid var(--tblr-border-strong);border-radius:6px;font-family:inherit;font-size:13px;">
+                    <option value="ALL" data-i18n="fltAll">Tất cả sinh viên</option>
+                    <option value="LT10">Anti-HBs &lt;10 mIU/mL</option>
+                    <option value="NO_HBSAG" data-i18n="fltNoHbsag">Thiếu sàng lọc HBsAg</option>
+                    <option value="INC3" data-i18n="fltInc3">Chưa đủ 3 mũi HBV</option>
+                    <option value="DORM" data-i18n="fltDorm">Ở Ký túc xá</option>
+                    <option value="PENDING" data-i18n="fltPending">Đang chờ duyệt</option>
+                  </select>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="UMPApp.exportSchoolCSV()" data-i18n="btnExportCSV">Xuất CSV (Excel)</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="thId">MSSV</th>
+                      <th data-i18n="thStudent">Sinh viên</th>
+                      <th data-i18n="thHousing">Nơi ở</th>
+                      <th data-i18n="thDoses">Số mũi HBV</th>
+                      <th>Anti-HBs</th>
+                      <th data-i18n="thRec">Khuyến cáo CDC 2023</th>
+                      <th data-i18n="thStatus">Trạng thái duyệt</th>
+                    </tr>
+                  </thead>
+                  <tbody id="filter-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>UMP-ImmunoTrack v2.0 &bull; Tabler UI + NHS Clinical Care Cards &bull; Sổ tay THLS Trường Y UMP (2025)</span>
+        <span>Baseline Benchmark: Audited UMP-HCMC N=160 (Aggregated Only &bull; PDPL-Safe)</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Evidence Inspection Modal -->
+  <div id="evidence-modal" class="modal-backdrop" onclick="if(event.target===this) UMPApp.closeModal()">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 class="card-title" data-i18n="modalTitle">Kiểm tra Minh chứng Sinh viên / Evidence Review</h3>
+        <button class="btn btn-secondary btn-sm" onclick="UMPApp.closeModal()">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-content"></div>
+      <div class="modal-foot">
+        <button class="btn btn-red btn-sm" onclick="UMPApp.rejectFromModal()" data-i18n="btnReject">Yêu cầu bổ sung</button>
+        <button class="btn btn-green btn-sm" onclick="UMPApp.approveFromModal()" data-i18n="btnApprove">Duyệt đạt</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+// PDPL-Safe Aggregated Baseline from Audited N=160 UMP-HCMC Dataset
+// ZERO individual study participant records are included in this file.
+window.UMP_BASELINE_N160 = {
+  "cohort_name": "UMP-HCMC First-Year Medical Students (Audited Baseline)",
+  "n_total": 160,
+  "median_titer": 4.0,
+  "tiers": {
+    "lt10": {
+      "n": 101,
+      "pct": 63.1
+    },
+    "w10_99": {
+      "n": 23,
+      "pct": 14.4
+    },
+    "ge100": {
+      "n": 36,
+      "pct": 22.5
+    }
+  },
+  "recall_gap": {
+    "n": 48,
+    "pct": 30.0,
+    "vax_unknown_doses_n": 26,
+    "vax_unknown_doses_pct": 33.8
+  },
+  "vaccination_strata": {
+    "unvaccinated": {
+      "n": 35,
+      "lt10": 32,
+      "pct_lt10": 91.4
+    },
+    "parent_reported": {
+      "n": 38,
+      "lt10": 24,
+      "pct_lt10": 63.2
+    },
+    "unknown": {
+      "n": 10,
+      "lt10": 4,
+      "pct_lt10": 40.0
+    },
+    "vaccinated": {
+      "n": 77,
+      "lt10": 41,
+      "pct_lt10": 53.2
+    }
+  },
+  "subgroups": {
+    "incomplete_3dose": {
+      "n": 43,
+      "lt10": 32,
+      "pct_lt10": 74.4
+    },
+    "complete_3dose": {
+      "n": 8,
+      "lt10": 1,
+      "pct_lt10": 12.5
+    },
+    "no_booster": {
+      "n": 25,
+      "lt10": 17,
+      "pct_lt10": 68.0
+    },
+    "has_booster": {
+      "n": 35,
+      "lt10": 16,
+      "pct_lt10": 45.7
+    },
+    "adult_catchup": {
+      "n": 34,
+      "lt10": 30,
+      "pct_lt10": 88.2,
+      "incomplete_pct": 94.1
+    }
+  },
+  "housing_recall_gap": {
+    "dormitory": {
+      "n": 17,
+      "recall_gap_n": 7,
+      "recall_gap_pct": 41.2,
+      "any_missing_n": 10,
+      "any_missing_pct": 58.8
+    },
+    "family": {
+      "n": 77,
+      "recall_gap_n": 25,
+      "recall_gap_pct": 32.5,
+      "any_missing_n": 38,
+      "any_missing_pct": 49.4
+    },
+    "rental": {
+      "n": 66,
+      "recall_gap_n": 16,
+      "recall_gap_pct": 24.2,
+      "any_missing_n": 26,
+      "any_missing_pct": 39.4
+    }
+  },
+  "lab_censoring": {
+    "floor_2_0": 44,
+    "floor_3_1": 25,
+    "floor_5_0": 11,
+    "ceiling_1000": 8,
+    "total_censored_n": 88,
+    "total_censored_pct": 55.0
+  }
+};
+
+// Fictional Synthetic Demo Profiles for Interactive Workflow Testing
+window.UMP_DEMO_PROFILES = [
+  {
+    "id": "DEMO-Y24-001",
+    "name": "Nguyễn Minh Quân (Mẫu)",
+    "name_en": "Nguyen Minh Quan (Demo)",
+    "class_code": "Y2024-A",
+    "housing": "dormitory",
+    "hbv_history": "vaccinated_incomplete",
+    "hbv_doses": 2,
+    "last_dose_date": "2026-09-15",
+    "hbsag": "negative",
+    "antihbc": "not_tested",
+    "antihbs_raw": "<2.0",
+    "antihbs_val": 2.0,
+    "other_vaccines": { "flu": true, "mmr": true, "varicella": false, "tdap": false },
+    "occ_vaccines": {},
+    "evidence_source": "VNVC App Screenshot",
+    "evidence_source_en": "VNVC App Screenshot",
+    "evidence_note": "Engerix-B mũi 1 (15/08/2026), mũi 2 (15/09/2026) + Phiếu XN Anti-HBs <2.0 mIU/mL",
+    "evidence_note_en": "Engerix-B dose 1 (2026-08-15), dose 2 (2026-09-15) + Anti-HBs <2.0 mIU/mL",
+    "verification_status": "pending",
+    "reviewer_note": "",
+    "reviewer_note_en": ""
+  },
+  {
+    "id": "DEMO-Y24-002",
+    "name": "Trần Thảo Vy (Mẫu)",
+    "name_en": "Tran Thao Vy (Demo)",
+    "class_code": "Y2024-A",
+    "housing": "family",
+    "hbv_history": "vaccinated_complete",
+    "hbv_doses": 3,
+    "last_dose_date": "2025-11-10",
+    "hbsag": "negative",
+    "antihbc": "negative",
+    "antihbs_raw": "248.5",
+    "antihbs_val": 248.5,
+    "other_vaccines": { "flu": true, "mmr": true, "varicella": true, "tdap": true },
+    "occ_vaccines": {},
+    "evidence_source": "Phiếu XN BV ĐH Y Dược",
+    "evidence_source_en": "UMP Hospital Lab Slip",
+    "evidence_note": "Đủ 3 mũi Heberbiovac + Bộ 3 HBsAg(-), Anti-HBc(-), Anti-HBs 248.5 mIU/mL",
+    "evidence_note_en": "3 doses Heberbiovac + Triple Panel HBsAg(-), Anti-HBc(-), Anti-HBs 248.5 mIU/mL",
+    "verification_status": "verified",
+    "reviewer_note": "Đạt chuẩn miễn dịch tiền lâm sàng.",
+    "reviewer_note_en": "Cleared for pre-clinical hospital rotations."
+  },
+  {
+    "id": "DEMO-Y24-003",
+    "name": "Lê Hoàng Phúc (Mẫu)",
+    "name_en": "Le Hoang Phuc (Demo)",
+    "class_code": "Y2024-B",
+    "housing": "dormitory",
+    "hbv_history": "unvaccinated",
+    "hbv_doses": 0,
+    "last_dose_date": "",
+    "hbsag": "not_tested",
+    "antihbc": "not_tested",
+    "antihbs_raw": "",
+    "antihbs_val": null,
+    "other_vaccines": { "flu": false, "mmr": false, "varicella": false, "tdap": false },
+    "occ_vaccines": {},
+    "evidence_source": "Chưa nộp minh chứng",
+    "evidence_source_en": "No evidence submitted",
+    "evidence_note": "Chưa tiêm VGB và chưa xét nghiệm bộ 3.",
+    "evidence_note_en": "Unvaccinated and no triple-panel serology yet.",
+    "verification_status": "needs_action",
+    "reviewer_note": "Cần làm bộ 3 xét nghiệm và bắt đầu phác đồ 3 mũi (0-1-6).",
+    "reviewer_note_en": "Requires CDC 2023 triple panel and 3-dose series (0-1-6 mo)."
+  },
+  {
+    "id": "DEMO-Y24-004",
+    "name": "Phạm Ngọc Hân (Mẫu)",
+    "name_en": "Pham Ngoc Han (Demo)",
+    "class_code": "Y2024-B",
+    "housing": "rental",
+    "hbv_history": "parent_reported",
+    "hbv_doses": 0,
+    "last_dose_date": "",
+    "hbsag": "negative",
+    "antihbc": "not_tested",
+    "antihbs_raw": "38.4",
+    "antihbs_val": 38.4,
+    "other_vaccines": { "flu": true, "mmr": true, "varicella": true, "tdap": false },
+    "occ_vaccines": {},
+    "evidence_source": "Long Châu Tiêm chủng",
+    "evidence_source_en": "Long Chau Vaccination Center",
+    "evidence_note": "Không còn sổ giấy thời nhỏ; mới XN Anti-HBs 38.4 mIU/mL, HBsAg(-).",
+    "evidence_note_en": "Lost childhood booklet; Anti-HBs 38.4 mIU/mL, HBsAg(-).",
+    "verification_status": "pending",
+    "reviewer_note": "",
+    "reviewer_note_en": ""
+  },
+  {
+    "id": "DEMO-Y24-005",
+    "name": "Võ Gia Bảo (Mẫu)",
+    "name_en": "Vo Gia Bao (Demo)",
+    "class_code": "Y2024-C",
+    "housing": "family",
+    "hbv_history": "vaccinated_complete",
+    "hbv_doses": 3,
+    "last_dose_date": "2024-06-20",
+    "hbsag": "negative",
+    "antihbc": "negative",
+    "antihbs_raw": "<3.1",
+    "antihbs_val": 3.1,
+    "other_vaccines": { "flu": true, "mmr": true, "varicella": false, "tdap": true },
+    "occ_vaccines": {},
+    "evidence_source": "Sổ tiêm chủng giấy",
+    "evidence_source_en": "Paper Vaccination Booklet",
+    "evidence_note": "Đã tiêm 3 mũi nhưng Anti-HBs <3.1 mIU/mL; cần 1 mũi challenge + XN lại sau 1-2 tháng.",
+    "evidence_note_en": "3 doses completed but Anti-HBs <3.1 mIU/mL; needs 1 challenge dose + 1-2 mo retest.",
+    "verification_status": "pending",
+    "reviewer_note": "",
+    "reviewer_note_en": ""
+  },
+  {
+    "id": "DEMO-Y24-006",
+    "name": "Đặng Khánh Linh (Mẫu)",
+    "name_en": "Dang Khanh Linh (Demo)",
+    "class_code": "Y2024-C",
+    "housing": "rental",
+    "hbv_history": "vaccinated_complete",
+    "hbv_doses": 4,
+    "last_dose_date": "2026-01-12",
+    "hbsag": "negative",
+    "antihbc": "negative",
+    "antihbs_raw": ">1000",
+    "antihbs_val": 1000.0,
+    "other_vaccines": { "flu": true, "mmr": true, "varicella": true, "tdap": true },
+    "occ_vaccines": {},
+    "evidence_source": "VNVC + Phiếu XN",
+    "evidence_source_en": "VNVC + Lab Slip",
+    "evidence_note": "Tiêm nhắc mũi 4 (01/2026); Anti-HBs >1000 mIU/mL (giới hạn trên labo).",
+    "evidence_note_en": "Booster dose 4 (Jan 2026); Anti-HBs >1000 mIU/mL (lab upper ceiling).",
+    "verification_status": "verified",
+    "reviewer_note": "Đạt chuẩn miễn dịch tiền lâm sàng.",
+    "reviewer_note_en": "Cleared for pre-clinical hospital rotations."
+  }
+];
+  </script>
+  <script>
+/* ==========================================================================
+   UMP-ImmunoTrack — Client-Side OCR & Vietnamese Vaccine/Serology Parser
+   - Runs Tesseract.js locally in browser (images never leave user device)
+   - Regex parser tuned for VNVC, Long Chau, SSKDT, and Vietnamese lab slips
+   - Generates 3 offline Canvas sample images for reliable live conference demo
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  function parseDateVN(text) {
+    if (!text) return "";
+    const iso = text.match(/\b(20\d{2})[-\/](0?[1-9]|1[0-2])[-\/](0?[1-9]|[12]\d|3[01])\b/);
+    if (iso) return `${iso[1]}-${String(iso[2]).padStart(2, "0")}-${String(iso[3]).padStart(2, "0")}`;
+    const vnMatches = [...text.matchAll(/\b(0?[1-9]|[12]\d|3[01])[\/\-](0?[1-9]|1[0-2])[\/\-](20\d{2})\b/g)];
+    if (vnMatches.length > 0) {
+      const dates = vnMatches.map(m => `${m[3]}-${String(m[2]).padStart(2, "0")}-${String(m[1]).padStart(2, "0")}`).sort();
+      return dates[dates.length - 1];
+    }
+    return "";
+  }
+
+  function parseMedicalOCRText(rawText) {
+    const text = (rawText || "").replace(/\r/g, "\n");
+    const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+    const lower = text.toLowerCase();
+    const out = {
+      source_detected: "",
+      hbv_detected: false,
+      hbv_doses: null,
+      last_dose_date: "",
+      hbsag: null,
+      antihbc: null,
+      antihbs_raw: "",
+      antihbs_val: null,
+      other_vaccines: { flu: false, mmr: false, varicella: false, tdap: false },
+      matched_tokens: [],
+      warnings: [],
+    };
+
+    if (/vnvc/i.test(text)) out.source_detected = "VNVC App / Sổ VNVC";
+    else if (/long\s*ch[aâ]u/i.test(text)) out.source_detected = "Long Châu Tiêm chủng";
+    else if (/đại học y dược|ump|bệnh viện|xét nghiệm|laboratory|cobas|architect/i.test(text)) out.source_detected = "Phiếu Xét nghiệm / Lab Slip";
+    else if (/sổ sức khỏe|tcmr|tiêm chủng/i.test(text)) out.source_detected = "Sổ tiêm chủng";
+
+    const hbvRegex = /(engerix|heberbiovac|gene-?hbvax|twinrix|heplisav|vi[eê]m\s*gan\s*b|\bhbv\b|euvax)/i;
+    const hbvLines = lines.filter(l => hbvRegex.test(l));
+    if (hbvLines.length > 0) {
+      out.hbv_detected = true;
+      out.matched_tokens.push("HBV Vaccine");
+      const hbvText = hbvLines.join("\n");
+      const doseMatches = [...hbvText.toLowerCase().matchAll(/m[uũ]i\s*(\d)|dose\s*(\d)|(\d)\s*m[uũ]i/g)];
+      if (doseMatches.length > 0) {
+        const nums = doseMatches.map(m => parseInt(m[1] || m[2] || m[3], 10)).filter(n => !isNaN(n) && n >= 1 && n <= 6);
+        if (nums.length) out.hbv_doses = Math.max(...nums);
+      } else {
+        out.hbv_doses = Math.min(hbvLines.length, 6);
+      }
+      const hbvDate = parseDateVN(hbvText);
+      if (hbvDate) out.last_dose_date = hbvDate;
+    }
+
+    // Expanded Essential Vaccines (MMR & Varicella require >=2 doses to auto-check)
+    const fluLines = lines.filter(l => /(vaxigrip|influvac|ivacflu|c[uú]m\s*m[uù]a|c[uú]m\b|influenza)/i.test(l));
+    if (fluLines.length > 0) {
+      out.other_vaccines.flu = true;
+      out.matched_tokens.push("Influenza (Cúm)");
+    }
+
+    const mmrLines = lines.filter(l => /(priorix|\bmmr\b|s[oở]i\s*[-–]\s*quai\s*b[iị])/i.test(l));
+    if (mmrLines.length > 0) {
+      const mmrTxt = mmrLines.join(" ").toLowerCase();
+      if (/m[uũ]i\s*[23]|dose\s*[23]|đ[uủ]\s*2|2\s*m[uũ]i/.test(mmrTxt) || mmrLines.length >= 2) {
+        out.other_vaccines.mmr = true;
+        out.matched_tokens.push("MMR (2 doses)");
+      } else {
+        out.warnings.push("MMR: chỉ thấy 1 mũi (cần đủ 2 mũi cách ≥4 tuần)");
+      }
+    }
+
+    const varLines = lines.filter(l => /(varivax|varilrix|th[uủ]y\s*đ[aậ]u|varicella)/i.test(l));
+    if (varLines.length > 0) {
+      const varTxt = varLines.join(" ").toLowerCase();
+      if (/m[uũ]i\s*[23]|dose\s*[23]|đ[uủ]\s*2|2\s*m[uũ]i/.test(varTxt) || varLines.length >= 2) {
+        out.other_vaccines.varicella = true;
+        out.matched_tokens.push("Varicella (2 doses)");
+      } else {
+        out.warnings.push("Varicella: chỉ thấy 1 mũi (cần đủ 2 mũi cách ≥4 tuần)");
+      }
+    }
+
+    if (/(boostrix|adacel|\btdap\b|b[aạ]ch\s*h[aầ]u.*ho\s*g[aà])/i.test(lower)) {
+      out.other_vaccines.tdap = true;
+      out.matched_tokens.push("Tdap");
+    }
+
+    // Serology Triple Panel (line-scoped, IgM excluded for Total Anti-HBc, HBsAb/a-HBs supported)
+    for (const line of lines) {
+      if (/\bHBsAg\b/i.test(line)) {
+        if (/(dương|pos|reactive|\(\+\))/i.test(line) && !/(non-?reactive|âm|neg)/i.test(line)) {
+          out.hbsag = "positive";
+          out.matched_tokens.push("HBsAg (+)");
+        } else if (/(âm|neg|non-?reactive|\(-\))/i.test(line)) {
+          out.hbsag = "negative";
+          out.matched_tokens.push("HBsAg (-)");
+        }
+      }
+      if (/Anti-?\s*HBc/i.test(line) && !/\bIgM\b/i.test(line)) {
+        if (/(dương|pos|reactive|\(\+\))/i.test(line) && !/(non-?reactive|âm|neg)/i.test(line)) {
+          out.antihbc = "positive";
+          out.matched_tokens.push("Anti-HBc Total (+)");
+        } else if (/(âm|neg|non-?reactive|\(-\))/i.test(line)) {
+          out.antihbc = "negative";
+          out.matched_tokens.push("Anti-HBc Total (-)");
+        }
+      }
+      if (/(Anti-?\s*HBs|\bHBsAb\b|\ba-?HBs\b)/i.test(line)) {
+        if (/\b(S\/CO|COI)\b/i.test(line)) {
+          out.warnings.push("Anti-HBs đang dùng đơn vị S/CO hoặc COI — cần phiếu định lượng mIU/mL!");
+        }
+        // Take the FIRST numeric token immediately after the test label (avoid reference range column at end of line)
+        const m = line.match(/(?:Anti-?\s*HBs|\bHBsAb\b|\ba-?HBs\b)[^0-9<>≤≥]{0,24}([<>≤≥]=?\s*\d+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)/i);
+        if (m) {
+          const raw = m[1].replace(/\s+/g, "").replace(",", ".");
+          const num = parseFloat(raw.replace(/[<>≤≥=]/g, ""));
+          if (!isNaN(num) && num >= 0) {
+            out.antihbs_raw = raw;
+            out.antihbs_val = num;
+            out.matched_tokens.push(`Anti-HBs: ${raw} mIU/mL`);
+          }
+        }
+      }
+    }
+
+    if (!out.last_dose_date && !out.hbv_detected) {
+      out.last_dose_date = parseDateVN(text);
+    }
+
+    return out;
+  }
+
+  const SAMPLE_TEXTS = {
+    vnvc: {
+      title: "VNVC — SỔ TIÊM CHỦNG ĐIỆN TỬ (MẪU DEMO)",
+      accent: "#005EB8",
+      lines: [
+        "HỆ THỐNG TIÊM CHỦNG VNVC — LỊCH SỬ TIÊM",
+        "Khách hàng: Sinh viên Y khoa (Mẫu Demo)",
+        "1. Engerix-B (Viêm gan B) - Mũi 1 - 15/08/2026",
+        "2. Engerix-B (Viêm gan B) - Mũi 2 - 15/09/2026",
+        "3. Vaxigrip Tetra (Cúm mùa) - Mũi 1 - 02/10/2026",
+        "4. Priorix (MMR) - Đủ 2 mũi - 10/05/2020",
+      ],
+    },
+    longchau: {
+      title: "LONG CHÂU TIÊM CHỦNG — LỊCH SỬ MŨI TIÊM (MẪU DEMO)",
+      accent: "#003087",
+      lines: [
+        "TRUNG TÂM TIÊM CHỦNG FPT LONG CHÂU",
+        "Heberbiovac HB (Viêm gan B) - Mũi 3 - 20/06/2024",
+        "Varivax (Thủy đậu) - Mũi 2 - 14/03/2022",
+        "Boostrix (Tdap) - Mũi 1 - 12/01/2025",
+      ],
+    },
+    lab: {
+      title: "PHIẾU KẾT QUẢ XÉT NGHIỆM MIỄN DỊCH (MẪU DEMO)",
+      accent: "#007F3B",
+      lines: [
+        "BỆNH VIỆN ĐẠI HỌC Y DƯỢC TP.HCM — KHOA XÉT NGHIỆM",
+        "Ngày xét nghiệm: 28/11/2026",
+        "HBsAg (ECLIA): Âm tính (Non-reactive)",
+        "Anti-HBc Total: Âm tính (Non-reactive)",
+        "Anti-HBs định lượng: <2.0 mIU/mL   (Ngưỡng bảo vệ >= 10.0)",
+      ],
+    },
+  };
+
+  function generateSampleEvidence(type) {
+    const spec = SAMPLE_TEXTS[type] || SAMPLE_TEXTS.vnvc;
+    const rawText = spec.lines.join("\n");
+    let dataUrl = "";
+    if (typeof document !== "undefined") {
+      const canvas = document.createElement("canvas");
+      canvas.width = 680;
+      canvas.height = 310;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = spec.accent;
+      ctx.fillRect(0, 0, canvas.width, 52);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "bold 16px sans-serif";
+      ctx.fillText(spec.title, 20, 32);
+      ctx.strokeStyle = "#CBD5E1";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(1, 1, canvas.width - 2, canvas.height - 2);
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "15px monospace";
+      spec.lines.forEach((line, idx) => { ctx.fillText(line, 22, 92 + idx * 32); });
+      ctx.fillStyle = "#64748B";
+      ctx.font = "12px sans-serif";
+      ctx.fillText("Synthetic Demo Image — No Real Patient Data (PDPL-Safe)", 22, 290);
+      dataUrl = canvas.toDataURL("image/png");
+    }
+    return { rawText, parsed: parseMedicalOCRText(rawText), dataUrl, title: spec.title };
+  }
+
+  async function runBrowserOCR(imageDataUrl, onProgress) {
+    if (!global.Tesseract || typeof global.Tesseract.recognize !== "function") {
+      throw new Error("OFFLINE_NO_TESSERACT");
+    }
+    const timeoutPromise = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("OCR_TIMEOUT_15S")), 15000)
+    );
+    const ocrPromise = global.Tesseract.recognize(imageDataUrl, "vie+eng", {
+      logger: m => {
+        if (onProgress && m && m.status) {
+          const pct = m.progress ? Math.round(m.progress * 100) : 0;
+          onProgress(`${m.status} (${pct}%)`);
+        }
+      },
+    });
+    const res = await Promise.race([ocrPromise, timeoutPromise]);
+    const text = (res && res.data && res.data.text) ? res.data.text : "";
+    return { rawText: text, parsed: parseMedicalOCRText(text) };
+  }
+
+  global.UMP_OCR = { parseMedicalOCRText, parseDateVN, generateSampleEvidence, runBrowserOCR };
+})(typeof window !== "undefined" ? window : globalThis);
+  </script>
+  <script>
+/* ==========================================================================
+   UMP-ImmunoTrack v2.0 — Main Application Logic
+   - Tabler UI + NHS Care Cards + UMP 2025 Clinical Handbook (Section 4)
+   - CDC 2023 Universal Adult Screening + HCP Hepatitis B Decision Engine
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  const STORAGE_KEY = "ump_immunotrack_records_v2";
+  const STATE = {
+    lang: "vi",
+    role: "student",
+    studentTab: "portal-record",
+    schoolTab: "dash-overview",
+    records: [],
+    activeStudentId: null,
+    pendingEvidenceImg: "",
+    pendingEvidenceSource: "",
+    modalStudentId: null,
+  };
+
+  // UMP 2025 Handbook Section 4.2 — 6 Occupational Risk Vaccines (p. 13)
+  const OCCUPATIONAL_VACCINES = [
+    {
+      key: "meningo",
+      vi: { name: "Não mô cầu (Meningococcal)", schedule: "MenACWY + MenB (có thể tiêm cùng ngày)", target: "NV xét nghiệm, hồi sức, truyền nhiễm hoặc tiếp xúc BN nghi não mô cầu", booster: "Nhắc MenB sau 1 năm rồi mỗi 2–3 năm; MenACWY mỗi 5 năm" },
+      en: { name: "Meningococcal (MenACWY + MenB)", schedule: "MenACWY + MenB (may co-administer)", target: "Lab, ICU, infectious disease staff or N. meningitidis exposure", booster: "MenB booster at 1 yr then q2–3 yr; MenACWY q5 yr" },
+    },
+    {
+      key: "rabies",
+      vi: { name: "Dại — PrEP (Rabies)", schedule: "3 liều dự phòng trước phơi nhiễm (0–7–21/28 ngày)", target: "NVYT, thú y, phòng XN hoặc thường xuyên tiếp xúc BN nghi dại", booster: "Nhắc sau 5 năm nếu còn nguy cơ" },
+      en: { name: "Rabies (PrEP)", schedule: "3-dose pre-exposure series (Days 0, 7, 21/28)", target: "High-risk clinical, lab, or veterinary personnel", booster: "Booster at 5 years if ongoing risk" },
+    },
+    {
+      key: "hepa",
+      vi: { name: "Viêm gan A (Hepatitis A)", schedule: "2 liều (0–6 tháng)", target: "NVYT vùng dịch lưu hành hoặc xử lý mẫu phân", booster: "Không cần nhắc thường xuyên" },
+      en: { name: "Hepatitis A", schedule: "2 doses (0, 6 months)", target: "Endemic-area staff or stool specimen handlers", booster: "Routine booster not required" },
+    },
+    {
+      key: "typhoid",
+      vi: { name: "Thương hàn (Typhoid)", schedule: "1 liều tiêm (hoặc uống)", target: "NVYT công tác vùng dịch hoặc phản ứng dịch tễ", booster: "Nhắc mỗi 3 năm nếu còn nguy cơ" },
+      en: { name: "Typhoid", schedule: "1 injectable dose (or oral series)", target: "Outbreak response or endemic-area deployment", booster: "Booster every 3 years if ongoing risk" },
+    },
+    {
+      key: "je",
+      vi: { name: "Viêm não Nhật Bản (JE)", schedule: "2 liều cách 1–4 tuần (theo loại vắc-xin)", target: "NVYT, tình nguyện viên làm việc ở vùng lưu hành", booster: "Nhắc sau 2–3 năm nếu còn nguy cơ" },
+      en: { name: "Japanese Encephalitis (JE)", schedule: "2 doses 1–4 weeks apart", target: "Clinical staff/volunteers in endemic regions", booster: "Booster every 2–3 years if ongoing risk" },
+    },
+    {
+      key: "yf",
+      vi: { name: "Sốt vàng (Yellow Fever)", schedule: "1 liều duy nhất", target: "NVYT đi công tác / phản ứng dịch tại vùng lưu hành", booster: "Một lần, có giá trị lâu dài (IHR)" },
+      en: { name: "Yellow Fever", schedule: "Single dose", target: "International deployment to endemic areas (IHR)", booster: "Lifetime single-dose protection" },
+    },
+  ];
+
+  const I18N = {
+    vi: {
+      brandSub: "Trường Y • ĐH Y Dược TP.HCM",
+      roleStudent: "Sinh viên",
+      roleSchool: "Nhà trường",
+      navStudentSec: "Cổng Sinh viên",
+      navSchoolSec: "Dashboard Nhà trường",
+      tabRecord: "Hồ sơ & Quét OCR",
+      tabGuide: "Sổ tay Miễn dịch (2025)",
+      tabSchedule: "Lịch tiêm & XN (.ics)",
+      tabDashOver: "Giám sát & N=160",
+      tabDashQueue: "Hàng đợi Duyệt",
+      tabDashFilter: "Lọc Can thiệp & CSV",
+      pdplShortTitle: "An toàn PDPL (NĐ 13/2023)",
+      pdplShortDesc: "0% dữ liệu cá thể N=160 • OCR chạy cục bộ trên trình duyệt.",
+      hdrStudentTitle: "Cổng Hồ sơ Miễn dịch Sinh viên",
+      hdrSchoolTitle: "Dashboard Giám sát Miễn dịch Toàn khóa",
+      activeProfileLbl: "Hồ sơ:",
+      ocrCardTitle: "Quét OCR Minh chứng (VNVC / Long Châu / Sổ tiêm / Phiếu XN)",
+      ocrHint: "Tải ảnh chụp sổ tiêm, màn hình VNVC/Long Châu hoặc phiếu xét nghiệm (xử lý cục bộ trên trình duyệt — không gửi lên máy chủ).",
+      btnSampleVNVC: "Mẫu: App VNVC",
+      btnSampleLC: "Mẫu: Long Châu",
+      btnSampleLab: "Mẫu: Phiếu XN BV ĐHYD",
+      hitlTitle: "Xác nhận Thông tin Cá nhân & Bộ 3 Huyết thanh HBV (Human-in-the-loop)",
+      lblId: "MSSV / Student ID",
+      lblName: "Họ và tên",
+      lblClass: "Lớp",
+      lblHousing: "Nơi ở hiện tại",
+      lblHbvHist: "Tiền sử tiêm Viêm gan B",
+      lblDoses: "Số mũi HBV đã tiêm",
+      lblLastDate: "Ngày tiêm mũi gần nhất",
+      titerHint: "Hỗ trợ ngưỡng sàn/trần (<2.0, <3.1, <5.0, >1000)",
+      lblEvSource: "Nguồn minh chứng",
+      lblEvNote: "Ghi chú trích xuất",
+      essentialTitle: "Mục 4.1 — Vắc-xin Thiết yếu Tiền lâm sàng (Sổ tay UMP 2025, tr. 12–13)",
+      occAccordionTitle: "Mục 4.2 — 6 Vắc-xin Theo Nguy cơ Nghề nghiệp / Vùng dịch (Tùy chọn, Sổ tay UMP 2025 tr. 13)",
+      btnSaveProfile: "Lưu Hồ sơ & Gửi Duyệt Minh chứng",
+      schedTitle: "Lịch Tiêm bù & Xét nghiệm Kiểm chứng Tự động",
+      schedSub: "Khắc phục tỷ lệ bỏ dở phác đồ tiêm đuổi (88,2% thất bại ở nhóm người lớn trong dữ liệu UMP N=160). Tuân thủ nguyên tắc CDC ACIP: không tiêm lại từ đầu nếu trễ lịch.",
+      btnDownloadICS: "Tải lịch nhắc (.ics)",
+      dashBaseTitle: "Đối chuẩn Dịch tễ UMP-HCMC (Baseline N = 160)",
+      dashBaseSub: "Phân bố nồng độ Anti-HBs và tỷ lệ chưa đạt bảo vệ (<10 mIU/mL) theo phân nhóm — chỉ dùng thống kê tổng hợp ẩn danh.",
+      dashGapTitle: "Khoảng trống Hồ sơ & Bao phủ Vắc-xin Thiết yếu",
+      dashGapSub: "Nhóm KTX thiếu sổ/số mũi cao nhất (41,2%–58,8%) và theo dõi 4 vắc-xin thiết yếu còn lại (Sổ tay UMP 2025).",
+      queueTitle: "Hàng đợi Duyệt Minh chứng (Trạm Y tế / P. Công tác SV)",
+      queueSub: "Cán bộ kiểm tra ảnh sổ tiêm / phiếu xét nghiệm trước khi cấp trạng thái \"Đã xác minh đi lâm sàng\".",
+      filterTitle: "Danh sách Cần Can thiệp & Xuất Báo cáo",
+      filterSub: "Lọc nhanh sinh viên cần nhắc tiêm hoặc bổ sung xét nghiệm bộ 3 trước khi phân khoa lâm sàng.",
+      btnExportCSV: "Xuất CSV (Excel)",
+      thId: "MSSV",
+      thStudent: "Sinh viên",
+      thSerology: "Huyết thanh HBV",
+      thSource: "Nguồn minh chứng",
+      thStatus: "Trạng thái",
+      thAction: "Thao tác duyệt",
+      thHousing: "Nơi ở",
+      thDoses: "Số mũi HBV",
+      thRec: "Khuyến cáo CDC 2023",
+      modalTitle: "Kiểm tra Minh chứng Sinh viên",
+      btnApprove: "Duyệt đạt",
+      btnReject: "Yêu cầu bổ sung",
+      btnViewEvidence: "Xem ảnh",
+      statusVerified: "Đã xác minh — Đủ điều kiện",
+      statusPending: "Chờ Trạm Y tế xác minh",
+      statusAction: "Chưa đủ điều kiện",
+      ocrBadge: "OCR trên trình duyệt (Có mẫu Offline)",
+      btnClearLocal: "Xóa dữ liệu máy này",
+      protoDisclaimer: "Chế độ Nguyên mẫu / Thí điểm cục bộ — Không thay thế cổng SSO chính thức của UMP-HCMC.",
+      pdplConsentText: "Tôi đồng ý lưu thông tin & ảnh minh chứng thử nghiệm cục bộ trên trình duyệt này để đánh giá khả dụng (Điều 11 NĐ 13/2023/NĐ-CP) và hiểu có thể xóa bất cứ lúc nào.",
+      queuePendingOnly: "Chỉ hiện Chờ duyệt",
+      optDorm: "Ký túc xá", optFamily: "Gia đình", optRental: "Nhà trọ / Chung cư",
+      optUnvax: "Chưa tiêm", optInc: "Đã tiêm chưa đủ (<3 mũi)", optComp: "Đã tiêm đủ (≥3 mũi / 2 liều Heplisav-B)",
+      optParent: "Không nhớ — Cha mẹ nói có", optUnknown: "Hoàn toàn không rõ",
+      optNotTested: "Chưa xét nghiệm", optNeg: "Âm tính", optPos: "Dương tính",
+      lblAntiHbs: "Anti-HBs định lượng (mIU/mL)",
+      fltAll: "Tất cả sinh viên", fltNoHbsag: "Thiếu sàng lọc HBsAg", fltInc3: "Chưa đủ 3 mũi HBV", fltDorm: "Ở Ký túc xá", fltPending: "Đang chờ duyệt",
+    },
+    en: {
+      brandSub: "School of Medicine • UMP-HCMC",
+      roleStudent: "Student",
+      roleSchool: "School Admin",
+      navStudentSec: "Student Portal",
+      navSchoolSec: "School Dashboard",
+      tabRecord: "Record & OCR Scan",
+      tabGuide: "Immunity Guide (2025)",
+      tabSchedule: "Schedule & .ics",
+      tabDashOver: "Surveillance & N=160",
+      tabDashQueue: "Verification Queue",
+      tabDashFilter: "Action List & CSV",
+      pdplShortTitle: "PDPL-Safe (Decree 13/2023)",
+      pdplShortDesc: "0% individual N=160 data embedded • Local browser OCR.",
+      hdrStudentTitle: "Student Pre-Clinical Immunization Portal",
+      hdrSchoolTitle: "Institutional Immunization Surveillance Dashboard",
+      activeProfileLbl: "Profile:",
+      ocrCardTitle: "OCR Evidence Scanner (VNVC / Long Chau / Booklet / Lab Slip)",
+      ocrHint: "Upload vaccination book photo, VNVC/Long Chau screenshot, or lab slip (processed locally in browser — never uploaded to external servers).",
+      btnSampleVNVC: "Sample: VNVC App",
+      btnSampleLC: "Sample: Long Chau",
+      btnSampleLab: "Sample: UMP Lab Slip",
+      hitlTitle: "Verify Personal Info & HBV Triple Panel (Human-in-the-loop)",
+      lblId: "Student ID",
+      lblName: "Full Name",
+      lblClass: "Class",
+      lblHousing: "Current Housing",
+      lblHbvHist: "HBV Vaccination History",
+      lblDoses: "HBV Doses Received",
+      lblLastDate: "Last Dose Date",
+      titerHint: "Supports censored floor/ceiling values (<2.0, <3.1, <5.0, >1000)",
+      lblEvSource: "Evidence Source",
+      lblEvNote: "Extracted Notes",
+      essentialTitle: "Section 4.1 — Essential Pre-Clinical Vaccines (UMP 2025 Handbook, pp. 12–13)",
+      occAccordionTitle: "Section 4.2 — 6 Occupational / Endemic-Risk Vaccines (Optional, UMP 2025 p. 13)",
+      btnSaveProfile: "Save Record & Submit for Verification",
+      schedTitle: "Automated Catch-Up & Post-Vaccination Testing Schedule",
+      schedSub: "Addresses adult catch-up dropout (88.2% failure in UMP N=160). Follows CDC ACIP rule: never restart a delayed series.",
+      btnDownloadICS: "Download .ics Calendar",
+      dashBaseTitle: "UMP-HCMC Epidemiological Benchmark (Baseline N = 160)",
+      dashBaseSub: "Anti-HBs tier distribution & non-protection (<10 mIU/mL) by stratum — aggregated PDPL-safe metrics only.",
+      dashGapTitle: "Documentation Recall Gap & Essential Vaccine Coverage",
+      dashGapSub: "Dormitory students show the highest missing-record rate (41.2%–58.8%); active cohort tracking for 4 essential vaccines.",
+      queueTitle: "Evidence Verification Queue (Student Health Office)",
+      queueSub: "Staff inspect submitted immunization photos/lab slips before issuing clinical clearance.",
+      filterTitle: "Action Required List & CSV Export",
+      filterSub: "Filter students needing catch-up doses or CDC 2023 triple-panel testing before hospital rotations.",
+      btnExportCSV: "Export CSV (Excel)",
+      thId: "ID",
+      thStudent: "Student",
+      thSerology: "HBV Serology",
+      thSource: "Evidence Source",
+      thStatus: "Status",
+      thAction: "Verification",
+      thHousing: "Housing",
+      thDoses: "HBV Doses",
+      thRec: "CDC 2023 Recommendation",
+      modalTitle: "Student Evidence Review",
+      btnApprove: "Approve",
+      btnReject: "Request Revision",
+      btnViewEvidence: "Inspect",
+      statusVerified: "Verified — Cleared",
+      statusPending: "Pending Verification",
+      statusAction: "Action Required",
+      ocrBadge: "Client-Side Browser OCR (Offline Demo Fallback)",
+      btnClearLocal: "Clear Local Data",
+      protoDisclaimer: "Local Prototype / Usability Pilot Mode — Does not replace official UMP-HCMC SSO portal.",
+      pdplConsentText: "I consent to storing this test record & image locally in this browser for usability evaluation (Decree 13/2023 Art. 11) and understand I can erase it anytime.",
+      queuePendingOnly: "Pending Only",
+      optDorm: "Dormitory", optFamily: "Family Home", optRental: "Rental / Apartment",
+      optUnvax: "Unvaccinated", optInc: "Incomplete (<3 doses)", optComp: "Completed (≥3 doses / 2-dose Heplisav-B)",
+      optParent: "Parent-reported recall", optUnknown: "Unknown",
+      optNotTested: "Not tested", optNeg: "Negative", optPos: "Positive",
+      lblAntiHbs: "Quantitative Anti-HBs (mIU/mL)",
+      fltAll: "All Students", fltNoHbsag: "Missing HBsAg Screen", fltInc3: "<3 HBV Doses", fltDorm: "Dormitory", fltPending: "Pending Review",
+    },
+  };
+
+  function t(key) { return (I18N[STATE.lang] && I18N[STATE.lang][key]) || key; }
+
+  function escapeHTML(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function isSafeImageDataUrl(url) {
+    return typeof url === "string" && /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(url.trim());
+  }
+
+  function renderSafeThumb(container, dataUrl, cssClass, maxWidthStyle) {
+    if (!container) return;
+    container.innerHTML = "";
+    if (!isSafeImageDataUrl(dataUrl)) return;
+    const img = document.createElement("img");
+    if (cssClass) img.className = cssClass;
+    if (maxWidthStyle) img.style.cssText = maxWidthStyle;
+    img.alt = "Evidence preview";
+    img.src = dataUrl;
+    container.appendChild(img);
+  }
+
+  function compressImageDataUrl(dataUrl, maxWidth, quality) {
+    return new Promise(resolve => {
+      if (!isSafeImageDataUrl(dataUrl)) return resolve("");
+      const img = new Image();
+      img.onload = function () {
+        let w = img.width, h = img.height;
+        if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(c.toDataURL("image/jpeg", quality || 0.72));
+      };
+      img.onerror = function () { resolve(isSafeImageDataUrl(dataUrl) ? dataUrl : ""); };
+      img.src = dataUrl;
+    });
+  }
+
+  function fmtEnum(val) {
+    const map = {
+      not_tested: t("optNotTested"), negative: t("optNeg"), positive: t("optPos"),
+      dormitory: t("optDorm"), family: t("optFamily"), rental: t("optRental"),
+    };
+    return map[val] || String(val || "—");
+  }
+
+  function recName(r) { return STATE.lang === "en" && r.name_en ? r.name_en : r.name; }
+  function recSource(r) { return STATE.lang === "en" && r.evidence_source_en ? r.evidence_source_en : (r.evidence_source || "—"); }
+  function recNote(r) { return STATE.lang === "en" && r.evidence_note_en ? r.evidence_note_en : (r.evidence_note || ""); }
+  function recRevNote(r) { return STATE.lang === "en" && r.reviewer_note_en ? r.reviewer_note_en : (r.reviewer_note || ""); }
+
+  function showToast(msg) {
+    let el = document.getElementById("ump-toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "ump-toast";
+      el.style.cssText = "position:fixed;bottom:20px;right:20px;z-index:2000;background:#182433;color:#fff;padding:12px 16px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,0.22);font-size:13px;font-weight:600;max-width:400px;border-left:4px solid #38bdf8;transition:opacity 0.25s;";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.style.opacity = "1";
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => { el.style.opacity = "0"; }, 3800);
+  }
+
+  function loadRecords() {
+    try {
+      const saved = global.localStorage && global.localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch (e) {}
+    return (global.UMP_DEMO_PROFILES || []).map(r => JSON.parse(JSON.stringify(r)));
+  }
+
+  function saveRecords() {
+    try {
+      if (global.localStorage) global.localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE.records));
+      return true;
+    } catch (e) {
+      showToast(STATE.lang === "vi"
+        ? "Cảnh báo: Bộ nhớ trình duyệt đã đầy (QuotaExceeded). Ảnh lớn không thể lưu cục bộ — vui lòng xóa bớt hoặc dùng ảnh nhỏ hơn."
+        : "Warning: Browser storage quota exceeded. Please clear local data or use a smaller image.");
+      return false;
+    }
+  }
+
+  function parseTiterValue(rawStr) {
+    if (rawStr === null || rawStr === undefined) return null;
+    const s = String(rawStr).trim().replace(",", ".");
+    if (!s || /^-\s*\d/.test(s)) return null;
+    const m = s.match(/^([<>≤≥]=?|=)?\s*(\d+(?:\.\d+)?)(?:\s*mIU\/mL)?$/i);
+    if (!m) return null;
+    const op = m[1] || "";
+    const num = parseFloat(m[2]);
+    if (isNaN(num) || num < 0) return null;
+    const isLtOp = op === "<" || op === "<=" || op === "≤";
+    return { raw: s, op, num, isLt10: isLtOp ? num <= 10 : num < 10, isCeiling: num >= 1000 };
+  }
+
+  // CDC 2023 Universal Adult Screening + HCP Hepatitis B Decision Engine
+  function evaluateHBV(rec) {
+    const vi = STATE.lang === "vi";
+    const parsed = parseTiterValue(rec.antihbs_raw);
+    const val = parsed ? parsed.num : rec.antihbs_val;
+    const titerDisplay = rec.antihbs_raw || (val !== null && val !== undefined ? String(val) : "");
+    const isLt10 = parsed ? parsed.isLt10 : (val !== null && val !== undefined ? val < 10 : null);
+    const missingTriple = rec.hbsag === "not_tested" || rec.antihbc === "not_tested";
+
+    if (rec.hbsag === "positive") {
+      return {
+        severity: "urgent",
+        code: "HBSAG_POS",
+        title: vi ? "HBsAg DƯƠNG TÍNH — Cần khám chuyên khoa Gan mật ngay" : "HBsAg POSITIVE — Specialist Hepatology Evaluation Required",
+        steps: vi
+          ? [
+              "Đánh giá chuyên khoa Nhiễm/Gan mật (HBV DNA, IgM anti-HBc để phân biệt nhiễm cấp vs mạn, ALT/AST, HBeAg, siêu âm gan). Lưu ý loại trừ dương tính giả HBsAg thoáng qua nếu mới tiêm vắc-xin HBV trong vòng 14 ngày.",
+              "Không tiêm vắc-xin Viêm gan B (không có tác dụng điều trị khi đã nhiễm).",
+              "Tham vấn Hội đồng Kiểm soát Nhiễm khuẩn nhà trường theo hướng dẫn CDC cho nhân viên y tế (HCP)."
+            ]
+          : [
+              "Refer to Hepatology/Infectious Diseases (HBV DNA, IgM anti-HBc to distinguish acute vs chronic, ALT/AST, HBeAg, liver ultrasound). Rule out transient post-vaccination HBsAg positivity within 14 days of a vaccine dose.",
+              "Do not administer HBV vaccine (ineffective in established infection).",
+              "Consult Institutional Infection Control per CDC HCP management guidance."
+            ],
+        scheduleType: "none",
+      };
+    }
+
+    if (rec.antihbc === "positive" && rec.hbsag === "not_tested") {
+      return {
+        severity: "urgent",
+        code: "ANTIHBC_POS_NO_HBSAG",
+        title: vi ? "Anti-HBc DƯƠNG TÍNH (Chưa có HBsAg) — Cần XN HBsAg ngay" : "Anti-HBc POSITIVE (Missing HBsAg) — Urgent HBsAg Testing Required",
+        steps: vi
+          ? [
+              "Bắt buộc xét nghiệm ngay HBsAg (và HBV DNA nếu HBsAg dương tính) để phân biệt nhiễm HBV mạn tính với tiền sử đã hồi phục tự nhiên.",
+              "Tạm hoãn tiêm vắc-xin Viêm gan B cho đến khi có kết quả HBsAg âm tính."
+            ]
+          : [
+              "Urgently obtain HBsAg (and HBV DNA if HBsAg-positive) to distinguish chronic HBV infection from resolved past infection.",
+              "Defer HBV vaccination until HBsAg-negative status is confirmed."
+            ],
+        scheduleType: "lab_only",
+      };
+    }
+
+    if (rec.hbsag === "negative" && rec.antihbc === "positive" && isLt10 === false) {
+      return {
+        severity: "cleared",
+        code: "NATURAL_IMMUNITY",
+        title: vi ? `Miễn dịch sau nhiễm tự nhiên (HBsAg-, Anti-HBc+, Anti-HBs ${titerDisplay} mIU/mL)` : `Immune Due to Natural Infection (HBsAg-, Anti-HBc+, Anti-HBs ${titerDisplay} mIU/mL)`,
+        steps: vi
+          ? [
+              "Đạt miễn dịch bảo vệ bền vững sau nhiễm HBV tự nhiên đã hồi phục (CDC 2023).",
+              "Không cần tiêm vắc-xin hoặc tiêm nhắc Viêm gan B (kể cả khi Anti-HBs trong khoảng 10–99 mIU/mL).",
+              "Lưu ý hồ sơ: Báo cho bác sĩ nếu sau này cần điều trị thuốc ức chế miễn dịch mạnh (nguy cơ tái hoạt HBV)."
+            ]
+          : [
+              "Seroprotected due to resolved natural HBV infection (CDC 2023).",
+              "No HBV vaccination or booster is required (even if Anti-HBs is 10–99 mIU/mL).",
+              "Clinical note: Inform physicians prior to any future potent immunosuppressive therapy (reactivation risk)."
+            ],
+        scheduleType: "none",
+      };
+    }
+
+    if (rec.hbsag === "negative" && rec.antihbc === "positive" && (val === null || val === undefined)) {
+      return {
+        severity: "urgent",
+        code: "ANTIHBC_POS_NO_ANTIHBS",
+        title: vi ? "HBsAg(-), Anti-HBc(+) — Cần đo Anti-HBs định lượng trước khi kết luận" : "HBsAg(-), Anti-HBc(+) — Quantitative Anti-HBs Required",
+        steps: vi
+          ? [
+              "Chưa có kết quả định lượng Anti-HBs nên không thể phân biệt giữa Miễn dịch sau nhiễm tự nhiên (Anti-HBs ≥10) và Anti-HBc đơn độc (Anti-HBs <10).",
+              "Thực hiện ngay xét nghiệm Anti-HBs định lượng (mIU/mL) trước khi quyết định tiêm thử thách hay cấp đạt miễn dịch."
+            ]
+          : [
+              "Quantitative Anti-HBs is missing; cannot distinguish resolved natural immunity (≥10 mIU/mL) from isolated Anti-HBc (<10 mIU/mL).",
+              "Obtain quantitative Anti-HBs (mIU/mL) before deciding on challenge vaccination or clinical clearance."
+            ],
+        scheduleType: "lab_only",
+      };
+    }
+
+    if (rec.hbsag === "negative" && rec.antihbc === "positive" && isLt10 === true) {
+      return {
+        severity: "warning",
+        code: "ISOLATED_ANTIHBC",
+        title: vi ? "Anti-HBc đơn độc (HBsAg-, Anti-HBc+, Anti-HBs <10 mIU/mL)" : "Isolated Anti-HBc (HBsAg-, Anti-HBc+, Anti-HBs <10 mIU/mL)",
+        steps: vi
+          ? [
+              "4 khả năng theo CDC 2023: (1) Đã khỏi bệnh nhưng Anti-HBs giảm dưới ngưỡng; (2) Anti-HBc dương tính giả; (3) Nhiễm HBV tiềm ẩn (occult HBV); (4) Giai đoạn cửa sổ hồi phục.",
+              "Hướng xử trí chuẩn: Xét nghiệm HBV DNA để loại trừ occult HBV, hoặc tiêm 1 mũi vắc-xin thử thách và XN lại Anti-HBs sau 1–2 tháng (nếu ≥10 mIU/mL → đáp ứng hồi tưởng miễn dịch; nếu vẫn <10 → hoàn tất phác đồ hoặc kiểm tra HBV DNA)."
+            ]
+          : [
+              "CDC 2023 differential: (1) Resolved infection with waned anti-HBs, (2) False-positive anti-HBc, (3) Occult HBV infection, or (4) Resolving acute infection.",
+              "Recommended workup: Obtain HBV DNA to rule out occult HBV, or administer 1 challenge vaccine dose and retest Anti-HBs in 1–2 months (if ≥10 mIU/mL → anamnestic immunity; if <10 → complete series / verify HBV DNA)."
+            ],
+        scheduleType: "challenge",
+      };
+    }
+
+    if (val === null || val === undefined) {
+      const isUnvax = rec.hbv_history === "unvaccinated" || (Number(rec.hbv_doses) || 0) === 0;
+      return {
+        severity: "urgent",
+        code: "NO_SEROLOGY",
+        title: vi ? "Thiếu xét nghiệm huyết thanh học HBV (Chưa đủ cơ sở kết luận)" : "Missing HBV Serology (Cannot Clear by Recall Alone)",
+        steps: vi
+          ? [
+              "Thực hiện bộ 3 xét nghiệm chuẩn CDC 2023: HBsAg, Anti-HBc Total và Anti-HBs định lượng (mIU/mL).",
+              isUnvax
+                ? "Có thể lấy máu làm bộ 3 xét nghiệm và tiêm ngay Mũi 1 (phác đồ 3 liều 0–1–6 tháng hoặc 2 liều Heplisav-B) trong cùng buổi hẹn (dừng tiêm nếu HBsAg dương tính); XN Anti-HBs kiểm chứng sau mũi cuối 1–2 tháng."
+                : "Không dùng lời khai tiêm chủng thay thế xét nghiệm (dữ liệu UMP N=160 cho thấy 53,2% nhóm tự khai đã tiêm vẫn có Anti-HBs <10 mIU/mL)."
+            ]
+          : [
+              "Obtain CDC 2023 Universal Triple Panel: HBsAg, Total Anti-HBc, and Quantitative Anti-HBs (mIU/mL).",
+              isUnvax
+                ? "Draw triple panel blood sample and start Dose 1 (3-dose 0–1–6 mo or 2-dose Heplisav-B) at the same visit (halt if HBsAg-positive); retest Anti-HBs 1–2 months after final dose."
+                : "Do not rely on self-reported vaccination history alone (UMP N=160 data: 53.2% of self-reported vaccinated students still had anti-HBs <10 mIU/mL)."
+            ],
+        scheduleType: isUnvax ? "series3" : "lab_only",
+      };
+    }
+
+    if (isLt10) {
+      const doses = Number(rec.hbv_doses) || 0;
+      const hasPrior = rec.hbv_history === "vaccinated_complete" || doses >= 3;
+      const steps = [];
+      if (missingTriple) {
+        steps.push(vi
+          ? "Bổ sung HBsAg và Anti-HBc Total (CDC 2023) để loại trừ nhiễm HBV tiềm ẩn hoặc đã miễn dịch tự nhiên."
+          : "Complete HBsAg and Total Anti-HBc (CDC 2023) to rule out occult/chronic HBV infection.");
+      }
+
+      if (doses >= 6) {
+        steps.push(vi
+          ? "Đã tiêm ≥6 mũi (2 liệu trình đầy đủ) nhưng Anti-HBs vẫn <10 mIU/mL: Xếp loại Không đáp ứng (Non-responder) theo CDC HCP — không tiêm lặp lại thêm."
+          : "Completed ≥6 doses (2 full series) with Anti-HBs <10 mIU/mL: Classified as Vaccine Non-Responder per CDC HCP — do not administer additional doses.");
+        steps.push(vi
+          ? "Cần tư vấn dự phòng sau phơi nhiễm (PEP bằng HBIG + theo dõi) nếu xảy ra phơi nhiễm máu/dịch cơ thể từ nguồn HBsAg(+) hoặc chưa rõ."
+          : "Requires post-exposure prophylaxis (HBIG PEP counseling) after any blood/body-fluid exposure from HBsAg(+) or unknown sources.");
+        return {
+          severity: "urgent",
+          code: "LT10_NONRESPONDER",
+          title: vi ? `Anti-HBs ${titerDisplay} mIU/mL (<10) — Non-responder (≥6 mũi)` : `Anti-HBs ${titerDisplay} mIU/mL (<10) — Non-Responder (≥6 Doses)`,
+          steps,
+          scheduleType: "none",
+        };
+      }
+
+      if (hasPrior) {
+        steps.push(vi
+          ? "Đã tiêm đủ ≥3 mũi nhưng Anti-HBs <10 mIU/mL: Tiêm 1 mũi thử thách (Challenge dose) và xét nghiệm lại Anti-HBs sau 1–2 tháng (tiết kiệm hơn tiêm lại cả 3 mũi)."
+          : "Completed ≥3 doses with Anti-HBs <10 mIU/mL: Administer 1 challenge dose and retest Anti-HBs in 1–2 months.");
+        steps.push(vi
+          ? "Nếu sau mũi thử thách Anti-HBs vẫn <10 mIU/mL: tiêm tiếp 2 mũi còn lại để hoàn tất đợt revaccination (tổng 6 mũi), rồi xét nghiệm lại sau 1–2 tháng."
+          : "If post-challenge Anti-HBs remains <10 mIU/mL: complete remaining 2 doses of revaccination and retest 1–2 months after final dose.");
+        return {
+          severity: "urgent",
+          code: "LT10_CHALLENGE",
+          title: vi ? `Anti-HBs ${titerDisplay} mIU/mL (<10) — Cần 1 mũi Challenge + XN lại` : `Anti-HBs ${titerDisplay} mIU/mL (<10) — Challenge Dose + Retest Required`,
+          steps,
+          scheduleType: "challenge",
+        };
+      } else {
+        steps.push(vi
+          ? "Chưa tiêm hoặc tiêm dở dang (<3 mũi): Hoàn tất phác đồ 3 mũi (0–1–6 tháng; không cần tiêm lại từ đầu nếu trễ lịch). Dữ liệu UMP N=160 ghi nhận 88,2% nhóm tiêm đuổi người lớn thất bại do tiêm chưa đủ 3 mũi."
+          : "Unvaccinated or incomplete (<3 doses): Complete 3-dose series (0, 1, 6 months; never restart if delayed). UMP N=160 showed 88.2% failure in adult catch-up due to incomplete 3-dose series.");
+        steps.push(vi
+          ? "Xét nghiệm định lượng Anti-HBs kiểm chứng sau mũi cuối 1–2 tháng."
+          : "Perform quantitative Anti-HBs serologic testing 1–2 months after the final dose.");
+        return {
+          severity: "urgent",
+          code: "LT10_SERIES",
+          title: vi ? `Anti-HBs ${titerDisplay} mIU/mL (<10) — Hoàn tất phác đồ 3 mũi` : `Anti-HBs ${titerDisplay} mIU/mL (<10) — Complete 3-Dose Series`,
+          steps,
+          scheduleType: "series3",
+        };
+      }
+    }
+
+    if (val >= 10 && val < 100) {
+      const steps = [
+        vi
+          ? "Đạt ngưỡng bảo vệ tối thiểu theo CDC HCP (≥10 mIU/mL) — không bắt buộc tiêm nhắc thường quy nếu đã tiêm đủ 3 mũi; tuy nhiên thuộc phân tầng bảo vệ yếu (10–99 mIU/mL)."
+          : "Meets CDC HCP seroprotection threshold (≥10 mIU/mL) — routine booster not mandatory if 3-dose series completed; categorized as weakly protective (10–99 mIU/mL).",
+        vi
+          ? "Có thể cân nhắc tiêm 1 mũi nhắc lại (optional booster) trước khi vào các khoa nguy cơ phơi nhiễm máu cao (Ngoại, Sản, Cấp cứu), đặc biệt nếu chưa rõ số mũi đã tiêm."
+          : "Consider optional counseling for 1 booster dose before high-exposure rotations (Surgery, OB/GYN, Emergency), especially if prior dose count is uncertain.",
+      ];
+      if (missingTriple) {
+        steps.push(vi
+          ? "Khuyến nghị bổ sung HBsAg / Anti-HBc Total (CDC 2023) nếu chưa từng sàng lọc để hoàn thiện hồ sơ."
+          : "Recommend completing HBsAg / Total Anti-HBc (CDC 2023) if never previously screened.");
+      }
+      return {
+        severity: "warning",
+        code: "WEAK_10_99",
+        title: vi ? `Anti-HBs ${titerDisplay} mIU/mL (10–99) — Bảo vệ tối thiểu (Phân tầng yếu)` : `Anti-HBs ${titerDisplay} mIU/mL (10–99) — Protected (Weak Tier)`,
+        steps,
+        scheduleType: "optional_booster",
+      };
+    }
+
+    const steps = [
+      vi
+        ? `Nồng độ Anti-HBs ${titerDisplay} mIU/mL (≥100 mIU/mL): Bảo vệ miễn dịch đầy đủ.` + (parsed && parsed.isCeiling ? " (Ghi nhận giới hạn báo cáo trên của máy xét nghiệm ≥1000 mIU/mL)." : "")
+        : `Anti-HBs ${titerDisplay} mIU/mL (≥100 mIU/mL): Adequately protected.` + (parsed && parsed.isCeiling ? " (Note: top-coded at lab upper reporting limit ≥1000 mIU/mL)." : ""),
+      vi
+        ? "Không cần tiêm nhắc thêm sau khi có HBsAg âm tính và được Trạm Y tế xác minh minh chứng."
+        : "No additional HBV booster needed once HBsAg-negative status and evidence are verified by Student Health.",
+    ];
+    if (missingTriple) {
+      steps.push(vi
+        ? "Lưu ý CDC 2023: Bổ sung kết quả HBsAg và Anti-HBc Total nếu chưa từng sàng lọc một lần trong đời."
+        : "CDC 2023 note: Document baseline HBsAg and Total Anti-HBc if not previously screened.");
+    }
+    if (rec.hbsag === "not_tested") {
+      return {
+        severity: "warning",
+        code: "ADEQUATE_MISSING_HBSAG",
+        title: vi ? `Anti-HBs ${titerDisplay} mIU/mL (≥100) — Cần bổ sung HBsAg (CDC 2023)` : `Anti-HBs ${titerDisplay} mIU/mL (≥100) — Missing Baseline HBsAg (CDC 2023)`,
+        steps,
+        scheduleType: "lab_only",
+      };
+    }
+    return {
+      severity: "cleared",
+      code: "ADEQUATE_GE100",
+      title: vi ? `Anti-HBs ${titerDisplay} mIU/mL (≥100) — Đạt bảo vệ đầy đủ` : `Anti-HBs ${titerDisplay} mIU/mL (≥100) — Adequately Protected`,
+      steps,
+      scheduleType: "none",
+    };
+  }
+
+  function addDays(dateStr, days) {
+    const base = dateStr ? new Date(dateStr + "T08:00:00") : new Date();
+    if (isNaN(base.getTime())) return new Date();
+    return new Date(base.getTime() + days * 86400000);
+  }
+
+  function localTodayStr() {
+    const now = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  }
+
+  function ensureFutureDate(targetDate, fallbackDaysFromToday) {
+    const minFuture = addDays(localTodayStr(), fallbackDaysFromToday || 7);
+    return targetDate.getTime() < minFuture.getTime()
+      ? { date: minFuture, overdue: true }
+      : { date: targetDate, overdue: false };
+  }
+
+  function fmtICSDate(d) {
+    const pad = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
+  }
+
+  function escapeICSText(s) {
+    return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  }
+
+  function fmtDisplayDate(d) {
+    const pad = n => String(n).padStart(2, "0");
+    return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
+  }
+
+  function buildScheduleEvents(rec, evalRes) {
+    const events = [];
+    const todayStr = localTodayStr();
+    const anchor = rec.last_dose_date || todayStr;
+    const vi = STATE.lang === "vi";
+
+    if (evalRes.scheduleType === "challenge") {
+      const d1 = addDays(todayStr, 7);
+      const d2 = addDays(d1.toISOString().slice(0, 10), 45);
+      const isIsolated = evalRes.code === "ISOLATED_ANTIHBC";
+      events.push({
+        date: d1,
+        title: vi
+          ? (isIsolated ? "[UMP-HBV] XN HBV DNA hoặc Tiêm 1 mũi Challenge" : "[UMP-HBV] Tiêm 1 mũi Challenge Viêm gan B")
+          : (isIsolated ? "[UMP-HBV] HBV DNA Test or 1 Challenge Dose" : "[UMP-HBV] Administer 1 HBV Challenge Dose"),
+        desc: vi
+          ? (isIsolated ? "Xử trí Anti-HBc đơn độc theo CDC 2023." : "Mũi thử thách đánh giá trí nhớ miễn dịch theo hướng dẫn CDC HCP.")
+          : (isIsolated ? "CDC 2023 workup for isolated Anti-HBc." : "Challenge dose per CDC HCP guidelines."),
+      });
+      events.push({
+        date: d2,
+        title: vi ? "[UMP-HBV] Xét nghiệm định lượng Anti-HBs sau mũi Challenge (1–2 tháng)" : "[UMP-HBV] Post-Challenge Quantitative Anti-HBs Test (1–2 mo)",
+        desc: vi ? "Nếu ≥10 mIU/mL: Đạt bảo vệ. Nếu <10 mIU/mL: Hoàn tất 2 mũi còn lại (hoặc kiểm tra HBV DNA)." : "If ≥10 mIU/mL: immune. If <10: complete 2 remaining doses (or verify HBV DNA).",
+      });
+    } else if (evalRes.scheduleType === "series3") {
+      const doses = Number(rec.hbv_doses) || 0;
+      if (doses === 0) {
+        const d1 = addDays(todayStr, 7);
+        const d2 = addDays(d1.toISOString().slice(0, 10), 30);
+        const d3 = addDays(d1.toISOString().slice(0, 10), 180);
+        const dTest = addDays(d3.toISOString().slice(0, 10), 45);
+        events.push({ date: d1, title: vi ? "[UMP-HBV] Mũi 1 Viêm gan B (+ XN bộ 3 nếu chưa làm)" : "[UMP-HBV] HBV Dose 1 (+ Triple Panel if untested)", desc: vi ? "Phác đồ 0–1–6 tháng." : "0–1–6 month schedule." });
+        events.push({ date: d2, title: vi ? "[UMP-HBV] Mũi 2 Viêm gan B (Tháng 1)" : "[UMP-HBV] HBV Dose 2 (Month 1)", desc: vi ? "Phác đồ 0–1–6 tháng." : "0–1–6 month schedule." });
+        events.push({ date: d3, title: vi ? "[UMP-HBV] Mũi 3 Viêm gan B (Tháng 6)" : "[UMP-HBV] HBV Dose 3 (Month 6)", desc: vi ? "Hoàn tất đủ 3 mũi cơ bản." : "Complete 3-dose primary series." });
+        events.push({ date: dTest, title: vi ? "[UMP-HBV] XN Anti-HBs kiểm chứng sau mũi 3 (1–2 tháng)" : "[UMP-HBV] Post-Vaccination Anti-HBs Test (1–2 mo)", desc: vi ? "Nộp phiếu xét nghiệm lên UMP-ImmunoTrack để Trạm Y tế duyệt." : "Submit lab slip to UMP-ImmunoTrack for Student Health verification." });
+      } else if (doses === 1) {
+        const d2Check = ensureFutureDate(addDays(anchor, 30), 7);
+        const d3Check = ensureFutureDate(addDays(d2Check.date.toISOString().slice(0, 10), 150), 150);
+        const dTest = addDays(d3Check.date.toISOString().slice(0, 10), 45);
+        events.push({
+          date: d2Check.date,
+          title: vi ? "[UMP-HBV] Mũi 2 Viêm gan B" : "[UMP-HBV] HBV Dose 2",
+          desc: d2Check.overdue
+            ? (vi ? "Đã quá mốc 1 tháng — tiêm ngay, KHÔNG cần tiêm lại mũi 1 (CDC ACIP)." : "Overdue — administer now, NEVER restart series (CDC ACIP).")
+            : (vi ? "Cách mũi 1 tối thiểu 4 tuần." : "Minimum 4 weeks after Dose 1.")
+        });
+        events.push({ date: d3Check.date, title: vi ? "[UMP-HBV] Mũi 3 Viêm gan B" : "[UMP-HBV] HBV Dose 3", desc: vi ? "Cách mũi 2 tối thiểu 8 tuần & cách mũi 1 ≥16 tuần." : "≥8 weeks after Dose 2 & ≥16 weeks after Dose 1." });
+        events.push({ date: dTest, title: vi ? "[UMP-HBV] XN Anti-HBs kiểm chứng sau mũi 3 (1–2 tháng)" : "[UMP-HBV] Post-Vaccination Anti-HBs Test (1–2 mo)", desc: vi ? "Xác nhận ≥10 mIU/mL." : "Confirm ≥10 mIU/mL." });
+      } else {
+        const d3Check = ensureFutureDate(addDays(anchor, 150), 7);
+        const dTest = addDays(d3Check.date.toISOString().slice(0, 10), 45);
+        events.push({
+          date: d3Check.date,
+          title: vi ? "[UMP-HBV] Mũi 3 Viêm gan B (Hoàn tất phác đồ)" : "[UMP-HBV] HBV Dose 3 (Complete Series)",
+          desc: d3Check.overdue
+            ? (vi ? "Đã quá hạn mốc chuẩn — tiêm ngay mũi 3, KHÔNG tiêm lại từ đầu (CDC ACIP)." : "Overdue — complete Dose 3 now, NEVER restart series (CDC ACIP).")
+            : (vi ? "Tránh thất bại miễn dịch do tiêm dở dang." : "Prevent seroprotection failure from incomplete series.")
+        });
+        events.push({ date: dTest, title: vi ? "[UMP-HBV] XN Anti-HBs kiểm chứng sau mũi 3 (1–2 tháng)" : "[UMP-HBV] Post-Vaccination Anti-HBs Test (1–2 mo)", desc: vi ? "Nộp minh chứng lên UMP-ImmunoTrack." : "Submit evidence to UMP-ImmunoTrack." });
+      }
+    } else if (evalRes.scheduleType === "lab_only") {
+      const d1 = addDays(todayStr, 7);
+      events.push({ date: d1, title: vi ? "[UMP-HBV] Xét nghiệm bộ 3 HBsAg / Anti-HBc / Anti-HBs" : "[UMP-HBV] Obtain HBV Triple Panel Serology", desc: vi ? "Chuẩn CDC 2023 trước đi lâm sàng." : "CDC 2023 Triple Panel before clinical rotation." });
+    } else if (evalRes.scheduleType === "optional_booster") {
+      const d1 = addDays(todayStr, 14);
+      events.push({
+        date: d1,
+        title: vi ? "[UMP-HBV] (Tùy chọn) Cân nhắc 1 mũi nhắc Booster" : "[UMP-HBV] (Optional) Consider 1 Booster Dose",
+        desc: vi ? "Nhóm 10–99 mIU/mL đã đạt ngưỡng CDC ≥10; có thể tiêm nhắc tùy chọn trước khoa nguy cơ cao." : "10–99 mIU/mL already meets CDC ≥10 threshold; optional booster before high-exposure rotations."
+      });
+    }
+    const missingTriple = rec.hbsag === "not_tested" || rec.antihbc === "not_tested";
+    if (missingTriple && evalRes.scheduleType !== "lab_only" && evalRes.scheduleType !== "none") {
+      events.unshift({
+        date: addDays(todayStr, 3),
+        title: vi ? "[UMP-HBV] Xét nghiệm bổ sung HBsAg / Anti-HBc Total (CDC 2023)" : "[UMP-HBV] Complete HBsAg / Total Anti-HBc Screen (CDC 2023)",
+        desc: vi ? "Hoàn thiện bộ 3 huyết thanh học CDC 2023 để loại trừ nhiễm HBV tiềm ẩn." : "Complete CDC 2023 universal triple panel to rule out occult/chronic HBV.",
+      });
+    }
+    return events;
+  }
+
+  function generateICSString(events, studentId) {
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//UMP-ImmunoTrack//Pre-Clinical HBV Scheduler//VI",
+      "CALSCALE:GREGORIAN",
+    ];
+    const dtStamp = fmtICSDate(new Date()) + "Z";
+    events.forEach((ev, idx) => {
+      const startD = new Date(ev.date.getFullYear(), ev.date.getMonth(), ev.date.getDate(), 8, 30, 0);
+      const endD = new Date(startD.getTime() + 3600000);
+      const dtStart = fmtICSDate(startD);
+      const dtEnd = fmtICSDate(endD);
+      lines.push("BEGIN:VEVENT");
+      lines.push(`UID:${studentId || "UMP"}-${idx}-${dtStart}@ump-immunotrack.local`);
+      lines.push(`DTSTAMP:${dtStamp}`);
+      lines.push(`DTSTART:${dtStart}`);
+      lines.push(`DTEND:${dtEnd}`);
+      lines.push(`SUMMARY:${escapeICSText(ev.title)}`);
+      lines.push(`DESCRIPTION:${escapeICSText(ev.desc)}`);
+      lines.push("END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n");
+  }
+
+  // ---- UI Rendering ----
+  function getActiveStudent() {
+    let rec = STATE.records.find(r => r.id === STATE.activeStudentId);
+    if (!rec) {
+      rec = STATE.records[0];
+      if (rec) STATE.activeStudentId = rec.id;
+    }
+    return rec;
+  }
+
+  function renderStaticLabels() {
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    const langBtn = document.getElementById("btn-lang");
+    if (langBtn) langBtn.textContent = STATE.lang === "vi" ? "EN" : "VI";
+    const hdrTitle = document.getElementById("header-title");
+    if (hdrTitle) hdrTitle.textContent = STATE.role === "student" ? t("hdrStudentTitle") : t("hdrSchoolTitle");
+  }
+
+  function populateStudentSelector() {
+    const sel = document.getElementById("active-student-select");
+    if (!sel) return;
+    sel.innerHTML = STATE.records.map(r => `<option value="${escapeHTML(r.id)}">${escapeHTML(r.id)} — ${escapeHTML(recName(r))}</option>`).join("");
+    sel.value = STATE.activeStudentId || (STATE.records[0] && STATE.records[0].id) || "";
+  }
+
+  function updateOccBadge() {
+    const count = OCCUPATIONAL_VACCINES.filter(v => {
+      const el = document.getElementById("chk-" + v.key);
+      return el && el.checked;
+    }).length;
+    const b = document.getElementById("occ-count-badge");
+    if (b) b.textContent = `${count} / 6`;
+  }
+
+  function loadStudentIntoForm() {
+    const rec = getActiveStudent();
+    if (!rec) return;
+    document.getElementById("f-id").value = rec.id || "";
+    document.getElementById("f-name").value = rec.name || "";
+    document.getElementById("f-class").value = rec.class_code || "Y2024-A";
+    document.getElementById("f-housing").value = rec.housing || "family";
+    document.getElementById("f-hbv-hist").value = rec.hbv_history || "unvaccinated";
+    document.getElementById("f-hbv-doses").value = rec.hbv_doses ?? 0;
+    document.getElementById("f-last-date").value = rec.last_dose_date || "";
+    document.getElementById("f-hbsag").value = rec.hbsag || "not_tested";
+    document.getElementById("f-antihbc").value = rec.antihbc || "not_tested";
+    document.getElementById("f-antihbs").value = rec.antihbs_raw || "";
+    document.getElementById("f-ev-source").value = rec.evidence_source || "";
+    document.getElementById("f-ev-note").value = rec.evidence_note || "";
+
+    const ov = rec.other_vaccines || {};
+    document.getElementById("chk-flu").checked = !!ov.flu;
+    document.getElementById("chk-mmr").checked = !!ov.mmr;
+    document.getElementById("chk-varicella").checked = !!ov.varicella;
+    document.getElementById("chk-tdap").checked = !!ov.tdap;
+
+    const occ = rec.occ_vaccines || {};
+    OCCUPATIONAL_VACCINES.forEach(v => {
+      const el = document.getElementById("chk-" + v.key);
+      if (el) el.checked = !!occ[v.key];
+    });
+    updateOccBadge();
+
+    STATE.pendingEvidenceImg = rec.evidence_img || "";
+    STATE.pendingEvidenceSource = rec.evidence_source || "";
+
+    renderSafeThumb(document.getElementById("ocr-preview-area"), rec.evidence_img, "ocr-thumb");
+    renderStudentSummaryAndGuide(rec);
+  }
+
+  function statusBadgeHTML(status) {
+    if (status === "verified") return `<span class="badge badge-verified">${t("statusVerified")}</span>`;
+    if (status === "pending") return `<span class="badge badge-pending">${t("statusPending")}</span>`;
+    return `<span class="badge badge-action">${t("statusAction")}</span>`;
+  }
+
+  function renderStudentSummaryAndGuide(rec) {
+    const evalRes = evaluateHBV(rec);
+    const ov = rec.other_vaccines || {};
+    const occ = rec.occ_vaccines || {};
+    const hbvOk = (evalRes.code === "ADEQUATE_GE100" || evalRes.code === "NATURAL_IMMUNITY" || (evalRes.code === "WEAK_10_99" && rec.hbsag === "negative"));
+    const doneCount = (hbvOk ? 1 : 0) + (ov.flu ? 1 : 0) + (ov.mmr ? 1 : 0) + (ov.varicella ? 1 : 0) + (ov.tdap ? 1 : 0);
+    const occCount = OCCUPATIONAL_VACCINES.filter(v => !!occ[v.key]).length;
+    const vi = STATE.lang === "vi";
+
+    const banner = document.getElementById("student-status-banner");
+    if (banner) {
+      banner.innerHTML = `
+        <div class="grid-4">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">${vi ? "Xác minh Nhà trường" : "Institutional Status"}</span>
+              <span class="kpi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2l4 -4"/><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/></svg></span>
+            </div>
+            <div style="margin:9px 0 6px;">${statusBadgeHTML(rec.verification_status)}</div>
+            <div class="kpi-sub">${escapeHTML(recRevNote(rec) || (vi ? "Cấp duyệt bởi Trạm Y tế / P. CTSV" : "Issued by Student Health Office"))}</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">${vi ? "Định lượng Anti-HBs" : "Quantitative Anti-HBs"}</span>
+              <span class="kpi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6"/><path d="M10 9h4"/><path d="M10 3v6l-4 11a.7 .7 0 0 0 .5 1h11a.7 .7 0 0 0 .5 -1l-4 -11v-6"/></svg></span>
+            </div>
+            <div class="kpi-value ${evalRes.severity === "cleared" ? "val-green" : evalRes.severity === "warning" ? "val-amber" : "val-red"}">${rec.antihbs_raw ? escapeHTML(rec.antihbs_raw) + " mIU/mL" : (vi ? "Chưa XN" : "Untested")}</div>
+            <div class="kpi-sub">HBsAg: <strong>${escapeHTML(fmtEnum(rec.hbsag))}</strong> &bull; Anti-HBc: <strong>${escapeHTML(fmtEnum(rec.antihbc))}</strong></div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">${vi ? "5 Vắc-xin Thiết yếu (UMP)" : "5 Essential Vaccines"}</span>
+              <span class="kpi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3l4 4"/><path d="M19 5l-4.5 4.5"/><path d="M11.5 6.5l6 6"/><path d="M16.5 11.5l-6.5 6.5h-4v-4l6.5 -6.5"/><path d="M6 18l-3 3"/></svg></span>
+            </div>
+            <div class="kpi-value val-blue">${doneCount} / 5</div>
+            <div class="kpi-sub">${vi ? `Mục 4.1 Thiết yếu • Nguy cơ nghề nghiệp: ${occCount}/6` : `Section 4.1 Core • Occupational: ${occCount}/6`}</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">${vi ? "Minh chứng Đã nộp" : "Submitted Evidence"}</span>
+              <span class="kpi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/></svg></span>
+            </div>
+            <div style="font-weight:700;margin:9px 0 5px;font-size:14px;color:var(--tblr-text);">${escapeHTML(recSource(rec))}</div>
+            <div class="kpi-sub">${rec.evidence_img ? (vi ? "Đã lưu ảnh gốc cục bộ" : "Original image stored locally") : (vi ? "Chưa đính kèm ảnh" : "No image attached")}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    const guideEl = document.getElementById("cdc-guide-output");
+    if (guideEl) {
+      guideEl.innerHTML = `
+        <div class="nhs-care-card ${evalRes.severity}">
+          <div class="nhs-care-card-head">
+            <span>${escapeHTML(evalRes.title)}</span>
+            <span class="badge ${evalRes.severity === "cleared" ? "badge-verified" : evalRes.severity === "warning" ? "badge-pending" : "badge-action"}" style="background:#fff;border:0;">CDC 2023 HCP</span>
+          </div>
+          <div class="nhs-care-card-body">
+            <ul>${evalRes.steps.map(s => `<li>${escapeHTML(s)}</li>`).join("")}</ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">${vi ? "Mục 4.1 — 5 Vắc-xin Thiết yếu (Ưu tiên hàng đầu cho SV Y khoa)" : "Section 4.1 — 5 Essential Pre-Clinical Vaccines (Priority)"}</h3>
+              <p class="card-subtitle">${vi ? "Theo Sổ tay Hướng dẫn Thực hành Lâm sàng SV Y đa khoa — Trường Y, ĐH Y Dược TP.HCM (2025), tr. 12–13 (ThS. BS. Hồ Ngọc Lợi)." : "Per UMP-HCMC School of Medicine Clinical Practice Handbook (2025), Section 4, pp. 12–13."}</p>
+            </div>
+            <span class="badge badge-blue">UMP Handbook 2025</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${vi ? "Vắc-xin" : "Vaccine"}</th>
+                  <th>${vi ? "Số liều / Lịch tiêm" : "Doses / Schedule"}</th>
+                  <th>${vi ? "Tần suất / Nhắc lại" : "Booster / Retest"}</th>
+                  <th>${vi ? "Ghi chú lâm sàng (UMP 2025)" : "Clinical Note (UMP 2025)"}</th>
+                  <th>${vi ? "Trạng thái" : "Status"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>${vi ? "1. Viêm gan B (HBV)" : "1. Hepatitis B (HBV)"}</strong><br/><span class="badge badge-verified" style="margin-top:4px;">${vi ? "Cốt lõi N=160" : "Core N=160"}</span></td>
+                  <td>${vi ? "3 liều (0–1–6 tháng) hoặc 2 liều Heplisav-B" : "3 doses (0–1–6 mo) or 2-dose Heplisav-B"}</td>
+                  <td>${vi ? "XN Anti-HBs sau 1–2 tháng; nếu <10 mIU/mL → tiêm lại/challenge" : "Test Anti-HBs 1–2 mo post-series; if <10 → challenge/revaccinate"}</td>
+                  <td>${vi ? "Bắt buộc trước thực tập lâm sàng; phòng lây qua máu/dịch cơ thể" : "Mandatory pre-clinical; protects against blood/body-fluid exposure"}</td>
+                  <td>${hbvOk ? `<span class="badge badge-verified">${vi ? "Đạt ≥10" : "≥10 mIU/mL"}</span>` : `<span class="badge badge-action">${vi ? "Cần bổ sung" : "Action Needed"}</span>`}</td>
+                </tr>
+                <tr>
+                  <td><strong>${vi ? "2. Cúm mùa (Influenza)" : "2. Seasonal Influenza"}</strong></td>
+                  <td>${vi ? "1 liều mỗi năm" : "1 dose annually"}</td>
+                  <td>${vi ? "Tiêm định kỳ hằng năm (trước mùa cúm)" : "Annual before flu season"}</td>
+                  <td>${vi ? "Giảm lây lan trong BV; khuyến cáo mạnh ở ICU, Sản, Nhi" : "Reduces nosocomial transmission; strongly recommended in ICU, OB, Peds"}</td>
+                  <td>${ov.flu ? `<span class="badge badge-verified">${vi ? "Đã ghi nhận" : "Recorded"}</span>` : `<span class="badge badge-pending">${vi ? "Chưa ghi nhận" : "Pending"}</span>`}</td>
+                </tr>
+                <tr>
+                  <td><strong>${vi ? "3. Sởi–Quai bị–Rubella (MMR)" : "3. MMR"}</strong></td>
+                  <td>${vi ? "2 liều cách ≥ 4 tuần (sau 12 tháng tuổi)" : "2 doses ≥4 weeks apart"}</td>
+                  <td>${vi ? "Không cần nhắc sau đủ 2 liều (dịch quai bị → liều 3)" : "No routine booster (3rd dose in mumps outbreak)"}</td>
+                  <td>${vi ? "Bắt buộc có chứng nhận miễn dịch/tiêm trước thực tập" : "Proof of immunity/vaccination required prior to clinical work"}</td>
+                  <td>${ov.mmr ? `<span class="badge badge-verified">${vi ? "Đã ghi nhận" : "Recorded"}</span>` : `<span class="badge badge-pending">${vi ? "Chưa ghi nhận" : "Pending"}</span>`}</td>
+                </tr>
+                <tr>
+                  <td><strong>${vi ? "4. Thủy đậu (Varicella)" : "4. Varicella"}</strong></td>
+                  <td>${vi ? "2 liều cách ≥ 4 tuần" : "2 doses ≥4 weeks apart"}</td>
+                  <td>${vi ? "Không cần nhắc lại" : "No booster required"}</td>
+                  <td>${vi ? "Quan trọng tại khoa Nhi, Sản, HSTC; phòng lây BN suy giảm miễn dịch" : "Key for Peds, OB, ICU; protects immunocompromised patients"}</td>
+                  <td>${ov.varicella ? `<span class="badge badge-verified">${vi ? "Đã ghi nhận" : "Recorded"}</span>` : `<span class="badge badge-pending">${vi ? "Chưa ghi nhận" : "Pending"}</span>`}</td>
+                </tr>
+                <tr>
+                  <td><strong>${vi ? "5. Td / Tdap" : "5. Td / Tdap"}</strong></td>
+                  <td>${vi ? "1 liều Tdap nếu chưa từng tiêm" : "1 adult Tdap dose if never received"}</td>
+                  <td>${vi ? "Nhắc Td/Tdap mỗi 10 năm (mang thai: mỗi thai kỳ)" : "Booster q10 years (each pregnancy)"}</td>
+                  <td>${vi ? "Phòng ho gà, uốn ván, bạch hầu trong môi trường bệnh viện" : "Protects against pertussis, tetanus, diphtheria in hospital"}</td>
+                  <td>${ov.tdap ? `<span class="badge badge-verified">${vi ? "Đã ghi nhận" : "Recorded"}</span>` : `<span class="badge badge-pending">${vi ? "Chưa ghi nhận" : "Pending"}</span>`}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">${vi ? "Mục 4.2 — 6 Vắc-xin Theo Nguy cơ Nghề nghiệp / Vùng dịch" : "Section 4.2 — 6 Occupational &amp; Endemic-Risk Vaccines"}</h3>
+              <p class="card-subtitle">${vi ? "Chỉ áp dụng cho sinh viên/NVYT đi khoa nguy cơ cao, phòng xét nghiệm vi sinh hoặc công tác vùng dịch (Sổ tay UMP 2025, tr. 13)." : "Indicated only for high-risk rotations, microbiology labs, or endemic/outbreak deployment (UMP 2025 Handbook, p. 13)."}</p>
+            </div>
+            <span class="badge badge-neutral">${occCount} / 6 ${vi ? "đã ghi nhận" : "recorded"}</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${vi ? "Vắc-xin" : "Vaccine"}</th>
+                  <th>${vi ? "Số liều / Lịch tiêm" : "Schedule"}</th>
+                  <th>${vi ? "Đối tượng khuyến cáo" : "Indicated Group"}</th>
+                  <th>${vi ? "Nhắc lại" : "Booster"}</th>
+                  <th>${vi ? "Trạng thái" : "Status"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${OCCUPATIONAL_VACCINES.map((v, i) => {
+                  const info = vi ? v.vi : v.en;
+                  const done = !!occ[v.key];
+                  return `
+                    <tr>
+                      <td><strong>${i + 6}. ${escapeHTML(info.name)}</strong></td>
+                      <td>${escapeHTML(info.schedule)}</td>
+                      <td>${escapeHTML(info.target)}</td>
+                      <td>${escapeHTML(info.booster)}</td>
+                      <td>${done ? `<span class="badge badge-verified">${vi ? "Đã ghi nhận" : "Recorded"}</span>` : `<span class="badge badge-neutral">${vi ? "Theo chỉ định" : "Risk-based"}</span>`}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    const schedEl = document.getElementById("schedule-list");
+    if (schedEl) {
+      const events = buildScheduleEvents(rec, evalRes);
+      if (events.length === 0) {
+        schedEl.innerHTML = `<div class="nhs-care-card cleared" style="margin-bottom:0;"><div class="nhs-care-card-body">${vi ? "Hiện không có lịch tiêm bù hoặc xét nghiệm HBV bắt buộc nào. Hãy duy trì tiêm nhắc Cúm mùa hằng năm theo Sổ tay UMP 2025." : "No mandatory catch-up HBV doses or retesting currently scheduled. Maintain annual influenza vaccination per UMP 2025 Handbook."}</div></div>`;
+      } else {
+        schedEl.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${vi ? "Ngày dự kiến" : "Target Date"}</th>
+                  <th>${vi ? "Mốc tiêm / Xét nghiệm" : "Milestone"}</th>
+                  <th>${vi ? "Ghi chú lâm sàng" : "Clinical Note"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${events.map(ev => `
+                  <tr>
+                    <td class="tabular"><strong>${fmtDisplayDate(ev.date)}</strong></td>
+                    <td><strong>${escapeHTML(ev.title)}</strong></td>
+                    <td>${escapeHTML(ev.desc)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+  }
+
+  function renderBaselineDonut(base, vi) {
+    const r = 46;
+    const c = 2 * Math.PI * r;
+    const p1 = base.tiers.lt10.pct;
+    const p2 = base.tiers.w10_99.pct;
+    const p3 = base.tiers.ge100.pct;
+    const s1 = (p1 / 100) * c;
+    const s2 = (p2 / 100) * c;
+    const s3 = (p3 / 100) * c;
+    return `
+      <div class="donut-layout">
+        <svg width="124" height="124" viewBox="0 0 124 124" aria-label="N=160 Anti-HBs distribution">
+          <circle cx="62" cy="62" r="${r}" fill="none" stroke="#e9eef5" stroke-width="15"/>
+          <circle cx="62" cy="62" r="${r}" fill="none" stroke="var(--oi-vermilion)" stroke-width="15" stroke-dasharray="${s1} ${c}" stroke-dashoffset="0" transform="rotate(-90 62 62)"/>
+          <circle cx="62" cy="62" r="${r}" fill="none" stroke="var(--oi-orange)" stroke-width="15" stroke-dasharray="${s2} ${c}" stroke-dashoffset="${-s1}" transform="rotate(-90 62 62)"/>
+          <circle cx="62" cy="62" r="${r}" fill="none" stroke="var(--oi-green)" stroke-width="15" stroke-dasharray="${s3} ${c}" stroke-dashoffset="${-(s1 + s2)}" transform="rotate(-90 62 62)"/>
+          <text x="62" y="59" text-anchor="middle" font-size="16" font-weight="800" fill="#182433">${p1}%</text>
+          <text x="62" y="74" text-anchor="middle" font-size="10" font-weight="600" fill="#667382">&lt;10 mIU/mL</text>
+        </svg>
+        <div class="donut-legend">
+          <div class="legend-row">
+            <span class="legend-left"><span class="legend-swatch" style="background:var(--oi-vermilion)"></span>${vi ? "Chưa bảo vệ (<10 mIU/mL)" : "Non-protective (<10 mIU/mL)"}</span>
+            <strong class="tabular">${base.tiers.lt10.n}/160 (${p1}%)</strong>
+          </div>
+          <div class="legend-row">
+            <span class="legend-left"><span class="legend-swatch" style="background:var(--oi-orange)"></span>${vi ? "Bảo vệ yếu (10–99 mIU/mL)" : "Weakly protective (10–99)"}</span>
+            <strong class="tabular">${base.tiers.w10_99.n}/160 (${p2}%)</strong>
+          </div>
+          <div class="legend-row">
+            <span class="legend-left"><span class="legend-swatch" style="background:var(--oi-green)"></span>${vi ? "Bảo vệ đầy đủ (≥100 mIU/mL)" : "Adequately protected (≥100)"}</span>
+            <strong class="tabular">${base.tiers.ge100.n}/160 (${p3}%)</strong>
+          </div>
+          <div class="hint" style="margin-top:2px;">${vi ? "Trung vị Anti-HBs: 4,00 mIU/mL (IQR 2,00–60,98) • 55,0% cụm sàn/trần máy đo." : "Median Anti-HBs: 4.00 mIU/mL (IQR 2.00–60.98) • 55.0% censored floor/ceiling."}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSchoolDashboard() {
+    const base = global.UMP_BASELINE_N160;
+    const vi = STATE.lang === "vi";
+    const recs = STATE.records;
+    const total = recs.length;
+    const verified = recs.filter(r => r.verification_status === "verified").length;
+    const pending = recs.filter(r => r.verification_status === "pending").length;
+    const lt10Count = recs.filter(r => {
+      const p = parseTiterValue(r.antihbs_raw);
+      return p ? p.isLt10 : (r.antihbs_val !== null && r.antihbs_val < 10);
+    }).length;
+    const missingHbsAg = recs.filter(r => r.hbsag === "not_tested").length;
+
+    const pill = document.getElementById("sidebar-pending-pill");
+    if (pill) {
+      pill.textContent = String(pending);
+      pill.style.display = pending > 0 ? "inline-block" : "none";
+    }
+
+    const kpiEl = document.getElementById("school-kpis");
+    if (kpiEl) {
+      kpiEl.innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">${vi ? "Hồ sơ Đang Quản lý" : "Active Cohort"}</span></div>
+          <div class="kpi-value val-blue">${total}</div>
+          <div class="kpi-sub">${verified} ${vi ? "đã xác minh" : "verified"} &bull; ${pending} ${vi ? "chờ duyệt" : "pending"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">${vi ? "Anti-HBs <10 (Demo)" : "Anti-HBs <10 (Demo)"}</span></div>
+          <div class="kpi-value val-red">${lt10Count} / ${total}</div>
+          <div class="kpi-sub">${vi ? "Mốc nền UMP N=160:" : "UMP N=160 Baseline:"} <strong>${base.tiers.lt10.pct}%</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">${vi ? "Thiếu Sàng lọc HBsAg" : "Missing HBsAg Screen"}</span></div>
+          <div class="kpi-value val-amber">${missingHbsAg}</div>
+          <div class="kpi-sub">${vi ? "Cần nhắc bộ 3 CDC 2023" : "Flagged per CDC 2023 Triple Panel"}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="kpi-label">${vi ? "Thất bại Tiêm đuổi (N=160)" : "Adult Catch-Up Failure"}</span></div>
+          <div class="kpi-value val-red">${base.subgroups.adult_catchup.pct_lt10}%</div>
+          <div class="kpi-sub">${base.subgroups.adult_catchup.lt10}/${base.subgroups.adult_catchup.n} ${vi ? "người lớn <10 do thiếu 3 mũi" : "adults <10 due to <3 doses"}</div>
+        </div>
+      `;
+    }
+
+    const donutEl = document.getElementById("baseline-donut");
+    if (donutEl && base) donutEl.innerHTML = renderBaselineDonut(base, vi);
+
+    const baseEl = document.getElementById("baseline-bars");
+    if (baseEl && base) {
+      const items = [
+        { label: vi ? `Chưa tiêm VGB (n=${base.vaccination_strata.unvaccinated.n})` : `Unvaccinated (n=${base.vaccination_strata.unvaccinated.n})`, pct: base.vaccination_strata.unvaccinated.pct_lt10, color: "var(--oi-vermilion)" },
+        { label: vi ? `Tiêm đuổi tuổi người lớn (n=${base.subgroups.adult_catchup.n})` : `Adult catch-up initiation (n=${base.subgroups.adult_catchup.n})`, pct: base.subgroups.adult_catchup.pct_lt10, color: "var(--oi-vermilion)" },
+        { label: vi ? `Tiêm chưa đủ <3 mũi (n=${base.subgroups.incomplete_3dose.n})` : `Incomplete <3 doses (n=${base.subgroups.incomplete_3dose.n})`, pct: base.subgroups.incomplete_3dose.pct_lt10, color: "var(--oi-orange)" },
+        { label: vi ? `Không nhớ — Cha mẹ nói có (n=${base.vaccination_strata.parent_reported.n})` : `Parent-reported recall (n=${base.vaccination_strata.parent_reported.n})`, pct: base.vaccination_strata.parent_reported.pct_lt10, color: "var(--oi-orange)" },
+        { label: vi ? `Tự khai đã tiêm (n=${base.vaccination_strata.vaccinated.n})` : `Self-reported vaccinated (n=${base.vaccination_strata.vaccinated.n})`, pct: base.vaccination_strata.vaccinated.pct_lt10, color: "var(--oi-blue)" },
+        { label: vi ? `Tiêm đủ ≥3 mũi (n=${base.subgroups.complete_3dose.n})` : `Complete ≥3 doses (n=${base.subgroups.complete_3dose.n})`, pct: base.subgroups.complete_3dose.pct_lt10, color: "var(--oi-green)" },
+      ];
+      baseEl.innerHTML = items.map(it => `
+        <div class="bar-item">
+          <div class="bar-meta"><span>${it.label}</span><strong class="tabular">${it.pct}% &lt;10</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${it.pct}%;background:${it.color};"></div></div>
+        </div>
+      `).join("");
+    }
+
+    const gapEl = document.getElementById("housing-and-vax-bars");
+    if (gapEl && base) {
+      const pctOf = cnt => total ? ((cnt / total) * 100).toFixed(1) : "0.0";
+      const fluC = recs.filter(r => r.other_vaccines && r.other_vaccines.flu).length;
+      const mmrC = recs.filter(r => r.other_vaccines && r.other_vaccines.mmr).length;
+      const varC = recs.filter(r => r.other_vaccines && r.other_vaccines.varicella).length;
+      const tdapC = recs.filter(r => r.other_vaccines && r.other_vaccines.tdap).length;
+      gapEl.innerHTML = `
+        <div style="font-size:11.5px;font-weight:700;color:var(--tblr-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.05em;">${vi ? "Khoảng trống trí nhớ theo Nơi ở (Baseline N=160)" : "Recall Gap by Housing (Baseline N=160)"}</div>
+        <div class="bar-item"><div class="bar-meta"><span>${vi ? "Ký túc xá (n=17) — Thiếu sổ / số mũi" : "Dormitory (n=17) — Missing record/doses"}</span><strong class="tabular">${base.housing_recall_gap.dormitory.recall_gap_pct}% / ${base.housing_recall_gap.dormitory.any_missing_pct}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${base.housing_recall_gap.dormitory.any_missing_pct}%;background:var(--oi-vermilion);"></div></div></div>
+        <div class="bar-item"><div class="bar-meta"><span>${vi ? "Gia đình (n=77)" : "Family Home (n=77)"}</span><strong class="tabular">${base.housing_recall_gap.family.recall_gap_pct}% / ${base.housing_recall_gap.family.any_missing_pct}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${base.housing_recall_gap.family.any_missing_pct}%;background:var(--oi-orange);"></div></div></div>
+        <div class="bar-item"><div class="bar-meta"><span>${vi ? "Nhà trọ / Chung cư (n=66)" : "Rental / Apartment (n=66)"}</span><strong class="tabular">${base.housing_recall_gap.rental.recall_gap_pct}% / ${base.housing_recall_gap.rental.any_missing_pct}%</strong></div><div class="bar-track"><div class="bar-fill" style="width:${base.housing_recall_gap.rental.any_missing_pct}%;background:var(--oi-sky);"></div></div></div>
+
+        <div style="font-size:11.5px;font-weight:700;color:var(--tblr-muted);margin:20px 0 10px;text-transform:uppercase;letter-spacing:0.05em;">${vi ? "Bao phủ 4 Vắc-xin Thiết yếu Mở rộng (Khóa Demo)" : "Essential Non-HBV Vaccine Coverage (Demo Cohort)"}</div>
+        <div class="bar-item"><div class="bar-meta"><span>${vi ? "Cúm mùa (Influenza)" : "Influenza"}</span><strong class="tabular">${fluC}/${total} (${pctOf(fluC)}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctOf(fluC)}%;background:var(--nhs-blue);"></div></div></div>
+        <div class="bar-item"><div class="bar-meta"><span>MMR</span><strong class="tabular">${mmrC}/${total} (${pctOf(mmrC)}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctOf(mmrC)}%;background:var(--nhs-blue);"></div></div></div>
+        <div class="bar-item"><div class="bar-meta"><span>${vi ? "Thủy đậu (Varicella)" : "Varicella"}</span><strong class="tabular">${varC}/${total} (${pctOf(varC)}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctOf(varC)}%;background:var(--nhs-blue);"></div></div></div>
+        <div class="bar-item"><div class="bar-meta"><span>Td / Tdap</span><strong class="tabular">${tdapC}/${total} (${pctOf(tdapC)}%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:${pctOf(tdapC)}%;background:var(--nhs-blue);"></div></div></div>
+      `;
+    }
+
+    const qBody = document.getElementById("queue-tbody");
+    if (qBody) {
+      const pendingOnly = !!(document.getElementById("chk-queue-pending-only") && document.getElementById("chk-queue-pending-only").checked);
+      const qRecs = pendingOnly ? recs.filter(r => r.verification_status === "pending") : recs;
+      qBody.innerHTML = qRecs.map(r => `
+        <tr>
+          <td><strong>${escapeHTML(r.id)}</strong><br/><span class="hint">${escapeHTML(r.class_code)}</span></td>
+          <td>${escapeHTML(recName(r))}</td>
+          <td>${r.antihbs_raw ? `<strong class="tabular">${escapeHTML(r.antihbs_raw)}</strong> mIU/mL` : `<span class="hint">—</span>`}<br/><span class="hint">HBsAg: ${escapeHTML(fmtEnum(r.hbsag))} &bull; HBc: ${escapeHTML(fmtEnum(r.antihbc))}</span></td>
+          <td>${escapeHTML(recSource(r))}</td>
+          <td>${statusBadgeHTML(r.verification_status)}</td>
+          <td>
+            <div class="btn-row">
+              <button class="btn btn-secondary btn-sm" onclick="UMPApp.openModal('${escapeHTML(r.id)}')">${t("btnViewEvidence")}</button>
+              <button class="btn btn-green btn-sm" onclick="UMPApp.setVerification('${escapeHTML(r.id)}','verified')">${t("btnApprove")}</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    renderFilterTable();
+  }
+
+  function renderFilterTable() {
+    const fVal = (document.getElementById("dash-filter-select") || {}).value || "ALL";
+    const filtered = STATE.records.filter(r => {
+      const p = parseTiterValue(r.antihbs_raw);
+      const lt10 = p ? p.isLt10 : (r.antihbs_val !== null && r.antihbs_val < 10);
+      if (fVal === "LT10") return lt10;
+      if (fVal === "NO_HBSAG") return r.hbsag === "not_tested";
+      if (fVal === "INC3") return (Number(r.hbv_doses) || 0) < 3;
+      if (fVal === "DORM") return r.housing === "dormitory";
+      if (fVal === "PENDING") return r.verification_status === "pending";
+      return true;
+    });
+
+    const tbody = document.getElementById("filter-tbody");
+    if (!tbody) return;
+    tbody.innerHTML = filtered.map(r => {
+      const ev = evaluateHBV(r);
+      return `
+        <tr>
+          <td><strong>${escapeHTML(r.id)}</strong></td>
+          <td>${escapeHTML(recName(r))}</td>
+          <td>${escapeHTML(fmtEnum(r.housing))}</td>
+          <td class="tabular">${r.hbv_doses ?? 0}</td>
+          <td class="tabular">${escapeHTML(r.antihbs_raw || "—")}</td>
+          <td>${escapeHTML(ev.title)}</td>
+          <td>${statusBadgeHTML(r.verification_status)}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  // ---- Interactive Handlers ----
+  function applyParsedToForm(parsed, imgDataUrl, rawText) {
+    if (parsed.source_detected) document.getElementById("f-ev-source").value = parsed.source_detected;
+    if (parsed.hbv_detected) {
+      const d = parsed.hbv_doses || 1;
+      document.getElementById("f-hbv-doses").value = d;
+      document.getElementById("f-hbv-hist").value = d >= 3 ? "vaccinated_complete" : "vaccinated_incomplete";
+    }
+    if (parsed.last_dose_date) document.getElementById("f-last-date").value = parsed.last_dose_date;
+    if (parsed.hbsag) document.getElementById("f-hbsag").value = parsed.hbsag;
+    if (parsed.antihbc) document.getElementById("f-antihbc").value = parsed.antihbc;
+    if (parsed.antihbs_raw) document.getElementById("f-antihbs").value = parsed.antihbs_raw;
+    if (parsed.other_vaccines) {
+      if (parsed.other_vaccines.flu) document.getElementById("chk-flu").checked = true;
+      if (parsed.other_vaccines.mmr) document.getElementById("chk-mmr").checked = true;
+      if (parsed.other_vaccines.varicella) document.getElementById("chk-varicella").checked = true;
+      if (parsed.other_vaccines.tdap) document.getElementById("chk-tdap").checked = true;
+    }
+    if (rawText) document.getElementById("f-ev-note").value = rawText.replace(/\n+/g, " | ").slice(0, 220);
+    if (isSafeImageDataUrl(imgDataUrl)) {
+      STATE.pendingEvidenceImg = imgDataUrl;
+      renderSafeThumb(document.getElementById("ocr-preview-area"), imgDataUrl, "ocr-thumb");
+    }
+    const statusBox = document.getElementById("ocr-status-box");
+    statusBox.style.display = "block";
+    const tokens = parsed.matched_tokens.length
+      ? parsed.matched_tokens.join(", ")
+      : (STATE.lang === "vi" ? "Không thấy từ khóa tự động — vui lòng kiểm tra nhập tay." : "No auto-tokens detected — please verify manually.");
+    const warnTxt = (parsed.warnings && parsed.warnings.length) ? ` <span style="color:var(--nhs-amber);font-weight:600;">[!] ${escapeHTML(parsed.warnings.join("; "))}</span>` : "";
+    statusBox.innerHTML = `<strong>${STATE.lang === "vi" ? "Kết quả OCR (vui lòng kiểm tra trước khi lưu):" : "OCR Extracted (please verify before saving):"}</strong> ${escapeHTML(tokens)}${warnTxt}`;
+  }
+
+  async function handleFileUpload(file) {
+    if (!file) return;
+    const statusBox = document.getElementById("ocr-status-box");
+    statusBox.style.display = "block";
+    statusBox.textContent = STATE.lang === "vi" ? "Đang đọc ảnh cục bộ trên trình duyệt..." : "Reading image locally in browser...";
+
+    const reader = new FileReader();
+    reader.onload = async function (e) {
+      const rawUrl = e.target.result;
+      const dataUrl = await compressImageDataUrl(rawUrl, 1024, 0.72);
+      STATE.pendingEvidenceImg = dataUrl;
+      renderSafeThumb(document.getElementById("ocr-preview-area"), dataUrl, "ocr-thumb");
+      try {
+        const res = await global.UMP_OCR.runBrowserOCR(dataUrl, msg => { statusBox.textContent = `OCR: ${msg}`; });
+        applyParsedToForm(res.parsed, dataUrl, res.rawText);
+      } catch (err) {
+        statusBox.textContent = STATE.lang === "vi"
+          ? "Chế độ Offline: Đã lưu ảnh minh chứng cục bộ. Vui lòng xác nhận/nhập chỉ số bên dưới hoặc dùng nút Mẫu Demo."
+          : "Offline Mode: Evidence image saved locally. Please verify/enter fields below or test with Sample buttons.";
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function runSampleOCR(type) {
+    const sample = global.UMP_OCR.generateSampleEvidence(type);
+    applyParsedToForm(sample.parsed, sample.dataUrl, sample.rawText);
+  }
+
+  function saveCurrentStudentForm() {
+    const consentEl = document.getElementById("chk-pdpl-consent");
+    if (consentEl && !consentEl.checked) {
+      showToast(STATE.lang === "vi"
+        ? "Vui lòng tick xác nhận đồng thuận lưu trữ cục bộ (Điều 11 NĐ 13/2023) trước khi lưu."
+        : "Please check the local-storage PDPL consent box (Decree 13/2023 Art. 11) before saving.");
+      consentEl.focus();
+      return;
+    }
+    const id = document.getElementById("f-id").value.trim() || ("DEMO-Y24-" + String(STATE.records.length + 1).padStart(3, "0"));
+    const antihbsRaw = document.getElementById("f-antihbs").value.trim();
+    const parsed = parseTiterValue(antihbsRaw);
+
+    const occ = {};
+    OCCUPATIONAL_VACCINES.forEach(v => {
+      const el = document.getElementById("chk-" + v.key);
+      occ[v.key] = !!(el && el.checked);
+    });
+
+    const updated = {
+      id,
+      name: document.getElementById("f-name").value.trim() || "Sinh viên (Mẫu)",
+      class_code: document.getElementById("f-class").value.trim() || "Y2024-A",
+      housing: document.getElementById("f-housing").value,
+      hbv_history: document.getElementById("f-hbv-hist").value,
+      hbv_doses: parseInt(document.getElementById("f-hbv-doses").value, 10) || 0,
+      last_dose_date: document.getElementById("f-last-date").value,
+      hbsag: document.getElementById("f-hbsag").value,
+      antihbc: document.getElementById("f-antihbc").value,
+      antihbs_raw: antihbsRaw,
+      antihbs_val: parsed ? parsed.num : null,
+      other_vaccines: {
+        flu: document.getElementById("chk-flu").checked,
+        mmr: document.getElementById("chk-mmr").checked,
+        varicella: document.getElementById("chk-varicella").checked,
+        tdap: document.getElementById("chk-tdap").checked,
+      },
+      occ_vaccines: occ,
+      evidence_source: document.getElementById("f-ev-source").value.trim() || "Minh chứng cá nhân",
+      evidence_note: document.getElementById("f-ev-note").value.trim(),
+      evidence_img: isSafeImageDataUrl(STATE.pendingEvidenceImg) ? STATE.pendingEvidenceImg : "",
+      verification_status: "pending",
+      reviewer_note: STATE.lang === "vi" ? "Đã nộp minh chứng, chờ Trạm Y tế xác minh." : "Submitted; pending Student Health verification.",
+    };
+
+    const idx = STATE.records.findIndex(r => r.id === id);
+    if (idx >= 0) STATE.records[idx] = updated;
+    else STATE.records.unshift(updated);
+
+    STATE.activeStudentId = id;
+    saveRecords();
+    populateStudentSelector();
+    updateOccBadge();
+    renderStudentSummaryAndGuide(updated);
+    renderSchoolDashboard();
+    showToast(STATE.lang === "vi"
+      ? "Đã lưu hồ sơ & gửi vào Hàng đợi Duyệt Minh chứng! Chuyển sang 'Nhà trường' để duyệt thử."
+      : "Record saved & submitted to the Verification Queue! Switch to 'School Admin' to review.");
+  }
+
+  function resetDemoData() {
+    try { if (global.localStorage) global.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    STATE.records = (global.UMP_DEMO_PROFILES || []).map(r => JSON.parse(JSON.stringify(r)));
+    STATE.activeStudentId = STATE.records[0] ? STATE.records[0].id : null;
+    populateStudentSelector();
+    loadStudentIntoForm();
+    renderSchoolDashboard();
+    showToast(STATE.lang === "vi" ? "Đã khôi phục 6 hồ sơ mẫu mặc định." : "Restored 6 default demo profiles.");
+  }
+
+  function clearLocalData() {
+    try { if (global.localStorage) global.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    STATE.pendingEvidenceImg = "";
+    const c = document.getElementById("chk-pdpl-consent");
+    if (c) c.checked = false;
+    resetDemoData();
+    showToast(STATE.lang === "vi" ? "Đã xóa toàn bộ dữ liệu cục bộ trên trình duyệt này (PDPL)." : "Cleared all local browser data on this device (PDPL).");
+  }
+
+  function downloadICS() {
+    const rec = getActiveStudent();
+    if (!rec) return;
+    const evRes = evaluateHBV(rec);
+    const events = buildScheduleEvents(rec, evRes);
+    if (!events.length) {
+      showToast(STATE.lang === "vi" ? "Hồ sơ hiện tại không có lịch tiêm/XN bù nào cần xuất." : "No catch-up events to export for this profile.");
+      return;
+    }
+    const ics = generateICSString(events, rec.id);
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `${rec.id}_HBV_Schedule.ics`;
+    a.click();
+  }
+
+  function csvCell(val) {
+    let s = String(val ?? "");
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function exportSchoolCSV() {
+    const header = "ID,Name,Class,Housing,HBV_Doses,HBsAg,Anti_HBc,Anti_HBs,Flu,MMR,Varicella,Tdap,Verification_Status,Evidence_Source\n";
+    const rows = STATE.records.map(r => {
+      const ov = r.other_vaccines || {};
+      return [
+        r.id, recName(r), r.class_code, fmtEnum(r.housing), r.hbv_doses ?? 0,
+        r.hbsag, r.antihbc, r.antihbs_raw || "",
+        ov.flu ? "Yes" : "No", ov.mmr ? "Yes" : "No", ov.varicella ? "Yes" : "No", ov.tdap ? "Yes" : "No",
+        r.verification_status, recSource(r)
+      ].map(csvCell).join(",");
+    }).join("\n");
+    const blob = new Blob(["\uFEFF" + header + rows], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "UMP_ImmunoTrack_Cohort_Report.csv";
+    a.click();
+  }
+
+  function openModal(id) {
+    const rec = STATE.records.find(r => r.id === id);
+    if (!rec) return;
+    STATE.modalStudentId = id;
+    const body = document.getElementById("modal-body");
+    const ev = evaluateHBV(rec);
+    const vi = STATE.lang === "vi";
+    body.innerHTML = `
+      <p style="margin:0 0 6px;"><strong>${escapeHTML(rec.id)} — ${escapeHTML(recName(rec))}</strong> (${escapeHTML(rec.class_code)})</p>
+      <p style="margin:0 0 8px;font-size:13px;">HBV: <strong>${rec.hbv_doses ?? 0}</strong> ${vi ? "mũi" : "doses"} &bull; HBsAg: <strong>${escapeHTML(fmtEnum(rec.hbsag))}</strong> &bull; Anti-HBc: <strong>${escapeHTML(fmtEnum(rec.antihbc))}</strong> &bull; Anti-HBs: <strong>${escapeHTML(rec.antihbs_raw || "—")} mIU/mL</strong></p>
+      <p style="margin:0 0 8px;font-size:13px;color:var(--nhs-blue-dark);"><strong>${escapeHTML(ev.title)}</strong></p>
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--tblr-muted);">${escapeHTML(recSource(rec))}: ${escapeHTML(recNote(rec))}</p>
+      <div id="modal-img-slot"></div>
+      <div class="field" style="margin-top:14px;">
+        <label>${vi ? "Ghi chú của Cán bộ Trạm Y tế" : "Student Health Reviewer Note"}</label>
+        <input type="text" id="modal-reviewer-note" value="${escapeHTML(recRevNote(rec))}" placeholder="${vi ? "Ví dụ: Đã đối chiếu phiếu xét nghiệm gốc..." : "e.g., Verified against original lab slip..."}" />
+      </div>
+    `;
+    const slot = document.getElementById("modal-img-slot");
+    if (isSafeImageDataUrl(rec.evidence_img)) {
+      renderSafeThumb(slot, rec.evidence_img, "", "max-width:100%;border-radius:6px;border:1px solid var(--tblr-border);margin-top:4px;");
+    } else {
+      slot.innerHTML = `<div class="notice-strip">${vi ? "Không có ảnh đính kèm (hồ sơ mẫu văn bản)." : "No image attached (text demo profile)."}</div>`;
+    }
+    document.getElementById("evidence-modal").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("evidence-modal").classList.remove("open");
+  }
+
+  function setVerification(id, status, customNote) {
+    const rec = STATE.records.find(r => r.id === id);
+    if (!rec) return;
+    rec.verification_status = status;
+    if (customNote !== undefined && customNote !== "") {
+      rec.reviewer_note = customNote;
+    } else {
+      rec.reviewer_note = status === "verified"
+        ? (STATE.lang === "vi" ? "Đã xác minh minh chứng bởi Trạm Y tế." : "Evidence verified by Student Health Office.")
+        : (STATE.lang === "vi" ? "Yêu cầu bổ sung minh chứng / xét nghiệm." : "Additional evidence or testing requested.");
+    }
+    saveRecords();
+    renderSchoolDashboard();
+    if (STATE.activeStudentId === id) renderStudentSummaryAndGuide(rec);
+    closeModal();
+    showToast(status === "verified"
+      ? (STATE.lang === "vi" ? `Đã duyệt đạt hồ sơ ${id}.` : `Approved record ${id}.`)
+      : (STATE.lang === "vi" ? `Đã gửi yêu cầu bổ sung cho ${id}.` : `Requested revision for ${id}.`));
+  }
+
+  function toggleSidebar(open) {
+    document.getElementById("app-sidebar").classList.toggle("open", !!open);
+    document.getElementById("sidebar-overlay").classList.toggle("open", !!open);
+  }
+
+  function switchRole(role) {
+    STATE.role = role;
+    document.getElementById("btn-role-student").classList.toggle("active", role === "student");
+    document.getElementById("btn-role-school").classList.toggle("active", role === "school");
+    document.getElementById("view-student").classList.toggle("active", role === "student");
+    document.getElementById("view-school").classList.toggle("active", role === "school");
+    document.getElementById("subnav-student").style.display = role === "student" ? "block" : "none";
+    document.getElementById("subnav-school").style.display = role === "school" ? "block" : "none";
+    document.getElementById("student-picker-wrap").style.display = role === "student" ? "flex" : "none";
+    document.getElementById("header-csv-btn").style.display = role === "school" ? "inline-flex" : "none";
+    renderStaticLabels();
+    if (role === "school") renderSchoolDashboard();
+    else loadStudentIntoForm();
+    toggleSidebar(false);
+  }
+
+  function switchSubTab(group, tabId, btn) {
+    const container = document.getElementById(group === "student" ? "view-student" : "view-school");
+    container.querySelectorAll(".subtab-panel").forEach(p => p.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    const nav = document.getElementById(group === "student" ? "subnav-student" : "subnav-school");
+    nav.querySelectorAll(".nav-link").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    toggleSidebar(false);
+  }
+
+  function toggleLang() {
+    STATE.lang = STATE.lang === "vi" ? "en" : "vi";
+    renderStaticLabels();
+    populateStudentSelector();
+    loadStudentIntoForm();
+    renderSchoolDashboard();
+  }
+
+  function init() {
+    STATE.records = loadRecords();
+    if (STATE.records.length > 0) STATE.activeStudentId = STATE.records[0].id;
+    OCCUPATIONAL_VACCINES.forEach(v => {
+      const el = document.getElementById("chk-" + v.key);
+      if (el) el.addEventListener("change", updateOccBadge);
+    });
+    renderStaticLabels();
+    populateStudentSelector();
+    loadStudentIntoForm();
+    renderSchoolDashboard();
+  }
+
+  global.UMPApp = {
+    init,
+    toggleSidebar,
+    switchRole,
+    switchSubTab,
+    toggleLang,
+    selectStudent(id) { STATE.activeStudentId = id; loadStudentIntoForm(); },
+    handleFileUpload,
+    runSampleOCR,
+    saveCurrentStudentForm,
+    resetDemoData,
+    clearLocalData,
+    downloadICS,
+    exportSchoolCSV,
+    renderFilterTable,
+    openModal,
+    closeModal,
+    setVerification,
+    approveFromModal() {
+      const note = (document.getElementById("modal-reviewer-note") || {}).value || "";
+      setVerification(STATE.modalStudentId, "verified", note);
+    },
+    rejectFromModal() {
+      const note = (document.getElementById("modal-reviewer-note") || {}).value || "";
+      setVerification(STATE.modalStudentId, "needs_action", note);
+    },
+    evaluateHBV,
+    generateICSString,
+    buildScheduleEvents,
+    parseTiterValue,
+  };
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+  }
+})(typeof window !== "undefined" ? window : globalThis);
+  </script>
+</body>
+</html>
