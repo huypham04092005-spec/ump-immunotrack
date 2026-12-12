@@ -1086,10 +1086,6 @@ footer.app-footer {
       </nav>
 
       <div class="sidebar-footer">
-        <div class="pdpl-chip">
-          <strong data-i18n="pdplShortTitle">An toàn PDPL (NĐ 13/2023)</strong>
-          <span data-i18n="pdplShortDesc">0% dữ liệu cá thể N=160 • OCR chạy cục bộ trên trình duyệt.</span>
-        </div>
         <div class="sidebar-actions">
           <button id="btn-reset-demo" class="side-btn" onclick="UMPApp.resetDemoData()" title="Reset demo records">↺ Demo</button>
           <button id="btn-lang" class="side-btn" onclick="UMPApp.toggleLang()">EN</button>
@@ -1106,7 +1102,7 @@ footer.app-footer {
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
           <div>
-            <div class="page-pretitle" id="header-pretitle">UMP-HCMC &bull; CDC 2023 &amp; SỔ TAY THLS 2025</div>
+            <div class="page-pretitle" id="header-pretitle">ĐẠI HỌC Y DƯỢC TP.HCM</div>
             <h2 class="page-title" id="header-title" data-i18n="hdrStudentTitle">Cổng Hồ sơ Miễn dịch Sinh viên</h2>
           </div>
         </div>
@@ -1130,9 +1126,9 @@ footer.app-footer {
               <div class="card-header">
                 <div>
                   <h3 class="card-title" data-i18n="ocrCardTitle">Quét OCR Minh chứng (VNVC / Long Châu / Sổ tiêm / Phiếu XN)</h3>
-                  <p class="card-subtitle" data-i18n="ocrHint">Tải ảnh chụp sổ tiêm, màn hình VNVC/Long Châu hoặc phiếu xét nghiệm (xử lý cục bộ trên trình duyệt — không gửi lên máy chủ).</p>
+                  <p class="card-subtitle" data-i18n="ocrHint">Tải ảnh sổ tiêm, màn hình VNVC/Long Châu hoặc phiếu xét nghiệm.</p>
                 </div>
-                <span class="badge badge-blue" data-i18n="ocrBadge">Client-Side Browser OCR (Offline Demo Fallback)</span>
+                
               </div>
               <div class="card-body">
                 <div class="ocr-dropzone">
@@ -1192,7 +1188,7 @@ footer.app-footer {
                   <div class="field">
                     <label data-i18n="lblAntiHbs">Anti-HBs định lượng (mIU/mL)</label>
                     <input type="text" id="f-antihbs" placeholder="VD: <2.0, <3.1, 42.5, >1000" />
-                    <span class="hint" data-i18n="titerHint">Hỗ trợ ngưỡng sàn/trần (&lt;2.0, &lt;3.1, &lt;5.0, &gt;1000)</span>
+                    
                   </div>
                   <div class="field"><label data-i18n="lblEvSource">Nguồn minh chứng / Evidence Source</label><input type="text" id="f-ev-source" placeholder="VNVC / Long Châu / Phiếu XN..." /></div>
                   <div class="field"><label data-i18n="lblEvNote">Ghi chú trích xuất / Notes</label><input type="text" id="f-ev-note" /></div>
@@ -1222,15 +1218,7 @@ footer.app-footer {
                     </div>
                   </div>
                 </details>
-
-                <div class="notice-strip" style="margin-top:16px;">
-                  <div style="margin-bottom:6px;font-weight:700;" data-i18n="protoDisclaimer">Chế độ Nguyên mẫu / Thí điểm cục bộ — Không thay thế cổng SSO chính thức của UMP-HCMC.</div>
-                  <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:12.5px;">
-                    <input type="checkbox" id="chk-pdpl-consent" style="margin-top:2px;accent-color:var(--nhs-blue);" />
-                    <span data-i18n="pdplConsentText">Tôi đồng ý lưu thông tin &amp; ảnh minh chứng thử nghiệm cục bộ trên trình duyệt này để đánh giá khả dụng (Điều 11 NĐ 13/2023/NĐ-CP) và hiểu có thể xóa bất cứ lúc nào.</span>
-                  </label>
-                </div>
-                <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+                <div style="margin-top:18px;display:flex;justify-content:flex-end;">
                   <button type="button" class="btn" onclick="UMPApp.saveCurrentStudentForm()" data-i18n="btnSaveProfile">Lưu Hồ sơ &amp; Gửi Duyệt Minh chứng</button>
                 </div>
               </div>
@@ -1248,7 +1236,7 @@ footer.app-footer {
               <div class="card-header">
                 <div>
                   <h3 class="card-title" data-i18n="schedTitle">Lịch Tiêm bù &amp; Xét nghiệm Kiểm chứng Tự động</h3>
-                  <p class="card-subtitle" data-i18n="schedSub">Khắc phục tỷ lệ bỏ dở phác đồ tiêm đuổi (88,2% thất bại ở nhóm người lớn trong dữ liệu UMP N=160). Tuân thủ nguyên tắc CDC ACIP: không tiêm lại từ đầu nếu trễ lịch.</p>
+                  
                 </div>
                 <button type="button" class="btn btn-green" onclick="UMPApp.downloadICS()" data-i18n="btnDownloadICS">Tải lịch nhắc (.ics)</button>
               </div>
@@ -1270,7 +1258,7 @@ footer.app-footer {
                 <div class="card-header">
                   <div>
                     <h3 class="card-title" data-i18n="dashBaseTitle">Đối chuẩn Dịch tễ UMP-HCMC (Baseline N = 160)</h3>
-                    <p class="card-subtitle" data-i18n="dashBaseSub">Phân bố nồng độ Anti-HBs và tỷ lệ chưa đạt bảo vệ (&lt;10 mIU/mL) theo phân nhóm — chỉ sử dụng thống kê tổng hợp ẩn danh.</p>
+                    
                   </div>
                 </div>
                 <div class="card-body">
@@ -1283,7 +1271,7 @@ footer.app-footer {
                 <div class="card-header">
                   <div>
                     <h3 class="card-title" data-i18n="dashGapTitle">Khoảng trống Hồ sơ &amp; Bao phủ Vắc-xin Thiết yếu</h3>
-                    <p class="card-subtitle" data-i18n="dashGapSub">Nhóm KTX thiếu sổ/số mũi cao nhất (41,2%–58,8%) và theo dõi 4 vắc-xin thiết yếu còn lại (Sổ tay UMP 2025).</p>
+                    
                   </div>
                 </div>
                 <div class="card-body">
@@ -1299,7 +1287,7 @@ footer.app-footer {
               <div class="card-header">
                 <div>
                   <h3 class="card-title" data-i18n="queueTitle">Hàng đợi Duyệt Minh chứng (Trạm Y tế / P. Công tác SV)</h3>
-                  <p class="card-subtitle" data-i18n="queueSub">Cán bộ kiểm tra ảnh sổ tiêm / phiếu xét nghiệm trước khi cấp trạng thái "Đã xác minh đi lâm sàng".</p>
+                  
                 </div>
                 <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;">
                   <input type="checkbox" id="chk-queue-pending-only" onchange="UMPApp.renderSchoolDashboard()" style="accent-color:var(--nhs-blue);" />
@@ -1330,7 +1318,7 @@ footer.app-footer {
               <div class="card-header">
                 <div>
                   <h3 class="card-title" data-i18n="filterTitle">Danh sách Cần Can thiệp &amp; Xuất Báo cáo</h3>
-                  <p class="card-subtitle" data-i18n="filterSub">Lọc nhanh sinh viên cần nhắc tiêm hoặc bổ sung xét nghiệm bộ 3 trước khi phân khoa lâm sàng.</p>
+                  
                 </div>
                 <div class="btn-row">
                   <select id="dash-filter-select" onchange="UMPApp.renderFilterTable()" style="padding:7px 10px;border:1px solid var(--tblr-border-strong);border-radius:6px;font-family:inherit;font-size:13px;">
@@ -1365,10 +1353,7 @@ footer.app-footer {
         </section>
       </main>
 
-      <footer class="app-footer">
-        <span>UMP-ImmunoTrack v2.0 &bull; Tabler UI + NHS Clinical Care Cards &bull; Sổ tay THLS Trường Y UMP (2025)</span>
-        <span>Baseline Benchmark: Audited UMP-HCMC N=160 (Aggregated Only &bull; PDPL-Safe)</span>
-      </footer>
+      <footer class="app-footer"><span>UMP-ImmunoTrack &bull; Trường Y — Đại học Y Dược TP.HCM</span></footer>
     </div>
   </div>
 
@@ -1933,7 +1918,7 @@ window.UMP_DEMO_PROFILES = [
       navStudentSec: "Cổng Sinh viên",
       navSchoolSec: "Dashboard Nhà trường",
       tabRecord: "Hồ sơ & Quét OCR",
-      tabGuide: "Sổ tay Miễn dịch (2025)",
+      tabGuide: "Lưu đồ Miễn dịch",
       tabSchedule: "Lịch tiêm & XN (.ics)",
       tabDashOver: "Giám sát Toàn khóa",
       tabDashQueue: "Hàng đợi Duyệt",
@@ -1944,11 +1929,11 @@ window.UMP_DEMO_PROFILES = [
       hdrSchoolTitle: "Dashboard Giám sát Miễn dịch Toàn khóa",
       activeProfileLbl: "Hồ sơ:",
       ocrCardTitle: "Quét OCR Minh chứng (VNVC / Long Châu / Sổ tiêm / Phiếu XN)",
-      ocrHint: "Tải ảnh chụp sổ tiêm, màn hình VNVC/Long Châu hoặc phiếu xét nghiệm (xử lý cục bộ trên trình duyệt — không gửi lên máy chủ).",
+      ocrHint: "Tải ảnh sổ tiêm, màn hình VNVC/Long Châu hoặc phiếu xét nghiệm.",
       btnSampleVNVC: "Mẫu: App VNVC",
       btnSampleLC: "Mẫu: Long Châu",
       btnSampleLab: "Mẫu: Phiếu XN BV ĐHYD",
-      hitlTitle: "Xác nhận Thông tin Cá nhân & Bộ 3 Huyết thanh HBV (Human-in-the-loop)",
+      hitlTitle: "Thông tin Cá nhân & Xét nghiệm HBV",
       lblId: "MSSV / Student ID",
       lblName: "Họ và tên",
       lblClass: "Lớp",
@@ -1959,17 +1944,17 @@ window.UMP_DEMO_PROFILES = [
       titerHint: "Hỗ trợ ngưỡng sàn/trần (<2.0, <3.1, <5.0, >1000)",
       lblEvSource: "Nguồn minh chứng",
       lblEvNote: "Ghi chú trích xuất",
-      essentialTitle: "Mục 4.1 — Vắc-xin Thiết yếu Tiền lâm sàng (Sổ tay UMP 2025, tr. 12–13)",
-      occAccordionTitle: "Mục 4.2 — 6 Vắc-xin Theo Nguy cơ Nghề nghiệp / Vùng dịch (Tùy chọn, Sổ tay UMP 2025 tr. 13)",
+      essentialTitle: "Vắc-xin Thiết yếu Tiền lâm sàng",
+      occAccordionTitle: "Vắc-xin Theo Nguy cơ Nghề nghiệp (Tùy chọn)",
       btnSaveProfile: "Lưu Hồ sơ & Gửi Duyệt Minh chứng",
       schedTitle: "Lịch Tiêm bù & Xét nghiệm Kiểm chứng Tự động",
       schedSub: "Khắc phục tỷ lệ bỏ dở phác đồ tiêm đuổi (88,2% thất bại ở nhóm người lớn trong dữ liệu UMP N=160). Tuân thủ nguyên tắc CDC ACIP: không tiêm lại từ đầu nếu trễ lịch.",
       btnDownloadICS: "Tải lịch nhắc (.ics)",
-      dashBaseTitle: "Phân bố Miễn dịch HBV Toàn khóa (Dữ liệu Hồ sơ Thực tế)",
+      dashBaseTitle: "Phân bố Miễn dịch HBV Toàn khóa",
       dashBaseSub: "Tự động tổng hợp trực tiếp từ danh sách hồ sơ sinh viên đã khai báo trên hệ thống.",
-      dashGapTitle: "Phân bố Theo Nơi ở & Bao phủ Vắc-xin Thiết yếu",
+      dashGapTitle: "Phân bố Nơi ở & Vắc-xin Thiết yếu",
       dashGapSub: "Tỷ lệ chưa đạt bảo vệ theo nơi ở và độ bao phủ 4 vắc-xin thiết yếu tính trực tiếp từ hồ sơ hiện tại.",
-      queueTitle: "Hàng đợi Duyệt Minh chứng (Trạm Y tế / P. Công tác SV)",
+      queueTitle: "Hàng đợi Duyệt Minh chứng",
       queueSub: "Cán bộ kiểm tra ảnh sổ tiêm / phiếu xét nghiệm trước khi cấp trạng thái \"Đã xác minh đi lâm sàng\".",
       filterTitle: "Danh sách Cần Can thiệp & Xuất Báo cáo",
       filterSub: "Lọc nhanh sinh viên cần nhắc tiêm hoặc bổ sung xét nghiệm bộ 3 trước khi phân khoa lâm sàng.",
@@ -2009,7 +1994,7 @@ window.UMP_DEMO_PROFILES = [
       navStudentSec: "Student Portal",
       navSchoolSec: "School Dashboard",
       tabRecord: "Record & OCR Scan",
-      tabGuide: "Immunity Guide (2025)",
+      tabGuide: "Immunity Flowchart",
       tabSchedule: "Schedule & .ics",
       tabDashOver: "Cohort Surveillance",
       tabDashQueue: "Verification Queue",
@@ -2020,11 +2005,11 @@ window.UMP_DEMO_PROFILES = [
       hdrSchoolTitle: "Institutional Immunization Surveillance Dashboard",
       activeProfileLbl: "Profile:",
       ocrCardTitle: "OCR Evidence Scanner (VNVC / Long Chau / Booklet / Lab Slip)",
-      ocrHint: "Upload vaccination book photo, VNVC/Long Chau screenshot, or lab slip (processed locally in browser — never uploaded to external servers).",
+      ocrHint: "Upload vaccination booklet, VNVC/Long Chau screenshot, or lab slip.",
       btnSampleVNVC: "Sample: VNVC App",
       btnSampleLC: "Sample: Long Chau",
       btnSampleLab: "Sample: UMP Lab Slip",
-      hitlTitle: "Verify Personal Info & HBV Triple Panel (Human-in-the-loop)",
+      hitlTitle: "Personal Info & HBV Serology",
       lblId: "Student ID",
       lblName: "Full Name",
       lblClass: "Class",
@@ -2035,8 +2020,8 @@ window.UMP_DEMO_PROFILES = [
       titerHint: "Supports censored floor/ceiling values (<2.0, <3.1, <5.0, >1000)",
       lblEvSource: "Evidence Source",
       lblEvNote: "Extracted Notes",
-      essentialTitle: "Section 4.1 — Essential Pre-Clinical Vaccines (UMP 2025 Handbook, pp. 12–13)",
-      occAccordionTitle: "Section 4.2 — 6 Occupational / Endemic-Risk Vaccines (Optional, UMP 2025 p. 13)",
+      essentialTitle: "Essential Pre-Clinical Vaccines",
+      occAccordionTitle: "Occupational / Endemic-Risk Vaccines (Optional)",
       btnSaveProfile: "Save Record & Submit for Verification",
       schedTitle: "Automated Catch-Up & Post-Vaccination Testing Schedule",
       schedSub: "Addresses adult catch-up dropout (88.2% failure in UMP N=160). Follows CDC ACIP rule: never restart a delayed series.",
@@ -2302,13 +2287,13 @@ window.UMP_DEMO_PROFILES = [
               "Thực hiện bộ 3 xét nghiệm chuẩn CDC 2023: HBsAg, Anti-HBc Total và Anti-HBs định lượng (mIU/mL).",
               isUnvax
                 ? "Có thể lấy máu làm bộ 3 xét nghiệm và tiêm ngay Mũi 1 (phác đồ 3 liều 0–1–6 tháng hoặc 2 liều Heplisav-B) trong cùng buổi hẹn (dừng tiêm nếu HBsAg dương tính); XN Anti-HBs kiểm chứng sau mũi cuối 1–2 tháng."
-                : "Không dùng lời khai tiêm chủng thay thế xét nghiệm (dữ liệu UMP N=160 cho thấy 53,2% nhóm tự khai đã tiêm vẫn có Anti-HBs <10 mIU/mL)."
+                : "Không dùng lời khai tiêm chủng thay thế xét nghiệm định lượng Anti-HBs."
             ]
           : [
               "Obtain CDC 2023 Universal Triple Panel: HBsAg, Total Anti-HBc, and Quantitative Anti-HBs (mIU/mL).",
               isUnvax
                 ? "Draw triple panel blood sample and start Dose 1 (3-dose 0–1–6 mo or 2-dose Heplisav-B) at the same visit (halt if HBsAg-positive); retest Anti-HBs 1–2 months after final dose."
-                : "Do not rely on self-reported vaccination history alone (UMP N=160 data: 53.2% of self-reported vaccinated students still had anti-HBs <10 mIU/mL)."
+                : "Do not rely on self-reported vaccination history alone without quantitative Anti-HBs."
             ],
         scheduleType: isUnvax ? "series3" : "lab_only",
       };
@@ -2334,7 +2319,7 @@ window.UMP_DEMO_PROFILES = [
         return {
           severity: "urgent",
           code: "LT10_NONRESPONDER",
-          title: vi ? `Anti-HBs ${titerDisplay} mIU/mL (<10) — Non-responder (≥6 mũi)` : `Anti-HBs ${titerDisplay} mIU/mL (<10) — Non-Responder (≥6 Doses)`,
+          title: vi ? `Anti-HBs: ${titerDisplay} mIU/mL — Chưa đạt ngưỡng bảo vệ (Non-responder ≥6 mũi)` : `Anti-HBs: ${titerDisplay} mIU/mL — Non-Responder (≥6 Doses)`,
           steps,
           scheduleType: "none",
         };
@@ -2350,21 +2335,21 @@ window.UMP_DEMO_PROFILES = [
         return {
           severity: "urgent",
           code: "LT10_CHALLENGE",
-          title: vi ? `Anti-HBs ${titerDisplay} mIU/mL (<10) — Cần 1 mũi Challenge + XN lại` : `Anti-HBs ${titerDisplay} mIU/mL (<10) — Challenge Dose + Retest Required`,
+          title: vi ? `Anti-HBs: ${titerDisplay} mIU/mL — Chưa đạt ngưỡng bảo vệ (Cần 1 mũi Challenge + XN lại)` : `Anti-HBs: ${titerDisplay} mIU/mL — Below 10 mIU/mL (Challenge Dose + Retest)`,
           steps,
           scheduleType: "challenge",
         };
       } else {
         steps.push(vi
-          ? "Chưa tiêm hoặc tiêm dở dang (<3 mũi): Hoàn tất phác đồ 3 mũi (0–1–6 tháng; không cần tiêm lại từ đầu nếu trễ lịch). Dữ liệu UMP N=160 ghi nhận 88,2% nhóm tiêm đuổi người lớn thất bại do tiêm chưa đủ 3 mũi."
-          : "Unvaccinated or incomplete (<3 doses): Complete 3-dose series (0, 1, 6 months; never restart if delayed). UMP N=160 showed 88.2% failure in adult catch-up due to incomplete 3-dose series.");
+          ? "Chưa tiêm hoặc tiêm dở dang (<3 mũi): Hoàn tất phác đồ 3 mũi (0–1–6 tháng; không cần tiêm lại từ đầu nếu trễ lịch)."
+          : "Unvaccinated or incomplete (<3 doses): Complete 3-dose series (0, 1, 6 months; never restart if delayed).");
         steps.push(vi
           ? "Xét nghiệm định lượng Anti-HBs kiểm chứng sau mũi cuối 1–2 tháng."
           : "Perform quantitative Anti-HBs serologic testing 1–2 months after the final dose.");
         return {
           severity: "urgent",
           code: "LT10_SERIES",
-          title: vi ? `Anti-HBs ${titerDisplay} mIU/mL (<10) — Hoàn tất phác đồ 3 mũi` : `Anti-HBs ${titerDisplay} mIU/mL (<10) — Complete 3-Dose Series`,
+          title: vi ? `Anti-HBs: ${titerDisplay} mIU/mL — Chưa đạt ngưỡng bảo vệ (Hoàn tất phác đồ 3 mũi)` : `Anti-HBs: ${titerDisplay} mIU/mL — Below 10 mIU/mL (Complete 3-Dose Series)`,
           steps,
           scheduleType: "series3",
         };
@@ -2751,8 +2736,8 @@ window.UMP_DEMO_PROFILES = [
             <div style="display:flex;align-items:center;">
               <span class="flow-step-num">1</span>
               <div>
-                <strong style="font-size:14px;">${vi ? "Lưu đồ Quyết định Viêm gan B (Bắt buộc — CDC 2023 & Sổ tay UMP 2025)" : "Step 1: Hepatitis B Clinical Decision Flowchart (Mandatory — CDC 2023)"}</strong>
-                <div class="hint">${vi ? "Phác đồ chuẩn: 3 liều (0–1–6 tháng) hoặc 2 liều Heplisav-B → XN Anti-HBs sau 1–2 tháng. Nhánh đang tô sáng tương ứng với hồ sơ hiện tại." : "Standard series: 3 doses (0–1–6 mo) or 2-dose Heplisav-B → PVST 1–2 mo later. Highlighted branch matches the active profile."}</div>
+                <strong style="font-size:14px;">${vi ? "Lưu đồ Quyết định Viêm gan B (Bắt buộc)" : "Step 1: Hepatitis B Decision Flowchart"}</strong>
+                
               </div>
             </div>
             ${hbvOk ? `<span class="badge badge-verified">${vi ? "HBV: Đạt chuẩn" : "HBV: Protected"}</span>` : `<span class="badge badge-action">${vi ? "HBV: Cần hành động" : "HBV: Action Needed"}</span>`}
@@ -2817,8 +2802,8 @@ window.UMP_DEMO_PROFILES = [
             <div style="display:flex;align-items:center;">
               <span class="flow-step-num">2</span>
               <div>
-                <strong style="font-size:14px;">${vi ? "Hoàn tất 4 Vắc-xin Thiết yếu Tiền lâm sàng (Mục 4.1 — Sổ tay UMP 2025)" : "Step 2: Complete 4 Essential Pre-Clinical Vaccines (UMP 2025 Section 4.1)"}</strong>
-                <div class="hint">${vi ? "Kiểm tra nhanh 4 thẻ bên dưới; tick cập nhật tại tab 'Hồ sơ & Quét OCR' sau khi tiêm." : "Quickly review the 4 essential cards below; check off in 'Record & OCR Scan' once documented."}</div>
+                <strong style="font-size:14px;">${vi ? "4 Vắc-xin Thiết yếu Tiền lâm sàng" : "Step 2: 4 Essential Pre-Clinical Vaccines"}</strong>
+                
               </div>
             </div>
             <span class="badge ${ess4Done === 4 ? "badge-verified" : "badge-pending"}">${ess4Done} / 4 ${vi ? "đã ghi nhận" : "recorded"}</span>
@@ -2849,8 +2834,8 @@ window.UMP_DEMO_PROFILES = [
             <div style="display:flex;align-items:center;">
               <span class="flow-step-num">3</span>
               <div>
-                <strong style="font-size:14px;">${vi ? "Nhánh rẽ Nguy cơ Nghề nghiệp / Vùng dịch (Mục 4.2 — 6 Vắc-xin Tùy chọn)" : "Step 3: Occupational / Endemic-Risk Branch (UMP 2025 Section 4.2)"}</strong>
-                <div class="hint">${vi ? "Không bắt buộc thường quy cho mọi sinh viên — chỉ tiêm khi đi khoa/phòng xét nghiệm hoặc vùng dịch tương ứng." : "Not routine for all students — indicated only for specific high-risk labs, wards, or endemic deployments."}</div>
+                <strong style="font-size:14px;">${vi ? "6 Vắc-xin Theo Nguy cơ Nghề nghiệp (Tùy chọn)" : "Step 3: Occupational-Risk Vaccines (Optional)"}</strong>
+                
               </div>
             </div>
             <span class="badge badge-neutral">${occCount} / 6 ${vi ? "đã ghi nhận" : "recorded"}</span>
@@ -2879,32 +2864,6 @@ window.UMP_DEMO_PROFILES = [
                 }).join("")}
               </div>
             </div>
-
-            <details class="occ-accordion" style="margin-top:14px;">
-              <summary>
-                <span>${vi ? "Xem bảng tra cứu nguyên văn (Sổ tay Thực hành Lâm sàng Trường Y UMP 2025, tr. 13)" : "View Full Reference Table (UMP-HCMC Clinical Practice Handbook 2025, p. 13)"}</span>
-                <span class="badge badge-neutral">11 ${vi ? "vắc-xin" : "vaccines"}</span>
-              </summary>
-              <div class="occ-body" style="padding:0;">
-                <div class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>${vi ? "Vắc-xin" : "Vaccine"}</th>
-                        <th>${vi ? "Số liều / Lịch tiêm" : "Schedule"}</th>
-                        <th>${vi ? "Đối tượng / Tần suất nhắc" : "Target & Booster"}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      ${OCCUPATIONAL_VACCINES.map((v, i) => {
-                        const info = vi ? v.vi : v.en;
-                        return `<tr><td><strong>${i + 6}. ${escapeHTML(info.name)}</strong></td><td>${escapeHTML(info.schedule)}</td><td>${escapeHTML(info.target)} &bull; <em>${escapeHTML(info.booster)}</em></td></tr>`;
-                      }).join("")}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </details>
           </div>
         </div>
       `;
@@ -3230,14 +3189,6 @@ window.UMP_DEMO_PROFILES = [
   }
 
   function saveCurrentStudentForm() {
-    const consentEl = document.getElementById("chk-pdpl-consent");
-    if (consentEl && !consentEl.checked) {
-      showToast(STATE.lang === "vi"
-        ? "Vui lòng tick xác nhận đồng thuận lưu trữ cục bộ (Điều 11 NĐ 13/2023) trước khi lưu."
-        : "Please check the local-storage PDPL consent box (Decree 13/2023 Art. 11) before saving.");
-      consentEl.focus();
-      return;
-    }
     const id = document.getElementById("f-id").value.trim() || ("DEMO-Y24-" + String(STATE.records.length + 1).padStart(3, "0"));
     const antihbsRaw = document.getElementById("f-antihbs").value.trim();
     const parsed = parseTiterValue(antihbsRaw);
@@ -3302,8 +3253,6 @@ window.UMP_DEMO_PROFILES = [
   function clearLocalData() {
     try { if (global.localStorage) global.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
     STATE.pendingEvidenceImg = "";
-    const c = document.getElementById("chk-pdpl-consent");
-    if (c) c.checked = false;
     resetDemoData();
     showToast(STATE.lang === "vi" ? "Đã xóa toàn bộ dữ liệu cục bộ trên trình duyệt này (PDPL)." : "Cleared all local browser data on this device (PDPL).");
   }
