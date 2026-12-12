@@ -1558,14 +1558,192 @@ footer.app-footer {
                     <span class="badge badge-neutral" id="occ-count-badge">0 / 6</span>
                   </summary>
                   <div class="occ-body">
-                    <div class="vax-check-grid cols-3">
-                      <label class="vax-check-item"><input type="checkbox" id="chk-meningo" /><div><strong>Não mô cầu (MenACWY + MenB)</strong><div class="hint">XN, Hồi sức, Truyền nhiễm</div></div></label>
-                      <label class="vax-check-item"><input type="checkbox" id="chk-rabies" /><div><strong>Dại — PrEP (Rabies)</strong><div class="hint">3 liều (0–7–21/28 ngày)</div></div></label>
-                      <label class="vax-check-item"><input type="checkbox" id="chk-hepa" /><div><strong>Viêm gan A (Hepatitis A)</strong><div class="hint">2 liều (0–6 tháng)</div></div></label>
-                      <label class="vax-check-item"><input type="checkbox" id="chk-typhoid" /><div><strong>Thương hàn (Typhoid)</strong><div class="hint">1 liều, nhắc mỗi 3 năm</div></div></label>
-                      <label class="vax-check-item"><input type="checkbox" id="chk-je" /><div><strong>Viêm não Nhật Bản (JE)</strong><div class="hint">2 liều cách 1–4 tuần</div></div></label>
-                      <label class="vax-check-item"><input type="checkbox" id="chk-yf" /><div><strong>Sốt vàng (Yellow Fever)</strong><div class="hint">1 liều duy nhất (IHR)</div></div></label>
-                    </div>
+                      <details id="acc-meningo" class="vax-acc">
+                        <summary>
+                          <div class="vax-acc-left">
+                            <span class="vax-acc-title" data-i18n="occ_meningo_title">6. Não mô cầu (MenACWY + MenB)</span>
+                            <span class="vax-acc-sub" data-i18n="occ_meningo_sub">MenACWY + MenB • Nhắc MenB sau 1 năm rồi mỗi 2–3 năm; MenACWY mỗi 5 năm • NV XN, Hồi sức, Truyền nhiễm</span>
+                          </div>
+                          <div class="vax-acc-right">
+                            <span id="evpill-acc-meningo" class="vax-ev-pill"></span>
+                            <span id="badge-acc-meningo" class="badge badge-neutral">Theo chỉ định</span>
+                            <span class="vax-caret">&#9662;</span>
+                          </div>
+                        </summary>
+                        <div class="vax-acc-body">
+                          <label class="vax-toggle-row">
+                            <input type="checkbox" id="chk-meningo" />
+                            <span data-i18n="occ_meningo_chk">Đã tiêm vắc-xin Não mô cầu (MenACWY + MenB)</span>
+                          </label>
+                          <div class="vax-acc-grid">
+                            <div class="field"><label data-i18n="lblOccDoses">Số mũi đã tiêm</label><input type="number" id="f-doses-meningo" min="0" max="6" /></div>
+                            <div class="field"><label data-i18n="lblDoseDate">Ngày tiêm gần nhất</label><input type="date" id="f-date-meningo" /></div>
+                            <div class="field"><label data-i18n="lblVaxNote">Nơi tiêm / Ghi chú</label><input type="text" id="f-note-meningo" placeholder="BV / Khoa XN..." /></div>
+                          </div>
+                          <div class="vax-upload-box">
+                            <div class="vax-upload-head">
+                              <label for="file-vax-meningo" data-i18n="lblUploadProof">Ảnh minh chứng mũi tiêm:</label>
+                              <input type="file" id="file-vax-meningo" accept="image/*" onchange="UMPApp.handleVaxFileUpload('meningo', this.files[0])" />
+                            </div>
+                            <div id="prev-vax-meningo" class="vax-prev-wrap"></div>
+                          </div>
+                        </div>
+                      </details>
+                      <details id="acc-rabies" class="vax-acc">
+                        <summary>
+                          <div class="vax-acc-left">
+                            <span class="vax-acc-title" data-i18n="occ_rabies_title">7. Dại — PrEP (Rabies)</span>
+                            <span class="vax-acc-sub" data-i18n="occ_rabies_sub">3 liều (0–7–21/28 ngày) • Nhắc sau 5 năm nếu còn nguy cơ • Tiếp xúc BN nghi dại, thú y, XN</span>
+                          </div>
+                          <div class="vax-acc-right">
+                            <span id="evpill-acc-rabies" class="vax-ev-pill"></span>
+                            <span id="badge-acc-rabies" class="badge badge-neutral">Theo chỉ định</span>
+                            <span class="vax-caret">&#9662;</span>
+                          </div>
+                        </summary>
+                        <div class="vax-acc-body">
+                          <label class="vax-toggle-row">
+                            <input type="checkbox" id="chk-rabies" />
+                            <span data-i18n="occ_rabies_chk">Đã tiêm dự phòng Dại trước phơi nhiễm (PrEP 3 liều)</span>
+                          </label>
+                          <div class="vax-acc-grid">
+                            <div class="field"><label data-i18n="lblOccDoses">Số mũi đã tiêm</label><input type="number" id="f-doses-rabies" min="0" max="6" /></div>
+                            <div class="field"><label data-i18n="lblDoseDate">Ngày tiêm gần nhất</label><input type="date" id="f-date-rabies" /></div>
+                            <div class="field"><label data-i18n="lblVaxNote">Nơi tiêm / Ghi chú</label><input type="text" id="f-note-rabies" placeholder="Verorab / Abhayrab..." /></div>
+                          </div>
+                          <div class="vax-upload-box">
+                            <div class="vax-upload-head">
+                              <label for="file-vax-rabies" data-i18n="lblUploadProof">Ảnh minh chứng mũi tiêm:</label>
+                              <input type="file" id="file-vax-rabies" accept="image/*" onchange="UMPApp.handleVaxFileUpload('rabies', this.files[0])" />
+                            </div>
+                            <div id="prev-vax-rabies" class="vax-prev-wrap"></div>
+                          </div>
+                        </div>
+                      </details>
+                      <details id="acc-hepa" class="vax-acc">
+                        <summary>
+                          <div class="vax-acc-left">
+                            <span class="vax-acc-title" data-i18n="occ_hepa_title">8. Viêm gan A (Hepatitis A)</span>
+                            <span class="vax-acc-sub" data-i18n="occ_hepa_sub">2 liều (0–6 tháng) • Không cần nhắc thường xuyên • Vùng dịch lưu hành / xử lý mẫu phân</span>
+                          </div>
+                          <div class="vax-acc-right">
+                            <span id="evpill-acc-hepa" class="vax-ev-pill"></span>
+                            <span id="badge-acc-hepa" class="badge badge-neutral">Theo chỉ định</span>
+                            <span class="vax-caret">&#9662;</span>
+                          </div>
+                        </summary>
+                        <div class="vax-acc-body">
+                          <label class="vax-toggle-row">
+                            <input type="checkbox" id="chk-hepa" />
+                            <span data-i18n="occ_hepa_chk">Đã tiêm đủ 2 liều Viêm gan A</span>
+                          </label>
+                          <div class="vax-acc-grid">
+                            <div class="field"><label data-i18n="lblOccDoses">Số mũi đã tiêm</label><input type="number" id="f-doses-hepa" min="0" max="6" /></div>
+                            <div class="field"><label data-i18n="lblDoseDate">Ngày tiêm gần nhất</label><input type="date" id="f-date-hepa" /></div>
+                            <div class="field"><label data-i18n="lblVaxNote">Nơi tiêm / Ghi chú</label><input type="text" id="f-note-hepa" placeholder="Havax / Avaxim..." /></div>
+                          </div>
+                          <div class="vax-upload-box">
+                            <div class="vax-upload-head">
+                              <label for="file-vax-hepa" data-i18n="lblUploadProof">Ảnh minh chứng mũi tiêm:</label>
+                              <input type="file" id="file-vax-hepa" accept="image/*" onchange="UMPApp.handleVaxFileUpload('hepa', this.files[0])" />
+                            </div>
+                            <div id="prev-vax-hepa" class="vax-prev-wrap"></div>
+                          </div>
+                        </div>
+                      </details>
+                      <details id="acc-typhoid" class="vax-acc">
+                        <summary>
+                          <div class="vax-acc-left">
+                            <span class="vax-acc-title" data-i18n="occ_typhoid_title">9. Thương hàn (Typhoid)</span>
+                            <span class="vax-acc-sub" data-i18n="occ_typhoid_sub">1 liều tiêm/uống • Nhắc mỗi 3 năm nếu còn nguy cơ • Công tác vùng dịch / phản ứng dịch tễ</span>
+                          </div>
+                          <div class="vax-acc-right">
+                            <span id="evpill-acc-typhoid" class="vax-ev-pill"></span>
+                            <span id="badge-acc-typhoid" class="badge badge-neutral">Theo chỉ định</span>
+                            <span class="vax-caret">&#9662;</span>
+                          </div>
+                        </summary>
+                        <div class="vax-acc-body">
+                          <label class="vax-toggle-row">
+                            <input type="checkbox" id="chk-typhoid" />
+                            <span data-i18n="occ_typhoid_chk">Đã tiêm/uống vắc-xin Thương hàn trong vòng 3 năm qua</span>
+                          </label>
+                          <div class="vax-acc-grid">
+                            <div class="field"><label data-i18n="lblOccDoses">Số mũi đã tiêm</label><input type="number" id="f-doses-typhoid" min="0" max="6" /></div>
+                            <div class="field"><label data-i18n="lblDoseDate">Ngày tiêm gần nhất</label><input type="date" id="f-date-typhoid" /></div>
+                            <div class="field"><label data-i18n="lblVaxNote">Nơi tiêm / Ghi chú</label><input type="text" id="f-note-typhoid" placeholder="Typhim Vi..." /></div>
+                          </div>
+                          <div class="vax-upload-box">
+                            <div class="vax-upload-head">
+                              <label for="file-vax-typhoid" data-i18n="lblUploadProof">Ảnh minh chứng mũi tiêm:</label>
+                              <input type="file" id="file-vax-typhoid" accept="image/*" onchange="UMPApp.handleVaxFileUpload('typhoid', this.files[0])" />
+                            </div>
+                            <div id="prev-vax-typhoid" class="vax-prev-wrap"></div>
+                          </div>
+                        </div>
+                      </details>
+                      <details id="acc-je" class="vax-acc">
+                        <summary>
+                          <div class="vax-acc-left">
+                            <span class="vax-acc-title" data-i18n="occ_je_title">10. Viêm não Nhật Bản (JE)</span>
+                            <span class="vax-acc-sub" data-i18n="occ_je_sub">2 liều cách 1–4 tuần • Nhắc sau 2–3 năm nếu còn nguy cơ • Làm việc ở vùng lưu hành</span>
+                          </div>
+                          <div class="vax-acc-right">
+                            <span id="evpill-acc-je" class="vax-ev-pill"></span>
+                            <span id="badge-acc-je" class="badge badge-neutral">Theo chỉ định</span>
+                            <span class="vax-caret">&#9662;</span>
+                          </div>
+                        </summary>
+                        <div class="vax-acc-body">
+                          <label class="vax-toggle-row">
+                            <input type="checkbox" id="chk-je" />
+                            <span data-i18n="occ_je_chk">Đã tiêm vắc-xin Viêm não Nhật Bản</span>
+                          </label>
+                          <div class="vax-acc-grid">
+                            <div class="field"><label data-i18n="lblOccDoses">Số mũi đã tiêm</label><input type="number" id="f-doses-je" min="0" max="6" /></div>
+                            <div class="field"><label data-i18n="lblDoseDate">Ngày tiêm gần nhất</label><input type="date" id="f-date-je" /></div>
+                            <div class="field"><label data-i18n="lblVaxNote">Nơi tiêm / Ghi chú</label><input type="text" id="f-note-je" placeholder="Imojev / Jevax..." /></div>
+                          </div>
+                          <div class="vax-upload-box">
+                            <div class="vax-upload-head">
+                              <label for="file-vax-je" data-i18n="lblUploadProof">Ảnh minh chứng mũi tiêm:</label>
+                              <input type="file" id="file-vax-je" accept="image/*" onchange="UMPApp.handleVaxFileUpload('je', this.files[0])" />
+                            </div>
+                            <div id="prev-vax-je" class="vax-prev-wrap"></div>
+                          </div>
+                        </div>
+                      </details>
+                      <details id="acc-yf" class="vax-acc">
+                        <summary>
+                          <div class="vax-acc-left">
+                            <span class="vax-acc-title" data-i18n="occ_yf_title">11. Sốt vàng (Yellow Fever)</span>
+                            <span class="vax-acc-sub" data-i18n="occ_yf_sub">1 liều duy nhất (giá trị lâu dài, IHR) • Công tác quốc tế vùng lưu hành</span>
+                          </div>
+                          <div class="vax-acc-right">
+                            <span id="evpill-acc-yf" class="vax-ev-pill"></span>
+                            <span id="badge-acc-yf" class="badge badge-neutral">Theo chỉ định</span>
+                            <span class="vax-caret">&#9662;</span>
+                          </div>
+                        </summary>
+                        <div class="vax-acc-body">
+                          <label class="vax-toggle-row">
+                            <input type="checkbox" id="chk-yf" />
+                            <span data-i18n="occ_yf_chk">Đã tiêm 1 liều Sốt vàng (IHR)</span>
+                          </label>
+                          <div class="vax-acc-grid">
+                            <div class="field"><label data-i18n="lblOccDoses">Số mũi đã tiêm</label><input type="number" id="f-doses-yf" min="0" max="6" /></div>
+                            <div class="field"><label data-i18n="lblDoseDate">Ngày tiêm gần nhất</label><input type="date" id="f-date-yf" /></div>
+                            <div class="field"><label data-i18n="lblVaxNote">Nơi tiêm / Ghi chú</label><input type="text" id="f-note-yf" placeholder="Stamaril..." /></div>
+                          </div>
+                          <div class="vax-upload-box">
+                            <div class="vax-upload-head">
+                              <label for="file-vax-yf" data-i18n="lblUploadProof">Ảnh minh chứng mũi tiêm:</label>
+                              <input type="file" id="file-vax-yf" accept="image/*" onchange="UMPApp.handleVaxFileUpload('yf', this.files[0])" />
+                            </div>
+                            <div id="prev-vax-yf" class="vax-prev-wrap"></div>
+                          </div>
+                        </div>
+                      </details>
                   </div>
                 </details>
 
@@ -1909,7 +2087,7 @@ window.UMP_DEMO_PROFILES = [];
     activeStudentId: null,
     pendingEvidenceImg: "",
     pendingEvidenceSource: "",
-    pendingVaxImgs: { hbv: "", flu: "", mmr: "", varicella: "", tdap: "" },
+    pendingVaxImgs: { hbv: "", flu: "", mmr: "", varicella: "", tdap: "", meningo: "", rabies: "", hepa: "", typhoid: "", je: "", yf: "" },
     modalStudentId: null,
   };
 
@@ -2030,6 +2208,25 @@ window.UMP_DEMO_PROFILES = [];
       lblVaxNote: "Nơi tiêm / Ghi chú",
       lblUploadHbv: "Ảnh minh chứng Viêm gan B / Phiếu XN (tự động OCR):",
       lblUploadProof: "Ảnh minh chứng mũi tiêm:",
+      lblOccDoses: "Số mũi đã tiêm",
+      occ_meningo_title: "6. Não mô cầu (MenACWY + MenB)",
+      occ_meningo_sub: "MenACWY + MenB • Nhắc MenB sau 1 năm rồi mỗi 2–3 năm; MenACWY mỗi 5 năm • NV XN, Hồi sức, Truyền nhiễm",
+      occ_meningo_chk: "Đã tiêm vắc-xin Não mô cầu (MenACWY + MenB)",
+      occ_rabies_title: "7. Dại — PrEP (Rabies)",
+      occ_rabies_sub: "3 liều (0–7–21/28 ngày) • Nhắc sau 5 năm nếu còn nguy cơ • Tiếp xúc BN nghi dại, thú y, XN",
+      occ_rabies_chk: "Đã tiêm dự phòng Dại trước phơi nhiễm (PrEP 3 liều)",
+      occ_hepa_title: "8. Viêm gan A (Hepatitis A)",
+      occ_hepa_sub: "2 liều (0–6 tháng) • Không cần nhắc thường xuyên • Vùng dịch lưu hành / xử lý mẫu phân",
+      occ_hepa_chk: "Đã tiêm đủ 2 liều Viêm gan A",
+      occ_typhoid_title: "9. Thương hàn (Typhoid)",
+      occ_typhoid_sub: "1 liều tiêm/uống • Nhắc mỗi 3 năm nếu còn nguy cơ • Công tác vùng dịch / phản ứng dịch tễ",
+      occ_typhoid_chk: "Đã tiêm/uống vắc-xin Thương hàn trong vòng 3 năm qua",
+      occ_je_title: "10. Viêm não Nhật Bản (JE)",
+      occ_je_sub: "2 liều cách 1–4 tuần • Nhắc sau 2–3 năm nếu còn nguy cơ • Làm việc ở vùng lưu hành",
+      occ_je_chk: "Đã tiêm vắc-xin Viêm não Nhật Bản",
+      occ_yf_title: "11. Sốt vàng (Yellow Fever)",
+      occ_yf_sub: "1 liều duy nhất (giá trị lâu dài, IHR) • Công tác quốc tế vùng lưu hành",
+      occ_yf_chk: "Đã tiêm 1 liều Sốt vàng (IHR)",
       queuePendingOnly: "Chỉ hiện Chờ duyệt",
       optDorm: "Ký túc xá", optFamily: "Gia đình", optRental: "Nhà trọ / Chung cư",
       optUnvax: "Chưa tiêm", optInc: "Đã tiêm chưa đủ (<3 mũi)", optComp: "Đã tiêm đủ (≥3 mũi / 2 liều Heplisav-B)",
@@ -2120,6 +2317,25 @@ window.UMP_DEMO_PROFILES = [];
       lblVaxNote: "Clinic / Notes",
       lblUploadHbv: "HBV / Lab Slip Photo (auto-OCR):",
       lblUploadProof: "Vaccine Proof Photo:",
+      lblOccDoses: "Doses Received",
+      occ_meningo_title: "6. Meningococcal (MenACWY + MenB)",
+      occ_meningo_sub: "MenACWY + MenB • MenB booster at 1 yr then q2–3 yr; MenACWY q5 yr • Lab, ICU, ID",
+      occ_meningo_chk: "Received Meningococcal vaccination (MenACWY + MenB)",
+      occ_rabies_title: "7. Rabies — PrEP",
+      occ_rabies_sub: "3 doses (Days 0, 7, 21/28) • Booster at 5 yrs if ongoing risk • High-risk clinical/lab/vet",
+      occ_rabies_chk: "Completed 3-dose Rabies PrEP series",
+      occ_hepa_title: "8. Hepatitis A",
+      occ_hepa_sub: "2 doses (0, 6 months) • No routine booster • Endemic areas / stool specimen handlers",
+      occ_hepa_chk: "Completed 2 doses of Hepatitis A",
+      occ_typhoid_title: "9. Typhoid",
+      occ_typhoid_sub: "1 injectable/oral dose • Booster every 3 yrs if ongoing risk • Outbreak / endemic deployment",
+      occ_typhoid_chk: "Received Typhoid vaccine within the past 3 years",
+      occ_je_title: "10. Japanese Encephalitis (JE)",
+      occ_je_sub: "2 doses 1–4 wks apart • Booster every 2–3 yrs if ongoing risk • Endemic regions",
+      occ_je_chk: "Completed Japanese Encephalitis vaccination",
+      occ_yf_title: "11. Yellow Fever",
+      occ_yf_sub: "Single lifetime dose (IHR) • International deployment to endemic areas",
+      occ_yf_chk: "Received single Yellow Fever dose (IHR)",
       queuePendingOnly: "Pending Only",
       optDorm: "Dormitory", optFamily: "Family Home", optRental: "Rental / Apartment",
       optUnvax: "Unvaccinated", optInc: "Incomplete (<3 doses)", optComp: "Completed (≥3 doses / 2-dose Heplisav-B)",
@@ -2686,7 +2902,7 @@ window.UMP_DEMO_PROFILES = [];
     const acc = document.getElementById("acc-" + key);
     if (acc) {
       acc.classList.remove("st-ok", "st-warn", "st-fail");
-      acc.classList.add(cls);
+      if (cls) acc.classList.add(cls);
     }
     const badge = document.getElementById("badge-acc-" + key);
     if (badge) {
@@ -2762,6 +2978,22 @@ window.UMP_DEMO_PROFILES = [];
       setAccState("tdap", "st-warn", "badge-pending", vi ? "Chưa có" : "Pending");
     }
 
+    // 6. Occupational / Endemic-Risk Vaccines (Section 4.2)
+    const occMaxDays = { rabies: 1826, typhoid: 1095, je: 1095 };
+    OCCUPATIONAL_VACCINES.forEach(v => {
+      const ok = !!(document.getElementById("chk-" + v.key) && document.getElementById("chk-" + v.key).checked);
+      const days = daysSince((document.getElementById("f-date-" + v.key) || {}).value);
+      const maxD = occMaxDays[v.key];
+      if (ok && maxD && days !== null && days > maxD) {
+        setAccState(v.key, "st-warn", "badge-pending", vi ? "Cần nhắc" : "Due Booster");
+      } else if (ok) {
+        setAccState(v.key, "st-ok", "badge-verified", vi ? "Đã ghi nhận" : "Recorded");
+      } else {
+        setAccState(v.key, "", "badge-neutral", vi ? "Theo chỉ định" : "Risk-based");
+      }
+    });
+    updateOccBadge();
+
     const pBadge = document.getElementById("vax-acc-progress-badge");
     if (pBadge) pBadge.textContent = `${done} / 5`;
     const pFill = document.getElementById("vax-acc-progress-fill");
@@ -2779,7 +3011,7 @@ window.UMP_DEMO_PROFILES = [];
 
   function loadStudentIntoForm() {
     const rec = getActiveStudent();
-    const vKeys = ["hbv", "flu", "mmr", "varicella", "tdap"];
+    const vKeys = ["hbv", "flu", "mmr", "varicella", "tdap", "meningo", "rabies", "hepa", "typhoid", "je", "yf"];
     if (!rec) {
       document.getElementById("f-id").value = "";
       document.getElementById("f-name").value = "";
@@ -2801,6 +3033,12 @@ window.UMP_DEMO_PROFILES = [];
       OCCUPATIONAL_VACCINES.forEach(v => {
         const el = document.getElementById("chk-" + v.key);
         if (el) el.checked = false;
+        const dEl = document.getElementById("f-doses-" + v.key);
+        if (dEl) dEl.value = 0;
+        const dtEl = document.getElementById("f-date-" + v.key);
+        if (dtEl) dtEl.value = "";
+        const nEl = document.getElementById("f-note-" + v.key);
+        if (nEl) nEl.value = "";
       });
       updateOccBadge();
       STATE.pendingEvidenceImg = "";
@@ -2842,9 +3080,18 @@ window.UMP_DEMO_PROFILES = [];
     });
 
     const occ = rec.occ_vaccines || {};
+    const od = rec.occ_details || {};
     OCCUPATIONAL_VACCINES.forEach(v => {
       const el = document.getElementById("chk-" + v.key);
       if (el) el.checked = !!occ[v.key];
+      const info = od[v.key] || {};
+      const dEl = document.getElementById("f-doses-" + v.key);
+      if (dEl) dEl.value = info.doses ?? 0;
+      const dtEl = document.getElementById("f-date-" + v.key);
+      if (dtEl) dtEl.value = info.date || "";
+      const nEl = document.getElementById("f-note-" + v.key);
+      if (nEl) nEl.value = info.note || "";
+      STATE.pendingVaxImgs[v.key] = info.img || "";
     });
     updateOccBadge();
 
@@ -3470,9 +3717,16 @@ window.UMP_DEMO_PROFILES = [];
     const parsed = parseTiterValue(antihbsRaw);
 
     const occ = {};
+    const occ_details = {};
     OCCUPATIONAL_VACCINES.forEach(v => {
       const el = document.getElementById("chk-" + v.key);
       occ[v.key] = !!(el && el.checked);
+      occ_details[v.key] = {
+        doses: parseInt((document.getElementById("f-doses-" + v.key) || {}).value, 10) || 0,
+        date: (document.getElementById("f-date-" + v.key) || {}).value || "",
+        note: ((document.getElementById("f-note-" + v.key) || {}).value || "").trim(),
+        img: isSafeImageDataUrl(STATE.pendingVaxImgs[v.key]) ? STATE.pendingVaxImgs[v.key] : "",
+      };
     });
 
     const vax_details = {
@@ -3490,7 +3744,7 @@ window.UMP_DEMO_PROFILES = [];
       ? STATE.pendingVaxImgs.hbv
       : (isSafeImageDataUrl(STATE.pendingEvidenceImg)
         ? STATE.pendingEvidenceImg
-        : (["flu", "mmr", "varicella", "tdap"].map(k => STATE.pendingVaxImgs[k]).find(isSafeImageDataUrl) || ""));
+        : (["flu", "mmr", "varicella", "tdap", "meningo", "rabies", "hepa", "typhoid", "je", "yf"].map(k => STATE.pendingVaxImgs[k]).find(isSafeImageDataUrl) || ""));
 
     const updated = {
       id,
@@ -3512,6 +3766,7 @@ window.UMP_DEMO_PROFILES = [];
       },
       vax_details,
       occ_vaccines: occ,
+      occ_details,
       evidence_source: document.getElementById("f-ev-source").value.trim() || "Minh chứng cá nhân",
       evidence_note: document.getElementById("f-ev-note").value.trim(),
       evidence_img: primaryImg,
@@ -3540,7 +3795,7 @@ window.UMP_DEMO_PROFILES = [];
     STATE.records = (global.UMP_DEMO_PROFILES || []).map(r => JSON.parse(JSON.stringify(r)));
     STATE.activeStudentId = STATE.records[0] ? STATE.records[0].id : null;
     STATE.pendingEvidenceImg = "";
-    ["hbv","flu","mmr","varicella","tdap"].forEach(k => { STATE.pendingVaxImgs[k] = ""; });
+    Object.keys(STATE.pendingVaxImgs).forEach(k => { STATE.pendingVaxImgs[k] = ""; });
     populateStudentSelector();
     loadStudentIntoForm();
     renderSchoolDashboard();
@@ -3609,12 +3864,18 @@ window.UMP_DEMO_PROFILES = [];
     const slot = document.getElementById("modal-img-slot");
     slot.innerHTML = "";
     const vd = rec.vax_details || {};
+    const od = rec.occ_details || {};
     const vLabels = [
       { key: "hbv", label: vi ? "Viêm gan B (HBV)" : "Hepatitis B (HBV)", img: (vd.hbv && vd.hbv.img) || rec.evidence_img },
       { key: "flu", label: vi ? "Cúm mùa (Influenza)" : "Influenza", img: vd.flu && vd.flu.img },
       { key: "mmr", label: "MMR", img: vd.mmr && vd.mmr.img },
       { key: "varicella", label: vi ? "Thủy đậu (Varicella)" : "Varicella", img: vd.varicella && vd.varicella.img },
       { key: "tdap", label: "Td / Tdap", img: vd.tdap && vd.tdap.img },
+      ...OCCUPATIONAL_VACCINES.map(v => ({
+        key: v.key,
+        label: vi ? v.vi.name : v.en.name,
+        img: od[v.key] && od[v.key].img,
+      })),
     ].filter(item => isSafeImageDataUrl(item.img));
 
     if (vLabels.length === 0) {
@@ -3703,8 +3964,13 @@ window.UMP_DEMO_PROFILES = [];
     STATE.records = loadRecords();
     if (STATE.records.length > 0) STATE.activeStudentId = STATE.records[0].id;
     OCCUPATIONAL_VACCINES.forEach(v => {
-      const el = document.getElementById("chk-" + v.key);
-      if (el) el.addEventListener("change", updateOccBadge);
+      ["chk-" + v.key, "f-doses-" + v.key, "f-date-" + v.key].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("change", updateAccordionStatuses);
+          el.addEventListener("input", updateAccordionStatuses);
+        }
+      });
     });
     ["f-hbv-hist", "f-hbv-doses", "f-hbsag", "f-antihbc", "f-antihbs",
      "chk-flu", "f-date-flu", "chk-mmr", "chk-varicella", "chk-tdap", "f-date-tdap"].forEach(id => {
