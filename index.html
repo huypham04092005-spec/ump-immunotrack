@@ -1024,6 +1024,203 @@ footer.app-footer {
   .flow-branches-3, .flow-vax-grid, .flow-occ-grid { grid-template-columns: 1fr; }
 }
 
+
+/* ---- CastleBranch / Exxat Style Vaccine Accordion Checklist ---- */
+.form-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.ocr-quick-strip {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--tblr-surface-2);
+  border: 1px dashed var(--tblr-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ocr-quick-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.vax-progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vax-progress-bar {
+  width: 140px;
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.vax-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--nhs-green);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.vax-acc {
+  border: 1px solid var(--tblr-border);
+  border-left: 4px solid #cbd5e1;
+  border-radius: var(--radius);
+  background: #ffffff;
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.vax-acc.st-ok { border-left-color: var(--nhs-green); }
+.vax-acc.st-warn { border-left-color: #d97706; }
+.vax-acc.st-fail { border-left-color: var(--nhs-red); }
+.vax-acc summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #ffffff;
+  user-select: none;
+}
+.vax-acc summary::-webkit-details-marker { display: none; }
+.vax-acc summary:hover { background: var(--tblr-surface-2); }
+.vax-acc[open] summary {
+  background: var(--tblr-surface-2);
+  border-bottom: 1px solid var(--tblr-border);
+}
+.vax-acc-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.vax-acc-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tblr-text);
+}
+.vax-acc-sub {
+  font-size: 12px;
+  color: var(--tblr-muted);
+}
+.vax-acc-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.vax-ev-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--nhs-blue-soft);
+  color: var(--nhs-blue-dark);
+  border: 1px solid #bfdbfe;
+  display: none;
+}
+.vax-ev-pill.has-img { display: inline-flex; align-items: center; gap: 4px; }
+.vax-caret {
+  color: var(--tblr-muted);
+  font-size: 12px;
+  transition: transform 0.15s;
+  display: inline-block;
+}
+.vax-acc[open] .vax-caret { transform: rotate(180deg); }
+.vax-acc-body {
+  padding: 16px;
+  background: #ffffff;
+}
+.vax-acc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.vax-acc-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.vax-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--tblr-border);
+  background: var(--tblr-surface-2);
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.vax-toggle-row input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--nhs-blue);
+  flex-shrink: 0;
+}
+.vax-upload-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px dashed var(--tblr-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--tblr-surface-2);
+}
+.vax-upload-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.vax-upload-head label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--tblr-text);
+}
+.vax-upload-head input[type="file"] {
+  font-size: 12px;
+  max-width: 100%;
+}
+.vax-prev-wrap {
+  margin-top: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.modal-ev-item {
+  border: 1px solid var(--tblr-border);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-top: 8px;
+  background: var(--tblr-surface-2);
+}
+.modal-ev-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--nhs-blue-dark);
+  margin-bottom: 6px;
+}
+
+@media (max-width: 1024px) {
+  .form-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .form-grid-4, .vax-acc-grid, .vax-acc-grid.cols-2 { grid-template-columns: 1fr; }
+  .vax-acc summary { flex-direction: column; align-items: flex-start; }
+  .vax-acc-right { width: 100%; justify-content: space-between; }
+  .vax-progress-bar { width: 100px; }
+}
+
   </style>
   <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 </head>
@@ -1119,86 +1316,241 @@ footer.app-footer {
         <section id="view-student" class="view-section active">
           <div id="student-status-banner"></div>
 
-          <!-- Student Tab 1: Record & OCR -->
+          <!-- Student Tab 1: CastleBranch/Exxat Style Accordion Checklist -->
           <div id="portal-record" class="subtab-panel active">
+            <!-- Card 1: Personal Info & Optional Quick OCR -->
             <div class="card">
               <div class="card-header">
-                <div>
-                  <h3 class="card-title" data-i18n="ocrCardTitle">Quét OCR Minh chứng (VNVC / Long Châu / Sổ tiêm / Phiếu XN)</h3>
-                  <p class="card-subtitle" data-i18n="ocrHint">Tải ảnh sổ tiêm, màn hình VNVC/Long Châu hoặc phiếu xét nghiệm.</p>
-                </div>
-                
+                <h3 class="card-title" data-i18n="cardInfoTitle">Thông tin Sinh viên</h3>
               </div>
               <div class="card-body">
-                <div class="ocr-dropzone">
-                  <div class="ocr-dropzone-top">
-                    <input type="file" id="ocr-file-input" accept="image/*" onchange="UMPApp.handleFileUpload(this.files[0])" />
-                  </div>
-                  <div id="ocr-status-box" class="ocr-status"></div>
-                  <div id="ocr-preview-area" class="ocr-preview-wrap"></div>
-                </div>
-
-                <h4 style="margin:0 0 12px;font-size:14px;font-weight:700;" data-i18n="hitlTitle">Xác nhận Thông tin Cá nhân &amp; Bộ 3 Huyết thanh HBV (Human-in-the-loop)</h4>
-                <div class="form-grid">
+                <div class="form-grid-4">
                   <div class="field"><label data-i18n="lblId">MSSV / Student ID</label><input type="text" id="f-id" /></div>
-                  <div class="field"><label data-i18n="lblName">Họ và tên / Full Name</label><input type="text" id="f-name" /></div>
-                  <div class="field"><label data-i18n="lblClass">Lớp / Class</label><input type="text" id="f-class" /></div>
+                  <div class="field"><label data-i18n="lblName">Họ và tên</label><input type="text" id="f-name" /></div>
+                  <div class="field"><label data-i18n="lblClass">Lớp</label><input type="text" id="f-class" /></div>
                   <div class="field">
-                    <label data-i18n="lblHousing">Nơi ở hiện tại / Housing</label>
+                    <label data-i18n="lblHousing">Nơi ở hiện tại</label>
                     <select id="f-housing">
                       <option value="dormitory" data-i18n="optDorm">Ký túc xá</option>
                       <option value="family" data-i18n="optFamily">Gia đình</option>
                       <option value="rental" data-i18n="optRental">Nhà trọ / Chung cư</option>
                     </select>
                   </div>
-                  <div class="field">
-                    <label data-i18n="lblHbvHist">Tiền sử tiêm Viêm gan B / HBV History</label>
-                    <select id="f-hbv-hist">
-                      <option value="unvaccinated" data-i18n="optUnvax">Chưa tiêm</option>
-                      <option value="vaccinated_incomplete" data-i18n="optInc">Đã tiêm chưa đủ (&lt;3 mũi)</option>
-                      <option value="vaccinated_complete" data-i18n="optComp">Đã tiêm đủ (&ge;3 mũi / 2 liều Heplisav-B)</option>
-                      <option value="parent_reported" data-i18n="optParent">Không nhớ — Cha mẹ nói có</option>
-                      <option value="unknown" data-i18n="optUnknown">Hoàn toàn không rõ</option>
-                    </select>
-                  </div>
-                  <div class="field"><label data-i18n="lblDoses">Số mũi HBV đã tiêm / HBV Doses</label><input type="number" id="f-hbv-doses" min="0" max="6" /></div>
-                  <div class="field"><label data-i18n="lblLastDate">Ngày tiêm mũi gần nhất / Last Dose Date</label><input type="date" id="f-last-date" /></div>
-                  <div class="field">
-                    <label>HBsAg (CDC 2023)</label>
-                    <select id="f-hbsag">
-                      <option value="not_tested" data-i18n="optNotTested">Chưa xét nghiệm</option>
-                      <option value="negative" data-i18n="optNeg">Âm tính</option>
-                      <option value="positive" data-i18n="optPos">Dương tính</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label>Anti-HBc Total (CDC 2023)</label>
-                    <select id="f-antihbc">
-                      <option value="not_tested" data-i18n="optNotTested">Chưa xét nghiệm</option>
-                      <option value="negative" data-i18n="optNeg">Âm tính</option>
-                      <option value="positive" data-i18n="optPos">Dương tính</option>
-                    </select>
-                  </div>
-                  <div class="field">
-                    <label data-i18n="lblAntiHbs">Anti-HBs định lượng (mIU/mL)</label>
-                    <input type="text" id="f-antihbs" placeholder="VD: <2.0, <3.1, 42.5, >1000" />
-                    
-                  </div>
-                  <div class="field"><label data-i18n="lblEvSource">Nguồn minh chứng / Evidence Source</label><input type="text" id="f-ev-source" placeholder="VNVC / Long Châu / Phiếu XN..." /></div>
-                  <div class="field"><label data-i18n="lblEvNote">Ghi chú trích xuất / Notes</label><input type="text" id="f-ev-note" /></div>
                 </div>
 
-                <h4 style="margin:20px 0 8px;font-size:14px;font-weight:700;" data-i18n="essentialTitle">Mục 4.1 — Vắc-xin Thiết yếu Tiền lâm sàng (Sổ tay UMP 2025, tr. 12–13)</h4>
-                <div class="vax-check-grid">
-                  <label class="vax-check-item"><input type="checkbox" id="chk-flu" /><div><strong>Cúm mùa (Influenza)</strong><div class="hint">1 liều hằng năm (ICU, Sản, Nhi)</div></div></label>
-                  <label class="vax-check-item"><input type="checkbox" id="chk-mmr" /><div><strong>Sởi–Quai bị–Rubella (MMR)</strong><div class="hint">2 liều cách &ge;4 tuần</div></div></label>
-                  <label class="vax-check-item"><input type="checkbox" id="chk-varicella" /><div><strong>Thủy đậu (Varicella)</strong><div class="hint">2 liều cách &ge;4 tuần</div></div></label>
-                  <label class="vax-check-item"><input type="checkbox" id="chk-tdap" /><div><strong>Td / Tdap</strong><div class="hint">1 liều Tdap &rarr; nhắc mỗi 10 năm</div></div></label>
+                <div class="ocr-quick-strip">
+                  <div class="ocr-quick-row">
+                    <span style="font-size:12.5px;font-weight:700;" data-i18n="ocrQuickLabel">Quét nhanh OCR từ ảnh sổ tiêm chung (tùy chọn):</span>
+                    <input type="file" id="ocr-file-input" accept="image/*" onchange="UMPApp.handleFileUpload(this.files[0])" />
+                  </div>
+                  <div id="ocr-status-box" class="ocr-status" style="margin-top:0;"></div>
+                  <div id="ocr-preview-area" class="ocr-preview-wrap" style="margin-top:0;"></div>
                 </div>
+              </div>
+            </div>
 
+            <!-- Card 2: Vaccine Accordion Checklist -->
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title" data-i18n="accListTitle">Danh sách Yêu cầu Tiêm chủng Tiền lâm sàng</h3>
+                <div class="vax-progress-wrap">
+                  <div class="vax-progress-bar"><div id="vax-acc-progress-fill" class="vax-progress-fill"></div></div>
+                  <span id="vax-acc-progress-badge" class="badge badge-blue">0 / 5</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <!-- 1. Hepatitis B (HBV) -->
+                <details id="acc-hbv" class="vax-acc st-fail" open>
+                  <summary>
+                    <div class="vax-acc-left">
+                      <span class="vax-acc-title" data-i18n="accHbvTitle">1. Viêm gan B (HBV) &amp; Bộ 3 Huyết thanh</span>
+                      <span class="vax-acc-sub" data-i18n="accHbvSub">3 liều (0–1–6) hoặc 2 liều Heplisav-B + XN HBsAg, Anti-HBc, Anti-HBs</span>
+                    </div>
+                    <div class="vax-acc-right">
+                      <span id="evpill-acc-hbv" class="vax-ev-pill"></span>
+                      <span id="badge-acc-hbv" class="badge badge-action">Chưa đạt</span>
+                      <span class="vax-caret">&#9662;</span>
+                    </div>
+                  </summary>
+                  <div class="vax-acc-body">
+                    <div class="vax-acc-grid">
+                      <div class="field">
+                        <label data-i18n="lblHbvHist">Tiền sử tiêm Viêm gan B</label>
+                        <select id="f-hbv-hist">
+                          <option value="unvaccinated" data-i18n="optUnvax">Chưa tiêm</option>
+                          <option value="vaccinated_incomplete" data-i18n="optInc">Đã tiêm chưa đủ (&lt;3 mũi)</option>
+                          <option value="vaccinated_complete" data-i18n="optComp">Đã tiêm đủ (&ge;3 mũi / 2 liều Heplisav-B)</option>
+                          <option value="parent_reported" data-i18n="optParent">Không nhớ — Cha mẹ nói có</option>
+                          <option value="unknown" data-i18n="optUnknown">Hoàn toàn không rõ</option>
+                        </select>
+                      </div>
+                      <div class="field"><label data-i18n="lblDoses">Số mũi HBV đã tiêm</label><input type="number" id="f-hbv-doses" min="0" max="6" /></div>
+                      <div class="field"><label data-i18n="lblLastDate">Ngày tiêm mũi gần nhất</label><input type="date" id="f-last-date" /></div>
+                      <div class="field">
+                        <label>HBsAg (CDC 2023)</label>
+                        <select id="f-hbsag">
+                          <option value="not_tested" data-i18n="optNotTested">Chưa xét nghiệm</option>
+                          <option value="negative" data-i18n="optNeg">Âm tính</option>
+                          <option value="positive" data-i18n="optPos">Dương tính</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label>Anti-HBc Total (CDC 2023)</label>
+                        <select id="f-antihbc">
+                          <option value="not_tested" data-i18n="optNotTested">Chưa xét nghiệm</option>
+                          <option value="negative" data-i18n="optNeg">Âm tính</option>
+                          <option value="positive" data-i18n="optPos">Dương tính</option>
+                        </select>
+                      </div>
+                      <div class="field">
+                        <label data-i18n="lblAntiHbs">Anti-HBs định lượng (mIU/mL)</label>
+                        <input type="text" id="f-antihbs" placeholder="VD: <2.0, 42.5, >1000" />
+                      </div>
+                      <div class="field"><label data-i18n="lblEvSource">Nguồn minh chứng</label><input type="text" id="f-ev-source" placeholder="VNVC / Long Châu / Phiếu XN..." /></div>
+                      <div class="field" style="grid-column:span 2;"><label data-i18n="lblEvNote">Ghi chú</label><input type="text" id="f-ev-note" /></div>
+                    </div>
+                    <div class="vax-upload-box">
+                      <div class="vax-upload-head">
+                        <label for="file-vax-hbv" data-i18n="lblUploadHbv">Ảnh minh chứng Viêm gan B / Phiếu XN (tự động OCR):</label>
+                        <input type="file" id="file-vax-hbv" accept="image/*" onchange="UMPApp.handleVaxFileUpload('hbv', this.files[0])" />
+                      </div>
+                      <div id="prev-vax-hbv" class="vax-prev-wrap"></div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 2. Influenza -->
+                <details id="acc-flu" class="vax-acc st-warn">
+                  <summary>
+                    <div class="vax-acc-left">
+                      <span class="vax-acc-title" data-i18n="accFluTitle">2. Cúm mùa (Influenza)</span>
+                      <span class="vax-acc-sub" data-i18n="accFluSub">1 liều hằng năm (hiệu lực 12 tháng)</span>
+                    </div>
+                    <div class="vax-acc-right">
+                      <span id="evpill-acc-flu" class="vax-ev-pill"></span>
+                      <span id="badge-acc-flu" class="badge badge-pending">Chưa có</span>
+                      <span class="vax-caret">&#9662;</span>
+                    </div>
+                  </summary>
+                  <div class="vax-acc-body">
+                    <label class="vax-toggle-row">
+                      <input type="checkbox" id="chk-flu" />
+                      <span data-i18n="chkFluLbl">Đã tiêm Cúm mùa trong năm qua</span>
+                    </label>
+                    <div class="vax-acc-grid cols-2">
+                      <div class="field"><label data-i18n="lblDoseDate">Ngày tiêm gần nhất</label><input type="date" id="f-date-flu" /></div>
+                      <div class="field"><label data-i18n="lblVaxNote">Nơi tiêm / Ghi chú</label><input type="text" id="f-note-flu" placeholder="VNVC / Long Châu..." /></div>
+                    </div>
+                    <div class="vax-upload-box">
+                      <div class="vax-upload-head">
+                        <label for="file-vax-flu" data-i18n="lblUploadProof">Ảnh minh chứng mũi tiêm:</label>
+                        <input type="file" id="file-vax-flu" accept="image/*" onchange="UMPApp.handleVaxFileUpload('flu', this.files[0])" />
+                      </div>
+                      <div id="prev-vax-flu" class="vax-prev-wrap"></div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 3. MMR -->
+                <details id="acc-mmr" class="vax-acc st-warn">
+                  <summary>
+                    <div class="vax-acc-left">
+                      <span class="vax-acc-title" data-i18n="accMmrTitle">3. Sởi – Quai bị – Rubella (MMR)</span>
+                      <span class="vax-acc-sub" data-i18n="accMmrSub">Đủ 2 liều cách nhau &ge; 4 tuần</span>
+                    </div>
+                    <div class="vax-acc-right">
+                      <span id="evpill-acc-mmr" class="vax-ev-pill"></span>
+                      <span id="badge-acc-mmr" class="badge badge-pending">Chưa có</span>
+                      <span class="vax-caret">&#9662;</span>
+                    </div>
+                  </summary>
+                  <div class="vax-acc-body">
+                    <label class="vax-toggle-row">
+                      <input type="checkbox" id="chk-mmr" />
+                      <span data-i18n="chkMmrLbl">Đã tiêm đủ 2 mũi MMR (hoặc có xét nghiệm miễn dịch)</span>
+                    </label>
+                    <div class="vax-acc-grid cols-2">
+                      <div class="field"><label data-i18n="lblDose2Date">Ngày mũi 2 / Ngày XN</label><input type="date" id="f-date-mmr" /></div>
+                      <div class="field"><label data-i18n="lblVaxNote">Nơi tiêm / Ghi chú</label><input type="text" id="f-note-mmr" placeholder="Priorix / MMR-II..." /></div>
+                    </div>
+                    <div class="vax-upload-box">
+                      <div class="vax-upload-head">
+                        <label for="file-vax-mmr" data-i18n="lblUploadProof">Ảnh minh chứng mũi tiêm:</label>
+                        <input type="file" id="file-vax-mmr" accept="image/*" onchange="UMPApp.handleVaxFileUpload('mmr', this.files[0])" />
+                      </div>
+                      <div id="prev-vax-mmr" class="vax-prev-wrap"></div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 4. Varicella -->
+                <details id="acc-varicella" class="vax-acc st-warn">
+                  <summary>
+                    <div class="vax-acc-left">
+                      <span class="vax-acc-title" data-i18n="accVarTitle">4. Thủy đậu (Varicella)</span>
+                      <span class="vax-acc-sub" data-i18n="accVarSub">Đủ 2 liều cách nhau &ge; 4 tuần</span>
+                    </div>
+                    <div class="vax-acc-right">
+                      <span id="evpill-acc-varicella" class="vax-ev-pill"></span>
+                      <span id="badge-acc-varicella" class="badge badge-pending">Chưa có</span>
+                      <span class="vax-caret">&#9662;</span>
+                    </div>
+                  </summary>
+                  <div class="vax-acc-body">
+                    <label class="vax-toggle-row">
+                      <input type="checkbox" id="chk-varicella" />
+                      <span data-i18n="chkVarLbl">Đã tiêm đủ 2 mũi Thủy đậu (hoặc bằng chứng đã mắc bệnh)</span>
+                    </label>
+                    <div class="vax-acc-grid cols-2">
+                      <div class="field"><label data-i18n="lblDose2Date">Ngày mũi 2 / Ghi nhận miễn dịch</label><input type="date" id="f-date-varicella" /></div>
+                      <div class="field"><label data-i18n="lblVaxNote">Nơi tiêm / Ghi chú</label><input type="text" id="f-note-varicella" placeholder="Varivax / Varilrix..." /></div>
+                    </div>
+                    <div class="vax-upload-box">
+                      <div class="vax-upload-head">
+                        <label for="file-vax-varicella" data-i18n="lblUploadProof">Ảnh minh chứng mũi tiêm:</label>
+                        <input type="file" id="file-vax-varicella" accept="image/*" onchange="UMPApp.handleVaxFileUpload('varicella', this.files[0])" />
+                      </div>
+                      <div id="prev-vax-varicella" class="vax-prev-wrap"></div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 5. Td / Tdap -->
+                <details id="acc-tdap" class="vax-acc st-warn">
+                  <summary>
+                    <div class="vax-acc-left">
+                      <span class="vax-acc-title" data-i18n="accTdapTitle">5. Uốn ván – Bạch hầu – Ho gà (Td / Tdap)</span>
+                      <span class="vax-acc-sub" data-i18n="accTdapSub">1 liều Tdap trưởng thành, nhắc lại mỗi 10 năm</span>
+                    </div>
+                    <div class="vax-acc-right">
+                      <span id="evpill-acc-tdap" class="vax-ev-pill"></span>
+                      <span id="badge-acc-tdap" class="badge badge-pending">Chưa có</span>
+                      <span class="vax-caret">&#9662;</span>
+                    </div>
+                  </summary>
+                  <div class="vax-acc-body">
+                    <label class="vax-toggle-row">
+                      <input type="checkbox" id="chk-tdap" />
+                      <span data-i18n="chkTdapLbl">Đã tiêm 1 liều Tdap trong vòng 10 năm qua</span>
+                    </label>
+                    <div class="vax-acc-grid cols-2">
+                      <div class="field"><label data-i18n="lblDoseDate">Ngày tiêm gần nhất</label><input type="date" id="f-date-tdap" /></div>
+                      <div class="field"><label data-i18n="lblVaxNote">Nơi tiêm / Ghi chú</label><input type="text" id="f-note-tdap" placeholder="Boostrix / Adacel..." /></div>
+                    </div>
+                    <div class="vax-upload-box">
+                      <div class="vax-upload-head">
+                        <label for="file-vax-tdap" data-i18n="lblUploadProof">Ảnh minh chứng mũi tiêm:</label>
+                        <input type="file" id="file-vax-tdap" accept="image/*" onchange="UMPApp.handleVaxFileUpload('tdap', this.files[0])" />
+                      </div>
+                      <div id="prev-vax-tdap" class="vax-prev-wrap"></div>
+                    </div>
+                  </div>
+                </details>
+
+                <!-- 6 Occupational Vaccines Accordion -->
                 <details class="occ-accordion">
                   <summary>
-                    <span data-i18n="occAccordionTitle">Mục 4.2 — 6 Vắc-xin Theo Nguy cơ Nghề nghiệp / Vùng dịch (Tùy chọn, Sổ tay UMP 2025 tr. 13)</span>
+                    <span data-i18n="occAccordionTitle">Vắc-xin Theo Nguy cơ Nghề nghiệp (Tùy chọn)</span>
                     <span class="badge badge-neutral" id="occ-count-badge">0 / 6</span>
                   </summary>
                   <div class="occ-body">
@@ -1212,6 +1564,7 @@ footer.app-footer {
                     </div>
                   </div>
                 </details>
+
                 <div style="margin-top:18px;display:flex;justify-content:flex-end;">
                   <button type="button" class="btn" onclick="UMPApp.saveCurrentStudentForm()" data-i18n="btnSaveProfile">Lưu Hồ sơ &amp; Gửi Duyệt Minh chứng</button>
                 </div>
@@ -1552,6 +1905,7 @@ window.UMP_DEMO_PROFILES = [];
     activeStudentId: null,
     pendingEvidenceImg: "",
     pendingEvidenceSource: "",
+    pendingVaxImgs: { hbv: "", flu: "", mmr: "", varicella: "", tdap: "" },
     modalStudentId: null,
   };
 
@@ -1650,6 +2004,28 @@ window.UMP_DEMO_PROFILES = [];
       statusAction: "Chưa đủ điều kiện",
       btnClearLocal: "Xóa dữ liệu",
       optNewProfile: "+ Hồ sơ mới",
+      cardInfoTitle: "Thông tin Sinh viên",
+      ocrQuickLabel: "Quét nhanh OCR từ ảnh sổ tiêm chung (tùy chọn):",
+      accListTitle: "Danh sách Yêu cầu Tiêm chủng Tiền lâm sàng",
+      accHbvTitle: "1. Viêm gan B (HBV) & Bộ 3 Huyết thanh",
+      accHbvSub: "3 liều (0–1–6) hoặc 2 liều Heplisav-B + XN HBsAg, Anti-HBc, Anti-HBs",
+      accFluTitle: "2. Cúm mùa (Influenza)",
+      accFluSub: "1 liều hằng năm (hiệu lực 12 tháng)",
+      accMmrTitle: "3. Sởi – Quai bị – Rubella (MMR)",
+      accMmrSub: "Đủ 2 liều cách nhau ≥ 4 tuần",
+      accVarTitle: "4. Thủy đậu (Varicella)",
+      accVarSub: "Đủ 2 liều cách nhau ≥ 4 tuần",
+      accTdapTitle: "5. Uốn ván – Bạch hầu – Ho gà (Td / Tdap)",
+      accTdapSub: "1 liều Tdap trưởng thành, nhắc lại mỗi 10 năm",
+      chkFluLbl: "Đã tiêm Cúm mùa trong năm qua",
+      chkMmrLbl: "Đã tiêm đủ 2 mũi MMR (hoặc có xét nghiệm miễn dịch)",
+      chkVarLbl: "Đã tiêm đủ 2 mũi Thủy đậu (hoặc bằng chứng đã mắc bệnh)",
+      chkTdapLbl: "Đã tiêm 1 liều Tdap trong vòng 10 năm qua",
+      lblDoseDate: "Ngày tiêm gần nhất",
+      lblDose2Date: "Ngày mũi 2 / Ngày XN",
+      lblVaxNote: "Nơi tiêm / Ghi chú",
+      lblUploadHbv: "Ảnh minh chứng Viêm gan B / Phiếu XN (tự động OCR):",
+      lblUploadProof: "Ảnh minh chứng mũi tiêm:",
       queuePendingOnly: "Chỉ hiện Chờ duyệt",
       optDorm: "Ký túc xá", optFamily: "Gia đình", optRental: "Nhà trọ / Chung cư",
       optUnvax: "Chưa tiêm", optInc: "Đã tiêm chưa đủ (<3 mũi)", optComp: "Đã tiêm đủ (≥3 mũi / 2 liều Heplisav-B)",
@@ -1718,6 +2094,28 @@ window.UMP_DEMO_PROFILES = [];
       statusAction: "Action Required",
       btnClearLocal: "Clear Data",
       optNewProfile: "+ New Profile",
+      cardInfoTitle: "Student Information",
+      ocrQuickLabel: "Quick OCR scan from combined booklet photo (optional):",
+      accListTitle: "Pre-Clinical Immunization Requirements",
+      accHbvTitle: "1. Hepatitis B (HBV) & Triple Panel",
+      accHbvSub: "3 doses (0–1–6) or 2-dose Heplisav-B + HBsAg, Anti-HBc, Anti-HBs",
+      accFluTitle: "2. Seasonal Influenza",
+      accFluSub: "1 dose annually (valid 12 months)",
+      accMmrTitle: "3. Measles – Mumps – Rubella (MMR)",
+      accMmrSub: "2 documented doses ≥ 4 weeks apart",
+      accVarTitle: "4. Varicella (Chickenpox)",
+      accVarSub: "2 documented doses ≥ 4 weeks apart",
+      accTdapTitle: "5. Tetanus – Diphtheria – Pertussis (Td / Tdap)",
+      accTdapSub: "1 adult Tdap dose, booster every 10 years",
+      chkFluLbl: "Received seasonal Influenza vaccine within the past year",
+      chkMmrLbl: "Completed 2 MMR doses (or documented immunity)",
+      chkVarLbl: "Completed 2 Varicella doses (or prior immunity proof)",
+      chkTdapLbl: "Received 1 adult Tdap dose within the past 10 years",
+      lblDoseDate: "Last Dose Date",
+      lblDose2Date: "Dose 2 / Lab Date",
+      lblVaxNote: "Clinic / Notes",
+      lblUploadHbv: "HBV / Lab Slip Photo (auto-OCR):",
+      lblUploadProof: "Vaccine Proof Photo:",
       queuePendingOnly: "Pending Only",
       optDorm: "Dormitory", optFamily: "Family Home", optRental: "Rental / Apartment",
       optUnvax: "Unvaccinated", optInc: "Incomplete (<3 doses)", optComp: "Completed (≥3 doses / 2-dose Heplisav-B)",
@@ -2233,6 +2631,7 @@ window.UMP_DEMO_PROFILES = [];
     if (langBtn) langBtn.textContent = STATE.lang === "vi" ? "EN" : "VI";
     const hdrTitle = document.getElementById("header-title");
     if (hdrTitle) hdrTitle.textContent = STATE.role === "student" ? t("hdrStudentTitle") : t("hdrSchoolTitle");
+    updateAccordionStatuses();
   }
 
   function populateStudentSelector() {
@@ -2242,6 +2641,127 @@ window.UMP_DEMO_PROFILES = [];
     const recOpts = STATE.records.map(r => `<option value="${escapeHTML(r.id)}">${escapeHTML(r.id)} — ${escapeHTML(recName(r))}</option>`).join("");
     sel.innerHTML = newOpt + recOpts;
     sel.value = STATE.activeStudentId || (STATE.records[0] && STATE.records[0].id) || "__NEW__";
+  }
+
+  function renderVaxPreview(vaxKey) {
+    const container = document.getElementById("prev-vax-" + vaxKey);
+    if (!container) return;
+    container.innerHTML = "";
+    const url = STATE.pendingVaxImgs[vaxKey];
+    if (!isSafeImageDataUrl(url)) return;
+    const img = document.createElement("img");
+    img.className = "ocr-thumb";
+    img.alt = vaxKey + " evidence";
+    img.src = url;
+    const rmBtn = document.createElement("button");
+    rmBtn.type = "button";
+    rmBtn.className = "btn btn-secondary btn-sm";
+    rmBtn.textContent = STATE.lang === "vi" ? "Xóa ảnh" : "Remove";
+    rmBtn.onclick = function () { removeVaxImg(vaxKey); };
+    container.appendChild(img);
+    container.appendChild(rmBtn);
+  }
+
+  function removeVaxImg(vaxKey) {
+    STATE.pendingVaxImgs[vaxKey] = "";
+    if (vaxKey === "hbv") STATE.pendingEvidenceImg = "";
+    const input = document.getElementById("file-vax-" + vaxKey);
+    if (input) input.value = "";
+    renderVaxPreview(vaxKey);
+    updateAccordionStatuses();
+  }
+
+  function daysSince(dateStr) {
+    if (!dateStr) return null;
+    const d = new Date(dateStr + "T00:00:00");
+    if (isNaN(d.getTime())) return null;
+    return Math.floor((Date.now() - d.getTime()) / 86400000);
+  }
+
+  function setAccState(key, cls, badgeClass, badgeText) {
+    const acc = document.getElementById("acc-" + key);
+    if (acc) {
+      acc.classList.remove("st-ok", "st-warn", "st-fail");
+      acc.classList.add(cls);
+    }
+    const badge = document.getElementById("badge-acc-" + key);
+    if (badge) {
+      badge.className = "badge " + badgeClass;
+      badge.textContent = badgeText;
+    }
+    const pill = document.getElementById("evpill-acc-" + key);
+    if (pill) {
+      const hasImg = isSafeImageDataUrl(STATE.pendingVaxImgs[key]);
+      pill.classList.toggle("has-img", hasImg);
+      pill.textContent = hasImg ? (STATE.lang === "vi" ? "1 ảnh minh chứng" : "1 proof photo") : "";
+    }
+  }
+
+  function updateAccordionStatuses() {
+    const vi = STATE.lang === "vi";
+    let done = 0;
+
+    // 1. HBV live evaluation from form inputs
+    const antihbsRaw = (document.getElementById("f-antihbs") || {}).value || "";
+    const parsed = parseTiterValue(antihbsRaw);
+    const liveHbvRec = {
+      hbv_history: (document.getElementById("f-hbv-hist") || {}).value || "unvaccinated",
+      hbv_doses: parseInt((document.getElementById("f-hbv-doses") || {}).value, 10) || 0,
+      hbsag: (document.getElementById("f-hbsag") || {}).value || "not_tested",
+      antihbc: (document.getElementById("f-antihbc") || {}).value || "not_tested",
+      antihbs_raw: antihbsRaw.trim(),
+      antihbs_val: parsed ? parsed.num : null,
+    };
+    const ev = evaluateHBV(liveHbvRec);
+    const hbvOk = (ev.code === "ADEQUATE_GE100" || ev.code === "NATURAL_IMMUNITY" || (ev.code === "WEAK_10_99" && liveHbvRec.hbsag === "negative"));
+    if (hbvOk) {
+      done++;
+      setAccState("hbv", "st-ok", "badge-verified", vi ? "Đạt" : "Compliant");
+    } else if (ev.severity === "warning") {
+      setAccState("hbv", "st-warn", "badge-pending", vi ? "Cần lưu ý" : "Review");
+    } else {
+      setAccState("hbv", "st-fail", "badge-action", vi ? "Cần bổ sung" : "Action Needed");
+    }
+
+    // 2. Influenza (valid 365 days if date entered)
+    const fluChk = !!(document.getElementById("chk-flu") && document.getElementById("chk-flu").checked);
+    const fluDays = daysSince((document.getElementById("f-date-flu") || {}).value);
+    if (fluChk && fluDays !== null && fluDays > 365) {
+      setAccState("flu", "st-warn", "badge-pending", vi ? "Hết hạn (>1 năm)" : "Expired (>1 yr)");
+    } else if (fluChk) {
+      done++;
+      setAccState("flu", "st-ok", "badge-verified", vi ? "Đạt" : "Compliant");
+    } else {
+      setAccState("flu", "st-warn", "badge-pending", vi ? "Chưa có" : "Pending");
+    }
+
+    // 3. MMR & 4. Varicella
+    ["mmr", "varicella"].forEach(k => {
+      const ok = !!(document.getElementById("chk-" + k) && document.getElementById("chk-" + k).checked);
+      if (ok) {
+        done++;
+        setAccState(k, "st-ok", "badge-verified", vi ? "Đạt" : "Compliant");
+      } else {
+        setAccState(k, "st-warn", "badge-pending", vi ? "Chưa có" : "Pending");
+      }
+    });
+
+    // 5. Td / Tdap (valid 10 years ~ 3652 days if date entered)
+    const tdapChk = !!(document.getElementById("chk-tdap") && document.getElementById("chk-tdap").checked);
+    const tdapDays = daysSince((document.getElementById("f-date-tdap") || {}).value);
+    if (tdapChk && tdapDays !== null && tdapDays > 3652) {
+      setAccState("tdap", "st-warn", "badge-pending", vi ? "Hết hạn (>10 năm)" : "Due Booster");
+    } else if (tdapChk) {
+      done++;
+      setAccState("tdap", "st-ok", "badge-verified", vi ? "Đạt" : "Compliant");
+    } else {
+      setAccState("tdap", "st-warn", "badge-pending", vi ? "Chưa có" : "Pending");
+    }
+
+    const pBadge = document.getElementById("vax-acc-progress-badge");
+    if (pBadge) pBadge.textContent = `${done} / 5`;
+    const pFill = document.getElementById("vax-acc-progress-fill");
+    if (pFill) pFill.style.width = `${(done / 5) * 100}%`;
   }
 
   function updateOccBadge() {
@@ -2255,6 +2775,7 @@ window.UMP_DEMO_PROFILES = [];
 
   function loadStudentIntoForm() {
     const rec = getActiveStudent();
+    const vKeys = ["hbv", "flu", "mmr", "varicella", "tdap"];
     if (!rec) {
       document.getElementById("f-id").value = "";
       document.getElementById("f-name").value = "";
@@ -2268,9 +2789,10 @@ window.UMP_DEMO_PROFILES = [];
       document.getElementById("f-antihbs").value = "";
       document.getElementById("f-ev-source").value = "";
       document.getElementById("f-ev-note").value = "";
-      ["chk-flu", "chk-mmr", "chk-varicella", "chk-tdap"].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.checked = false;
+      ["flu", "mmr", "varicella", "tdap"].forEach(k => {
+        document.getElementById("chk-" + k).checked = false;
+        document.getElementById("f-date-" + k).value = "";
+        document.getElementById("f-note-" + k).value = "";
       });
       OCCUPATIONAL_VACCINES.forEach(v => {
         const el = document.getElementById("chk-" + v.key);
@@ -2279,12 +2801,20 @@ window.UMP_DEMO_PROFILES = [];
       updateOccBadge();
       STATE.pendingEvidenceImg = "";
       STATE.pendingEvidenceSource = "";
+      vKeys.forEach(k => {
+        STATE.pendingVaxImgs[k] = "";
+        const fi = document.getElementById("file-vax-" + k);
+        if (fi) fi.value = "";
+        renderVaxPreview(k);
+      });
       const sb = document.getElementById("ocr-status-box");
       if (sb) { sb.style.display = "none"; sb.textContent = ""; }
       renderSafeThumb(document.getElementById("ocr-preview-area"), "");
+      updateAccordionStatuses();
       renderStudentSummaryAndGuide(null);
       return;
     }
+
     document.getElementById("f-id").value = rec.id || "";
     document.getElementById("f-name").value = rec.name || "";
     document.getElementById("f-class").value = rec.class_code || "Y2024-A";
@@ -2299,10 +2829,13 @@ window.UMP_DEMO_PROFILES = [];
     document.getElementById("f-ev-note").value = rec.evidence_note || "";
 
     const ov = rec.other_vaccines || {};
-    document.getElementById("chk-flu").checked = !!ov.flu;
-    document.getElementById("chk-mmr").checked = !!ov.mmr;
-    document.getElementById("chk-varicella").checked = !!ov.varicella;
-    document.getElementById("chk-tdap").checked = !!ov.tdap;
+    const vd = rec.vax_details || {};
+    ["flu", "mmr", "varicella", "tdap"].forEach(k => {
+      document.getElementById("chk-" + k).checked = !!ov[k];
+      const info = vd[k] || {};
+      document.getElementById("f-date-" + k).value = info.date || "";
+      document.getElementById("f-note-" + k).value = info.note || "";
+    });
 
     const occ = rec.occ_vaccines || {};
     OCCUPATIONAL_VACCINES.forEach(v => {
@@ -2313,8 +2846,14 @@ window.UMP_DEMO_PROFILES = [];
 
     STATE.pendingEvidenceImg = rec.evidence_img || "";
     STATE.pendingEvidenceSource = rec.evidence_source || "";
+    STATE.pendingVaxImgs.hbv = (vd.hbv && vd.hbv.img) || rec.evidence_img || "";
+    ["flu", "mmr", "varicella", "tdap"].forEach(k => {
+      STATE.pendingVaxImgs[k] = (vd[k] && vd[k].img) || "";
+    });
+    vKeys.forEach(k => renderVaxPreview(k));
 
     renderSafeThumb(document.getElementById("ocr-preview-area"), rec.evidence_img, "ocr-thumb");
+    updateAccordionStatuses();
     renderStudentSummaryAndGuide(rec);
   }
 
@@ -2868,6 +3407,7 @@ window.UMP_DEMO_PROFILES = [];
       : (STATE.lang === "vi" ? "Không thấy từ khóa tự động — vui lòng kiểm tra nhập tay." : "No auto-tokens detected — please verify manually.");
     const warnTxt = (parsed.warnings && parsed.warnings.length) ? ` <span style="color:var(--nhs-amber);font-weight:600;">[!] ${escapeHTML(parsed.warnings.join("; "))}</span>` : "";
     statusBox.innerHTML = `<strong>${STATE.lang === "vi" ? "Kết quả OCR (vui lòng kiểm tra trước khi lưu):" : "OCR Extracted (please verify before saving):"}</strong> ${escapeHTML(tokens)}${warnTxt}`;
+    updateAccordionStatuses();
   }
 
   async function handleFileUpload(file) {
@@ -2894,6 +3434,32 @@ window.UMP_DEMO_PROFILES = [];
     reader.readAsDataURL(file);
   }
 
+
+  async function handleVaxFileUpload(vaxKey, file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async function (e) {
+      const dataUrl = await compressImageDataUrl(e.target.result, 900, 0.68);
+      if (!isSafeImageDataUrl(dataUrl)) return;
+      STATE.pendingVaxImgs[vaxKey] = dataUrl;
+      if (vaxKey === "hbv") STATE.pendingEvidenceImg = dataUrl;
+      renderVaxPreview(vaxKey);
+      updateAccordionStatuses();
+      if (vaxKey === "hbv") {
+        try {
+          const res = await global.UMP_OCR.runBrowserOCR(dataUrl, () => {});
+          applyParsedToForm(res.parsed, dataUrl, res.rawText);
+          showToast(STATE.lang === "vi" ? "Đã tải ảnh HBV & trích xuất OCR tự động." : "HBV photo attached & OCR extracted.");
+        } catch (err) {
+          showToast(STATE.lang === "vi" ? "Đã lưu ảnh minh chứng HBV cục bộ." : "HBV proof photo attached locally.");
+        }
+      } else {
+        showToast(STATE.lang === "vi" ? "Đã đính kèm ảnh minh chứng." : "Proof photo attached.");
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
   function saveCurrentStudentForm() {
     const id = document.getElementById("f-id").value.trim() || ("SV-" + String(STATE.records.length + 1).padStart(3, "0"));
     const antihbsRaw = document.getElementById("f-antihbs").value.trim();
@@ -2904,6 +3470,23 @@ window.UMP_DEMO_PROFILES = [];
       const el = document.getElementById("chk-" + v.key);
       occ[v.key] = !!(el && el.checked);
     });
+
+    const vax_details = {
+      hbv: { img: isSafeImageDataUrl(STATE.pendingVaxImgs.hbv) ? STATE.pendingVaxImgs.hbv : "" },
+    };
+    ["flu", "mmr", "varicella", "tdap"].forEach(k => {
+      vax_details[k] = {
+        date: (document.getElementById("f-date-" + k) || {}).value || "",
+        note: ((document.getElementById("f-note-" + k) || {}).value || "").trim(),
+        img: isSafeImageDataUrl(STATE.pendingVaxImgs[k]) ? STATE.pendingVaxImgs[k] : "",
+      };
+    });
+
+    const primaryImg = isSafeImageDataUrl(STATE.pendingVaxImgs.hbv)
+      ? STATE.pendingVaxImgs.hbv
+      : (isSafeImageDataUrl(STATE.pendingEvidenceImg)
+        ? STATE.pendingEvidenceImg
+        : (["flu", "mmr", "varicella", "tdap"].map(k => STATE.pendingVaxImgs[k]).find(isSafeImageDataUrl) || ""));
 
     const updated = {
       id,
@@ -2923,10 +3506,11 @@ window.UMP_DEMO_PROFILES = [];
         varicella: document.getElementById("chk-varicella").checked,
         tdap: document.getElementById("chk-tdap").checked,
       },
+      vax_details,
       occ_vaccines: occ,
       evidence_source: document.getElementById("f-ev-source").value.trim() || "Minh chứng cá nhân",
       evidence_note: document.getElementById("f-ev-note").value.trim(),
-      evidence_img: isSafeImageDataUrl(STATE.pendingEvidenceImg) ? STATE.pendingEvidenceImg : "",
+      evidence_img: primaryImg,
       verification_status: "pending",
       reviewer_note: STATE.lang === "vi" ? "Đã nộp minh chứng, chờ Trạm Y tế xác minh." : "Submitted; pending Student Health verification.",
     };
@@ -2939,6 +3523,7 @@ window.UMP_DEMO_PROFILES = [];
     saveRecords();
     populateStudentSelector();
     updateOccBadge();
+    updateAccordionStatuses();
     renderStudentSummaryAndGuide(updated);
     renderSchoolDashboard();
     showToast(STATE.lang === "vi"
@@ -2951,6 +3536,7 @@ window.UMP_DEMO_PROFILES = [];
     STATE.records = (global.UMP_DEMO_PROFILES || []).map(r => JSON.parse(JSON.stringify(r)));
     STATE.activeStudentId = STATE.records[0] ? STATE.records[0].id : null;
     STATE.pendingEvidenceImg = "";
+    ["hbv","flu","mmr","varicella","tdap"].forEach(k => { STATE.pendingVaxImgs[k] = ""; });
     populateStudentSelector();
     loadStudentIntoForm();
     renderSchoolDashboard();
@@ -3017,10 +3603,31 @@ window.UMP_DEMO_PROFILES = [];
       </div>
     `;
     const slot = document.getElementById("modal-img-slot");
-    if (isSafeImageDataUrl(rec.evidence_img)) {
-      renderSafeThumb(slot, rec.evidence_img, "", "max-width:100%;border-radius:6px;border:1px solid var(--tblr-border);margin-top:4px;");
-    } else {
+    slot.innerHTML = "";
+    const vd = rec.vax_details || {};
+    const vLabels = [
+      { key: "hbv", label: vi ? "Viêm gan B (HBV)" : "Hepatitis B (HBV)", img: (vd.hbv && vd.hbv.img) || rec.evidence_img },
+      { key: "flu", label: vi ? "Cúm mùa (Influenza)" : "Influenza", img: vd.flu && vd.flu.img },
+      { key: "mmr", label: "MMR", img: vd.mmr && vd.mmr.img },
+      { key: "varicella", label: vi ? "Thủy đậu (Varicella)" : "Varicella", img: vd.varicella && vd.varicella.img },
+      { key: "tdap", label: "Td / Tdap", img: vd.tdap && vd.tdap.img },
+    ].filter(item => isSafeImageDataUrl(item.img));
+
+    if (vLabels.length === 0) {
       slot.innerHTML = `<div class="notice-strip">${vi ? "Không có ảnh đính kèm." : "No image attached."}</div>`;
+    } else {
+      vLabels.forEach(item => {
+        const box = document.createElement("div");
+        box.className = "modal-ev-item";
+        const lbl = document.createElement("div");
+        lbl.className = "modal-ev-label";
+        lbl.textContent = item.label;
+        const imgHolder = document.createElement("div");
+        renderSafeThumb(imgHolder, item.img, "", "max-width:100%;border-radius:6px;border:1px solid var(--tblr-border);");
+        box.appendChild(lbl);
+        box.appendChild(imgHolder);
+        slot.appendChild(box);
+      });
     }
     document.getElementById("evidence-modal").classList.add("open");
   }
@@ -3095,6 +3702,14 @@ window.UMP_DEMO_PROFILES = [];
       const el = document.getElementById("chk-" + v.key);
       if (el) el.addEventListener("change", updateOccBadge);
     });
+    ["f-hbv-hist", "f-hbv-doses", "f-hbsag", "f-antihbc", "f-antihbs",
+     "chk-flu", "f-date-flu", "chk-mmr", "chk-varicella", "chk-tdap", "f-date-tdap"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("change", updateAccordionStatuses);
+        el.addEventListener("input", updateAccordionStatuses);
+      }
+    });
     renderStaticLabels();
     populateStudentSelector();
     loadStudentIntoForm();
@@ -3109,6 +3724,8 @@ window.UMP_DEMO_PROFILES = [];
     toggleLang,
     selectStudent(id) { STATE.activeStudentId = id; loadStudentIntoForm(); },
     handleFileUpload,
+    handleVaxFileUpload,
+    removeVaxImg,
     saveCurrentStudentForm,
     clearLocalData,
     downloadICS,
