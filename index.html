@@ -1806,7 +1806,7 @@ footer.app-footer {
             <div class="card">
               <div class="card-header">
                 <div>
-                  <h3 class="card-title" data-i18n="queueTitle">Hàng đợi Duyệt Minh chứng (Trạm Y tế / P. Công tác SV)</h3>
+                  <h3 class="card-title" data-i18n="queueTitle">Hàng đợi Duyệt Minh chứng</h3>
                   
                 </div>
                 <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;">
@@ -2173,7 +2173,7 @@ window.UMP_DEMO_PROFILES = [];
       btnReject: "Từ chối",
       btnViewEvidence: "Xem ảnh",
       statusVerified: "Đã xác minh — Đủ điều kiện",
-      statusPending: "Chờ Trạm Y tế xác minh",
+      statusPending: "Chờ Nhà trường xác minh",
       statusAction: "Chưa đủ điều kiện",
       btnClearLocal: "Xóa dữ liệu",
       optNewProfile: "+ Hồ sơ mới",
@@ -2263,7 +2263,7 @@ window.UMP_DEMO_PROFILES = [];
       dashBaseSub: "Automatically aggregated from submitted student records.",
       dashGapTitle: "Housing Distribution & Essential Vaccines",
       dashGapSub: "Unprotected rate by housing & 4 essential vaccines from active records.",
-      queueTitle: "Evidence Verification Queue (Student Health Office)",
+      queueTitle: "Evidence Verification Queue",
       queueSub: "Staff inspect submitted immunization photos/lab slips before issuing clinical clearance.",
       filterTitle: "Action Required List & CSV Export",
       filterSub: "Filter students needing catch-up doses or CDC 2023 triple-panel testing before hospital rotations.",
@@ -2656,8 +2656,8 @@ window.UMP_DEMO_PROFILES = [];
         ? `Nồng độ Anti-HBs ${titerDisplay} mIU/mL (≥100 mIU/mL): Bảo vệ miễn dịch đầy đủ.` + (parsed && parsed.isCeiling ? " (Ghi nhận giới hạn báo cáo trên của máy xét nghiệm ≥1000 mIU/mL)." : "")
         : `Anti-HBs ${titerDisplay} mIU/mL (≥100 mIU/mL): Adequately protected.` + (parsed && parsed.isCeiling ? " (Note: top-coded at lab upper reporting limit ≥1000 mIU/mL)." : ""),
       vi
-        ? "Không cần tiêm nhắc thêm sau khi có HBsAg âm tính và được Trạm Y tế xác minh minh chứng."
-        : "No additional HBV booster needed once HBsAg-negative status and evidence are verified by Student Health.",
+        ? "Không cần tiêm nhắc thêm sau khi có HBsAg âm tính và được Nhà trường xác minh minh chứng."
+        : "No additional HBV booster needed once HBsAg-negative status and evidence are verified by the University.",
     ];
     if (missingTriple) {
       steps.push(vi
@@ -2749,7 +2749,7 @@ window.UMP_DEMO_PROFILES = [];
         events.push({ date: d1, title: vi ? "[UMP-HBV] Mũi 1 Viêm gan B (+ XN bộ 3 nếu chưa làm)" : "[UMP-HBV] HBV Dose 1 (+ Triple Panel if untested)", desc: vi ? "Phác đồ 0–1–6 tháng." : "0–1–6 month schedule." });
         events.push({ date: d2, title: vi ? "[UMP-HBV] Mũi 2 Viêm gan B (Tháng 1)" : "[UMP-HBV] HBV Dose 2 (Month 1)", desc: vi ? "Phác đồ 0–1–6 tháng." : "0–1–6 month schedule." });
         events.push({ date: d3, title: vi ? "[UMP-HBV] Mũi 3 Viêm gan B (Tháng 6)" : "[UMP-HBV] HBV Dose 3 (Month 6)", desc: vi ? "Hoàn tất đủ 3 mũi cơ bản." : "Complete 3-dose primary series." });
-        events.push({ date: dTest, title: vi ? "[UMP-HBV] XN Anti-HBs kiểm chứng sau mũi 3 (1–2 tháng)" : "[UMP-HBV] Post-Vaccination Anti-HBs Test (1–2 mo)", desc: vi ? "Nộp phiếu xét nghiệm lên UMP-ImmunoTrack để Trạm Y tế duyệt." : "Submit lab slip to UMP-ImmunoTrack for Student Health verification." });
+        events.push({ date: dTest, title: vi ? "[UMP-HBV] XN Anti-HBs kiểm chứng sau mũi 3 (1–2 tháng)" : "[UMP-HBV] Post-Vaccination Anti-HBs Test (1–2 mo)", desc: vi ? "Nộp phiếu xét nghiệm lên UMP-ImmunoTrack để Nhà trường duyệt." : "Submit lab slip to UMP-ImmunoTrack for University verification." });
       } else if (doses === 1) {
         const d2Check = ensureFutureDate(addDays(anchor, 30), 7);
         const d3Check = ensureFutureDate(addDays(d2Check.date.toISOString().slice(0, 10), 150), 150);
@@ -3129,7 +3129,7 @@ window.UMP_DEMO_PROFILES = [];
               <span class="kpi-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2l4 -4"/><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/></svg></span>
             </div>
             <div style="margin:9px 0 6px;">${statusBadgeHTML(rec.verification_status)}</div>
-            <div class="kpi-sub">${escapeHTML(recRevNote(rec) || (vi ? "Cấp duyệt bởi Trạm Y tế / P. CTSV" : "Issued by Student Health Office"))}</div>
+            <div class="kpi-sub">${escapeHTML(recRevNote(rec) || (vi ? "Cấp duyệt bởi Nhà trường" : "Issued by University Reviewer"))}</div>
           </div>
 
           <div class="kpi-card">
@@ -3327,7 +3327,7 @@ window.UMP_DEMO_PROFILES = [];
             <div class="flow-gate-row">
               <div class="flow-gate-box">
                 <strong>${vi ? "Cổng sàng lọc nguy cơ:" : "Risk Screening Gate:"}</strong>
-                <div style="margin-top:6px;">${vi ? "• <strong>KHÔNG</strong> đi phòng XN vi sinh, ICU/Truyền nhiễm đặc thù hay vùng dịch → <strong>Chuyển thẳng Trạm Y tế xác minh.</strong>" : "• <strong>NO</strong> special lab, outbreak, or endemic rotation → <strong>Proceed directly to Student Health clearance.</strong>"}</div>
+                <div style="margin-top:6px;">${vi ? "• <strong>KHÔNG</strong> đi phòng XN vi sinh, ICU/Truyền nhiễm đặc thù hay vùng dịch → <strong>Chuyển thẳng Nhà trường xác minh.</strong>" : "• <strong>NO</strong> special lab, outbreak, or endemic rotation → <strong>Proceed directly to University clearance.</strong>"}</div>
                 <div style="margin-top:6px;">${vi ? "• <strong>CÓ</strong> yếu tố nguy cơ → Đối chiếu 6 nhánh bên phải →" : "• <strong>YES</strong> → Check matching branches on the right →"}</div>
               </div>
               <div class="flow-occ-grid">
@@ -3764,7 +3764,7 @@ window.UMP_DEMO_PROFILES = [];
       evidence_note: document.getElementById("f-ev-note").value.trim(),
       evidence_img: primaryImg,
       verification_status: "pending",
-      reviewer_note: STATE.lang === "vi" ? "Đã nộp minh chứng, chờ Trạm Y tế xác minh." : "Submitted; pending Student Health verification.",
+      reviewer_note: STATE.lang === "vi" ? "Đã nộp minh chứng, chờ Nhà trường xác minh." : "Submitted; pending University verification.",
     };
 
     const idx = STATE.records.findIndex(r => r.id === id);
@@ -3850,7 +3850,7 @@ window.UMP_DEMO_PROFILES = [];
       <p style="margin:0 0 10px;font-size:12.5px;color:var(--tblr-muted);">${escapeHTML(recSource(rec))}: ${escapeHTML(recNote(rec))}</p>
       <div id="modal-img-slot"></div>
       <div class="field" style="margin-top:14px;">
-        <label>${vi ? "Ghi chú của Cán bộ Trạm Y tế" : "Student Health Reviewer Note"}</label>
+        <label>${vi ? "Ghi chú của Cán bộ Nhà trường" : "School Reviewer Note"}</label>
         <input type="text" id="modal-reviewer-note" value="${escapeHTML(recRevNote(rec))}" placeholder="${vi ? "Ví dụ: Đã đối chiếu phiếu xét nghiệm gốc..." : "e.g., Verified against original lab slip..."}" />
       </div>
     `;
@@ -3902,7 +3902,7 @@ window.UMP_DEMO_PROFILES = [];
       rec.reviewer_note = customNote;
     } else {
       rec.reviewer_note = status === "verified"
-        ? (STATE.lang === "vi" ? "Đã xác minh minh chứng bởi Trạm Y tế." : "Evidence verified by Student Health Office.")
+        ? (STATE.lang === "vi" ? "Đã xác minh minh chứng bởi Nhà trường." : "Evidence verified by the University.")
         : (STATE.lang === "vi" ? "Yêu cầu bổ sung minh chứng / xét nghiệm." : "Additional evidence or testing requested.");
     }
     saveRecords();
