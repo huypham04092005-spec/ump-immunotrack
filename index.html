@@ -1255,7 +1255,7 @@ footer.app-footer {
           <div class="nav-section-label" data-i18n="navStudentSec">Cổng Sinh viên</div>
           <button class="nav-link active" data-tab="portal-record" onclick="UMPApp.switchSubTab('student','portal-record',this)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7v-1a2 2 0 0 1 2 -2h2"/><path d="M4 17v1a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v1"/><path d="M16 20h2a2 2 0 0 0 2 -2v-1"/><path d="M5 12l14 0"/></svg>
-            <span data-i18n="tabRecord">Hồ sơ &amp; Quét OCR</span>
+            <span data-i18n="tabRecord">Hồ sơ Tiêm chủng</span>
           </button>
           <button class="nav-link" data-tab="portal-guide" onclick="UMPApp.switchSubTab('student','portal-guide',this)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3"/><path d="M12 9v6"/><path d="M9 12h6"/></svg>
@@ -1340,15 +1340,6 @@ footer.app-footer {
                       <option value="rental" data-i18n="optRental">Nhà trọ / Chung cư</option>
                     </select>
                   </div>
-                </div>
-
-                <div class="ocr-quick-strip">
-                  <div class="ocr-quick-row">
-                    <span style="font-size:12.5px;font-weight:700;" data-i18n="ocrQuickLabel">Quét nhanh OCR từ ảnh sổ tiêm chung (tùy chọn):</span>
-                    <input type="file" id="ocr-file-input" accept="image/*" onchange="UMPApp.handleFileUpload(this.files[0])" />
-                  </div>
-                  <div id="ocr-status-box" class="ocr-status" style="margin-top:0;"></div>
-                  <div id="ocr-preview-area" class="ocr-preview-wrap" style="margin-top:0;"></div>
                 </div>
               </div>
             </div>
@@ -2132,7 +2123,7 @@ window.UMP_DEMO_PROFILES = [];
       roleSchool: "Nhà trường",
       navStudentSec: "Cổng Sinh viên",
       navSchoolSec: "Dashboard Nhà trường",
-      tabRecord: "Hồ sơ & Quét OCR",
+      tabRecord: "Hồ sơ Tiêm chủng",
       tabGuide: "Lưu đồ Miễn dịch",
       tabSchedule: "Lịch tiêm & XN (.ics)",
       tabDashOver: "Giám sát Toàn khóa",
@@ -2241,7 +2232,7 @@ window.UMP_DEMO_PROFILES = [];
       roleSchool: "School Admin",
       navStudentSec: "Student Portal",
       navSchoolSec: "School Dashboard",
-      tabRecord: "Record & OCR Scan",
+      tabRecord: "Immunization Record",
       tabGuide: "Immunity Flowchart",
       tabSchedule: "Schedule & .ics",
       tabDashOver: "Cohort Surveillance",
@@ -3652,12 +3643,14 @@ window.UMP_DEMO_PROFILES = [];
       renderSafeThumb(document.getElementById("ocr-preview-area"), imgDataUrl, "ocr-thumb");
     }
     const statusBox = document.getElementById("ocr-status-box");
-    statusBox.style.display = "block";
-    const tokens = parsed.matched_tokens.length
-      ? parsed.matched_tokens.join(", ")
-      : (STATE.lang === "vi" ? "Không thấy từ khóa tự động — vui lòng kiểm tra nhập tay." : "No auto-tokens detected — please verify manually.");
-    const warnTxt = (parsed.warnings && parsed.warnings.length) ? ` <span style="color:var(--nhs-amber);font-weight:600;">[!] ${escapeHTML(parsed.warnings.join("; "))}</span>` : "";
-    statusBox.innerHTML = `<strong>${STATE.lang === "vi" ? "Kết quả OCR (vui lòng kiểm tra trước khi lưu):" : "OCR Extracted (please verify before saving):"}</strong> ${escapeHTML(tokens)}${warnTxt}`;
+    if (statusBox) {
+      statusBox.style.display = "block";
+      const tokens = parsed.matched_tokens.length
+        ? parsed.matched_tokens.join(", ")
+        : (STATE.lang === "vi" ? "Không thấy từ khóa tự động — vui lòng kiểm tra nhập tay." : "No auto-tokens detected — please verify manually.");
+      const warnTxt = (parsed.warnings && parsed.warnings.length) ? ` <span style="color:var(--nhs-amber);font-weight:600;">[!] ${escapeHTML(parsed.warnings.join("; "))}</span>` : "";
+      statusBox.innerHTML = `<strong>${STATE.lang === "vi" ? "Kết quả OCR (vui lòng kiểm tra trước khi lưu):" : "OCR Extracted (please verify before saving):"}</strong> ${escapeHTML(tokens)}${warnTxt}`;
+    }
     updateAccordionStatuses();
   }
 
